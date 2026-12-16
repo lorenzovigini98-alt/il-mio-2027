@@ -227,7 +227,8 @@ function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+
 function weekKey(x){const d=x?new Date(x):new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return dkey(d)}
 let S={goals:[],seen:[],rewards:[]},tab="home",ED=null,NUDGE=0,CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:dkey()};
 try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
-S.subs=S.subs||[{id:"iliad-mobile",n:"iliad mobile",a:null,c:"m",d:1,on:1},{id:"iliad-fibra",n:"iliad fibra",a:null,c:"m",d:1,on:1},{id:"netflix",n:"Netflix",a:null,c:"m",d:null,on:1},{id:"allianz",n:"Allianz Casa",a:null,c:"y",mo:2,d:null,on:1}];
+S.subs=S.subs||[{id:"allianz",n:"Allianz Casa",a:null,c:"y",mo:2,d:null,on:1,m:1}];
+if(S.subsV!==2){S.subs=S.subs.filter(s=>!["iliad-mobile","iliad-fibra","netflix"].includes(s.id));const _a=S.subs.find(s=>s.id==="allianz");if(_a)_a.m=1;S.subsV=2;}
 S.rewards=S.rewards||[];S.seen=S.seen||[];S.goals=S.goals||[];S.profile=S.profile||{name:"Lorenzo"};S.weight=S.weight||{log:{},start:null,target:null,by:"2027-12-31",from:null};S.theme=S.theme||"notte";S.daily=S.daily||defDaily();S.events=S.events||[];S.rec=S.rec||[];S.recLog=S.recLog||{};S.log=S.log||{};S.weekly=S.weekly||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -383,16 +384,15 @@ function eur(v){return v==null||v===""?"—":"€ "+Number(v).toLocaleString("it
 function cadenza(s){if(s.c==="m")return s.d?"ogni mese il "+s.d:"ogni mese, giorno da impostare";return "annuale, "+MESI[(s.mo||1)-1]+(s.d?" il "+s.d:", giorno da impostare")}
 function mensile(s){return s.a==null?0:(s.c==="m"?Number(s.a):Number(s.a)/12)}
 function subsHTML(){
-  const rows=S.subs.map(s=>{const l=subLeft(s);return `<div class="subrow"><div class="submain"><b>${esc(s.n)}</b><span class="tn">${cadenza(s)}${l!=null?" · tra "+l+" gg":""}</span></div><input type="text" inputmode="decimal" data-act="subamt" data-s="${s.id}" value="${s.a==null?"":s.a}" placeholder="€" aria-label="Importo ${esc(s.n)}"><input type="text" inputmode="numeric" data-act="subday" data-s="${s.id}" value="${s.d||""}" placeholder="gg" aria-label="Giorno ${esc(s.n)}"></div>`}).join("");
+  const rows=S.subs.map(s=>{const l=subLeft(s);return `<div class="subrow"><div class="submain"><b>${esc(s.n)}</b><span class="tn">${cadenza(s)}${l!=null?" · tra "+l+" gg":""}</span></div><input type="text" inputmode="decimal" data-act="subamt" data-s="${s.id}" value="${s.a==null?"":s.a}" placeholder="€" aria-label="Importo ${esc(s.n)}"><input type="text" inputmode="numeric" data-act="subday" data-s="${s.id}" value="${s.d||""}" placeholder="gg" aria-label="Giorno ${esc(s.n)}"><button class="x" data-act="subman" data-s="${s.id}" aria-label="Pagamento mio" style="font-size:18px;opacity:${s.m?1:.35}">${s.m?"€":"○"}</button></div>`}).join("");
   const tot=S.subs.reduce((n,s)=>n+mensile(s),0);
-  return `<section class="card"><div class="head"><div><h2>Abbonamenti</h2></div><span class="cnt">${eur(tot)}/mese</span></div><p class="sub" style="margin:4px 0 10px">Importi e giorno di addebito li compili tu una volta sola: restano salvati. Promemoria 3 giorni prima.</p>${rows}</section>`;
+  return `<section class="card"><div class="head"><div><h2>Abbonamenti</h2></div><span class="cnt">${eur(tot)}/mese</span></div><p class="sub" style="margin:4px 0 10px">Importi e giorno li compili una volta sola. Tocca € sulle voci che paghi tu: solo quelle ti avvisano 3 giorni prima.</p>${rows}</section>`;
 }
 function rinnoviHTML(){
-  const list=S.subs.map(s=>({s,l:subLeft(s)})).filter(x=>x.l!=null).sort((a,b)=>a.l-b.l).slice(0,4);
+  const list=S.subs.filter(s=>s.m).map(s=>({s,l:subLeft(s)})).filter(x=>x.l!=null&&x.l<=3).sort((a,b)=>a.l-b.l);
   if(!list.length)return "";
-  const soon=list.some(x=>x.l<=3);
-  const rows=list.map(x=>`<div class="up"><b>${x.l===0?"Oggi":x.l===1?"Domani":"tra "+x.l+" gg"}</b><span>${esc(x.s.n)} · ${eur(x.s.a)}</span></div>`).join("");
-  return `<section class="card${soon?" done":""}"><div class="head"><div><h2>Prossimi rinnovi</h2></div><button class="x" data-tab="calendario" style="font-size:13px">Gestisci ›</button></div>${rows}${soon?'<p class="sub" style="margin:8px 0 0">Promemoria: addebito in arrivo, controlla la copertura.</p>':''}</section>`;
+  const rows=list.map(x=>`<div class="up"><b>${x.l===0?"Oggi":x.l===1?"Domani":"tra "+x.l+" gg"}</b><span>${esc(x.s.n)}${x.s.a!=null?" · "+eur(x.s.a):""} da pagare</span></div>`).join("");
+  return `<section class="card done"><div class="head"><div><h2>Da pagare</h2></div><button class="x" data-tab="calendario" style="font-size:13px">Dettagli ›</button></div>${rows}</section>`;
 }
 function viewCal(){
   const y=CAL.y,m=CAL.m,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),td=dkey();
@@ -554,6 +554,7 @@ document.addEventListener("click",e=>{
   else if(act==="eadd"){const v=$("ne").value.trim();if(!v)return;S.events.push({id:Date.now(),d:t.dataset.date,h:$("nt").value||"",t:v})}
   else if(act==="eedit"){e.preventDefault();ED={ev:+t.dataset.e};return render()}
   else if(act==="edel"){e.preventDefault();S.events=S.events.filter(x=>x.id!=t.dataset.e)}
+  else if(act==="subman"){const s=S.subs.find(x=>x.id===t.dataset.s);if(s){s.m=s.m?0:1;save();render()}return}
   else if(act==="subtog"){const s=S.subs.find(x=>x.id===t.dataset.s);if(s){s.on=s.on?0:1;save();render()}return}
   else if(act==="nudge"){nextMsg();return}
   else if(act==="mclose"){closeMenu();return}
