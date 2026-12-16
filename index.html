@@ -173,6 +173,18 @@ body.lock{overflow:hidden}
 :root[data-theme="giorno"] .drawer{background:linear-gradient(180deg,#FFF4EE,#F5F2EC 46%)}
 :root[data-theme="giorno"] .drchip{background:#FFFFFF}
 :root[data-theme="grafite"]{--bg:#0e1318;--w:#1b222b;--surf:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--ink:#eaf0f4;--mute:#93a1ad;--acc2:rgba(255,255,255,.1);color-scheme:dark}
+.wchart{display:flex;align-items:flex-end;gap:6px;height:110px;margin:14px 0 6px}
+.wb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.wb i{width:100%;border-radius:6px;background:color-mix(in srgb,var(--c) 55%,transparent)}
+.wb.t i{background:var(--a)}
+.wb small{font-size:10px;color:var(--mute)}
+.chip2{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--acc2);color:var(--mute);white-space:nowrap}
+.chip2.ok{background:color-mix(in srgb,var(--c) 30%,transparent);color:var(--ink)}
+.chip2.off{background:rgba(255,107,138,.18);color:var(--a)}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd)}
+.wrow:first-of-type{border-top:0}
+.wrow small{display:block;color:var(--mute);font-size:12px}
+.wrow b{font-size:16px;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -209,7 +221,7 @@ function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+
 function weekKey(x){const d=x?new Date(x):new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return dkey(d)}
 let S={goals:[],seen:[],rewards:[]},tab="home",ED=null,NUDGE=0,CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:dkey()};
 try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
-S.rewards=S.rewards||[];S.seen=S.seen||[];S.goals=S.goals||[];S.profile=S.profile||{name:"Lorenzo"};S.theme=S.theme||"notte";S.daily=S.daily||defDaily();S.events=S.events||[];S.rec=S.rec||[];S.recLog=S.recLog||{};S.log=S.log||{};S.weekly=S.weekly||{};
+S.rewards=S.rewards||[];S.seen=S.seen||[];S.goals=S.goals||[];S.profile=S.profile||{name:"Lorenzo"};S.weight=S.weight||{log:{},start:null,target:null,by:"2027-12-31",from:null};S.theme=S.theme||"notte";S.daily=S.daily||defDaily();S.events=S.events||[];S.rec=S.rec||[];S.recLog=S.recLog||{};S.log=S.log||{};S.weekly=S.weekly||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -220,7 +232,7 @@ function stats(){
   const ks=Object.keys(S.log),dn=ks.reduce((n,k)=>n+Object.keys(S.log[k]).filter(x=>x!=="_all").length,0),pk=ks.filter(k=>S.log[k]._all).sort(),sk=Object.keys(S.weekly).length;
   let best=0,run=0,prev=null;pk.forEach(k=>{const d=new Date(k+"T12:00:00");run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;prev=d;best=Math.max(best,run)});
   const rc=Object.keys(S.recLog).reduce((n,k)=>n+Object.keys(S.recLog[k]).length,0);
-  const xp=steps*10+dg.length*30+dn*2+pk.length*10+sk*30+rc*5;
+  const wc=Object.keys(S.weight.log).length;const xp=steps*10+dg.length*30+dn*2+pk.length*10+sk*30+rc*5+wc*5;
   return{steps,best,skin:sk,goals:dg.length,areas:new Set(dg.map(g=>g.area)).size,xp,level:Math.floor(xp/100)+1};
 }
 function aStat(id){const gs=S.goals.filter(g=>g.area===id),n=gs.reduce((s,g)=>s+g.steps.length,0),d=gs.reduce((s,g)=>s+g.steps.filter(x=>x.done).length,0);return{gs:gs.length,n,d,p:n?Math.round(100*d/n):0}}
@@ -233,7 +245,7 @@ function viewHome(st){
   const nb=BADGES.filter(b=>b[5](st)).length,ready=S.rewards.filter(r=>unl(r,st)&&!r.done).length;
   return `<section class="hero" data-tab="xp" role="button" tabindex="0" aria-label="Apri raccolta punti"><span class="chip">2027</span><h1>${HERO[Math.min(st.level-1,9)].slice(0,-1)}<span class="dot">.</span></h1>
   <div class="hrow"><p class="sub"><b>Lv ${st.level}, ${LEVELS[Math.min(st.level-1,9)]}</b><br>${st.xp%100}/100 XP al prossimo livello</p><div class="ring"><svg viewBox="0 0 124 124"><g fill="none" stroke-width="9" stroke-linecap="round">${rings}</g></svg><b>${st.level}</b></div></div>
-  <div class="xpbar"><i style="width:${st.xp%100}%"></i></div><div class="spark">${spark()}</div><p class="sub hint">Andamento XP, tocca per l’overview ›</p></section>${coachHTML(st,null)}${giornataHTML()}${oggiHTML()}${prevHTML()}
+  <div class="xpbar"><i style="width:${st.xp%100}%"></i></div><div class="spark">${spark()}</div><p class="sub hint">Andamento XP, tocca per l’overview ›</p></section>${coachHTML(st,null)}${giornataHTML()}${oggiHTML()}${prevHTML()}${pesoHTML()}
   <div class="grid"><button class="tile wide" data-tab="calendario" style="--c:${HOME}"><span class="tl">Calendario</span><span class="big">${weekCount()}<small> in settimana</small></span><span class="tn">tocca per vedere tutto il mese</span></button>
   
   </div>`;
@@ -244,13 +256,14 @@ function head(st){
   else if(tab==="badge"){t="Badge";s=BADGES.filter(b=>b[5](st)).length+" su "+BADGES.length+" sbloccati"}
   else if(tab==="xp"){t="Punti";s=st.xp+" XP, livello "+st.level}
   else if(tab==="calendario"){t="Calendario";s=weekCount()+" impegni nei prossimi 7 giorni"}
+  else if(tab==="peso"){t="Peso";s=wcur()!=null?"Oggi "+fkg(wcur())+" kg"+(S.weight.target!=null?", obiettivo "+fkg(S.weight.target)+" kg":""):"Imposta partenza e obiettivo"}
   else{t="Premi";s=S.rewards.filter(r=>unl(r,st)&&!r.done).length+" da riscattare"}
-  return `<div class="dhead"><button class="back" data-tab="${["xp","calendario"].includes(tab)?"home":"xp"}" aria-label="Indietro">‹</button><h1>${t}</h1><p class="sub">${s}</p></div>`;
+  return `<div class="dhead"><button class="back" data-tab="${["xp","calendario","peso"].includes(tab)?"home":"xp"}" aria-label="Indietro">‹</button><h1>${t}</h1><p class="sub">${s}</p></div>`;
 }
 function render(){
   const st=stats(),a=AREAS.find(x=>x[0]===tab);
   document.documentElement.style.setProperty("--c",a?a[2]:tab==="premi"?PCOL:tab==="badge"?BCOL:HOME);
-  $("view").innerHTML=tab==="home"?viewHome(st):head(st)+(a?coachHTML(st,tab):"")+(tab==="badge"?viewBadge(st):tab==="premi"?viewRewards(st):tab==="calendario"?viewCal():tab==="xp"?viewXp(st):viewArea());
+  $("view").innerHTML=tab==="home"?viewHome(st):head(st)+(a?coachHTML(st,tab):"")+(tab==="badge"?viewBadge(st):tab==="premi"?viewRewards(st):tab==="calendario"?viewCal():tab==="xp"?viewXp(st):tab==="peso"?viewPeso():viewArea());
   if(ED){const e=document.querySelector(".ed");if(e){e.focus();e.select()}}
   const fresh=BADGES.filter(b=>b[5](st)&&!S.seen.includes(b[0]));
   if(fresh.length){S.seen.push(...fresh.map(b=>b[0]));save();toast("Badge sbloccato: "+fresh[0][2]+". "+fresh[0][4],4200)}
@@ -394,7 +407,7 @@ function viewXp(st){
   const d=last14(),mx=Math.max(10,...d.map(x=>x.v)),tot=d.reduce((n,x)=>n+x.v,0),wk=d.slice(7).reduce((n,x)=>n+x.v,0);
   const bars=d.map((x,i)=>`<div class="xb"><span class="${i===13?"t":""}" style="height:${Math.max(4,Math.round(110*x.v/mx))}px"></span><small>${["D","L","M","M","G","V","S"][x.d.getDay()]}</small></div>`).join("");
   const dn=Object.keys(S.log).reduce((n,k)=>n+Object.keys(S.log[k]).filter(x=>x!=="_all").length,0),rc=Object.keys(S.recLog).reduce((n,k)=>n+Object.keys(S.recLog[k]).length,0);
-  const stat=[["Mini-step fatti",st.steps],["Obiettivi chiusi",st.goals],["Fissi completati",dn],["Ricorrenti fatte",rc],["Serie record",st.best+" gg"],["Skin care",st.skin]];
+  const stat=[["Mini-step fatti",st.steps],["Obiettivi chiusi",st.goals],["Fissi completati",dn],["Ricorrenti fatte",rc],["Serie record",st.best+" gg"],["Skin care",st.skin],["Pesate",Object.keys(S.weight.log).length]];
   return `<section class="card"><div class="head"><div><h2>Ultimi 14 giorni</h2></div><span class="cnt">${tot} XP</span></div><div class="xchart">${bars}</div><p class="sub">Ultimi 7 giorni: ${wk} XP. Media: ${Math.round(tot/14)} XP al giorno.</p></section>
   <div class="grid mini2">${stat.map(x=>`<div class="card"><div class="big2">${x[1]}</div><div class="tn">${x[0]}</div></div>`).join("")}</div>
   <h3 class="sec">Raccolta punti</h3>${tilesGrid(st)}`;
@@ -446,6 +459,56 @@ function closeMenu(){
   d.classList.remove("open");d.setAttribute("aria-hidden","true");$("burger").setAttribute("aria-expanded","false");$("ovl").classList.remove("on");document.body.classList.remove("lock");
   setTimeout(()=>{$("ovl").hidden=true},260);
 }
+function wKeys(){return Object.keys(S.weight.log).sort()}
+function wcur(){const k=wKeys();return k.length?S.weight.log[k[k.length-1]]:null}
+function wfirst(){const k=wKeys();return k.length?S.weight.log[k[0]]:null}
+function wStart(){return S.weight.start!=null?S.weight.start:wfirst()}
+function fkg(v){return v==null?"—":(Math.round(v*10)/10).toFixed(1).replace(".",",")}
+function wPct(){const s=wStart(),c=wcur(),t=S.weight.target;if(s==null||c==null||t==null||s===t)return 0;return Math.max(0,Math.min(100,Math.round(100*(s-c)/(s-t))))}
+function wSpan(){const k=wKeys();if(!k.length)return null;const from=new Date((S.weight.from||k[0])+"T12:00:00"),end=new Date((S.weight.by||"2027-12-31")+"T12:00:00");return{days:Math.max(1,Math.round((end-from)/864e5)),elapsed:Math.round((Date.now()-from)/864e5)}}
+function wExpected(off){const s=wStart(),t=S.weight.target,sp=wSpan();if(s==null||t==null||!sp)return null;const r=Math.max(0,Math.min(1,(sp.elapsed+(off||0))/sp.days));return s+(t-s)*r}
+function wWeek(){const a=wExpected(0),b=wExpected(7);if(a==null||b==null)return null;const cur=wcur(),diff=cur==null?null:+(cur-a).toFixed(1);return{from:a,to:b,delta:+(a-b).toFixed(1),diff,ok:diff==null?null:diff<=0.4}}
+function wMonth(){const a=wExpected(0),b=wExpected(30);if(a==null||b==null)return null;const cur=wcur(),diff=cur==null?null:+(cur-a).toFixed(1);return{from:a,to:b,delta:+(a-b).toFixed(1),diff,ok:diff==null?null:diff<=0.6}}
+function pesoHTML(){
+  const c=wcur(),t=S.weight.target,s=wStart(),p=wPct(),wk=wWeek();
+  if(c==null)return '<section class="card"><div class="head"><div><h2>Peso</h2></div><span class="cnt">da iniziare</span></div><p class="sub" style="margin:8px 0 12px">Imposta peso di partenza e obiettivo dell\'anno, poi registra la prima pesata.</p><button class="btn wbtn" data-tab="peso">Apri il peso</button></section>';
+  const delta=s!=null?+(c-s).toFixed(1):null;
+  const chipTxt=wk?(wk.delta>=0?"−":"+")+fkg(Math.abs(wk.delta))+" kg a settimana":"obiettivo da impostare";
+  return '<section class="card" data-tab="peso" role="button" tabindex="0" aria-label="Apri il peso"><div class="head"><div><h2>Peso</h2></div><span class="cnt">'+(t!=null?"obiettivo "+fkg(t)+" kg":"")+'</span></div>'
+   +'<div class="hrow" style="margin:10px 0 0;align-items:center"><div><span class="big">'+fkg(c)+'<small> kg</small></span><p class="sub" style="margin:2px 0 0">'+(delta!=null?(delta>0?"+":"−")+fkg(Math.abs(delta))+" kg dall\'inizio":"")+'</p></div>'
+   +'<div style="text-align:right"><b style="font-size:26px;letter-spacing:-.04em">'+p+'%</b><p class="sub" style="margin:0">del percorso</p></div></div>'
+   +'<div class="bar" style="margin-top:12px"><i style="width:'+p+'%"></i></div>'
+   +'<p class="sub" style="margin:8px 0 0"><span class="chip2 '+(wk&&wk.ok===false?"off":"ok")+'">'+chipTxt+'</span></p></section>';
+}
+function viewPeso(){
+  const c=wcur(),t=S.weight.target,s=wStart(),p=wPct(),wk=wWeek(),mo=wMonth(),k=wKeys();
+  const serie=k.slice(-12),vals=serie.map(x=>S.weight.log[x]);
+  const mn=vals.length?Math.min.apply(null,vals):0,mx=vals.length?Math.max.apply(null,vals):0;
+  let bars='<div class="empty small">Ancora nessuna pesata.</div>';
+  if(serie.length){
+    bars='<div class="wchart">'+serie.map((key,i)=>{
+      const hh=mx===mn?60:Math.max(8,Math.round(100*(S.weight.log[key]-mn)/Math.max(.1,mx-mn)));
+      return '<div class="wb'+(i===serie.length-1?' t':'')+'"><i style="height:'+hh+'%"></i><small>'+key.slice(8)+'/'+key.slice(5,7)+'</small></div>';
+    }).join('')+'</div>';
+  }
+  const row=function(lab,obj){
+    if(!obj)return '<div class="wrow"><div><small>'+lab+'</small><b>—</b></div><span class="chip2">da configurare</span></div>';
+    return '<div class="wrow"><div><small>'+lab+'</small><b>'+fkg(obj.to)+' kg</b></div><div style="text-align:right"><small>da '+fkg(obj.from)+' kg</small> <span class="chip2 '+(obj.ok===false?'off':'ok')+'">'+(obj.delta>=0?'−':'+')+fkg(Math.abs(obj.delta))+' kg</span></div></div>';
+  };
+  const rest=c!=null&&t!=null?Math.abs(t-c):null;
+  const by=S.weight.by||"2027-12-31";
+  const msg=rest==null?"Registra la prima pesata per iniziare.":(rest<=0.2?"Obiettivo raggiunto, bestia.":"Mancano "+fkg(rest)+" kg al "+by.slice(8)+"/"+by.slice(5,7));
+  return '<section class="card"><div class="head"><div><h2>Obiettivo 2027</h2></div><span class="cnt">'+p+'%</span></div>'
+   +'<div class="stats3" style="margin-top:12px"><div><b>'+fkg(s)+'</b><small>partenza</small></div><div><b>'+fkg(c)+'</b><small>oggi</small></div><div><b>'+fkg(t)+'</b><small>obiettivo</small></div></div>'
+   +'<div class="bar" style="margin-top:14px"><i style="width:'+p+'%"></i></div>'
+   +'<p class="sub" style="margin:8px 0 0">'+msg+'</p></section>'
+   +'<section class="card"><div class="head"><div><h2>Traguardi</h2></div><span class="cnt">sul ritmo giusto</span></div>'
+   +row("Questa settimana",wk)+row("Questo mese",mo)
+   +'<p class="sub" style="margin:10px 0 0">Si aggiornano da soli a ogni pesata, calcolati sulla strada che resta fino alla data obiettivo.</p></section>'
+   +'<section class="card"><div class="head"><div><h2>Registra una pesata</h2></div></div><div class="mini" style="margin-top:10px"><input type="text" inputmode="decimal" id="wv" placeholder="Es. 82,4" maxlength="6" aria-label="Peso in kg"><button class="btn" data-act="wsave">Salva oggi</button></div><p class="sub" style="margin:8px 0 0">Una al giorno, la mattina appena sveglio. +5 XP a pesata.</p></section>'
+   +'<section class="card"><div class="head"><div><h2>Andamento</h2></div><span class="cnt">ultime '+serie.length+' pesate</span></div>'+bars+'</section>'
+   +'<section class="card"><div class="head"><div><h2>Impostazioni peso</h2></div></div><div class="mini" style="margin-top:10px"><input type="text" inputmode="decimal" id="ws" placeholder="Partenza" value="'+(s==null?"":fkg(s))+'" aria-label="Peso di partenza"><input type="text" inputmode="decimal" id="wt" placeholder="Obiettivo" value="'+(t==null?"":fkg(t))+'" aria-label="Peso obiettivo"></div><div class="mini"><input type="text" id="wby" value="'+by+'" aria-label="Data obiettivo"><button class="btn" data-act="wcfg">Salva</button></div><p class="sub" style="margin:8px 0 0">Data obiettivo nel formato 2027-12-31.</p></section>';
+}
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-act]");if(!t)return;
   if(t.dataset.tab){go(t.dataset.tab);return}
@@ -467,6 +530,8 @@ document.addEventListener("click",e=>{
   else if(act==="edel"){e.preventDefault();S.events=S.events.filter(x=>x.id!=t.dataset.e)}
   else if(act==="nudge"){nextMsg();return}
   else if(act==="mclose"){closeMenu();return}
+  else if(act==="wsave"){const raw=$("wv").value.trim().replace(",",".");const v=parseFloat(raw);if(!raw||!isFinite(v)||v<25||v>300){toast("Scrivi un peso valido, es. 82,4");return}S.weight.log[dkey()]=v;save();toast("Pesata salvata. +5 XP"+"");}
+  else if(act==="wcfg"){const gv=x=>parseFloat(String(x).trim().replace(",","."));const st=gv($("ws").value),tg=gv($("wt").value),by=$("wby").value.trim();if(!isFinite(st)||st<25||st>300||!isFinite(tg)||tg<25||tg>300){toast("Controlla i due pesi, es. 84 e 78");return}if(st===tg){toast("Partenza e obiettivo non possono coincidere");return}if(!/^\d{4}-\d{2}-\d{2}$/.test(by)){toast("La data va scritta come 2027-12-31");return}S.weight.start=st;S.weight.target=tg;S.weight.by=by;S.weight.from=S.weight.from||dkey();save();toast("Obiettivo aggiornato");}
   else if(act==="mtheme"){S.theme=t.dataset.th;save();applyTheme();$("dwrap").innerHTML=drawerHTML();return}
   else if(act==="mexport"){const b=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="il-mio-2027-backup-"+dkey()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Backup scaricato");return}
   else if(act==="mreset"){if(!t.dataset.sure){t.dataset.sure="1";t.firstElementChild.textContent="Sicuro? Tocca ancora";return}const pf=S.profile,th=S.theme;S={goals:[],seen:[],rewards:[],daily:defDaily(),events:[],rec:[],recLog:{},log:{},weekly:{},profile:pf,theme:th};save();closeMenu();go("home");return}
