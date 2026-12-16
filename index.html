@@ -139,12 +139,44 @@ label.st span{flex:1}
 .toast.s{opacity:1;transform:translate(-50%,0)}
 .foot{text-align:center;margin-top:28px}
 .foot button{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+
+/* ---- menu hamburger: profilo e impostazioni ---- */
+.burger{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:color-mix(in srgb,var(--w) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
+.burger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.burger:active{transform:scale(.93)}
+.ovl{position:fixed;inset:0;background:rgba(4,8,22,.58);opacity:0;transition:opacity .25s;z-index:50;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ovl.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(86vw,350px);z-index:60;transform:translateX(102%);transition:transform .34s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,var(--bg)),var(--bg) 44%);border-left:1px solid var(--bd);box-shadow:-24px 0 60px rgba(0,0,0,.45);padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(26px + env(safe-area-inset-bottom,0px));overflow-y:auto;color:var(--ink)}
+.drawer.open{transform:none}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dme{display:flex;gap:12px;align-items:center;min-width:0}
+.av2{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#0A1224;background:linear-gradient(135deg,var(--c),var(--a))}
+.dme strong{display:block;font-size:17px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dme small{color:var(--mute);font-size:13px}
+.x2{flex:none;background:var(--surf);border:1px solid var(--bd);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;padding:0 0 2px}
+.sec2{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:22px 2px 8px}
+.fld{display:block}
+.fld span{display:block;font-size:13px;color:var(--mute);margin:0 2px 6px}
+.fld input{width:100%}
+.seg{display:flex;gap:8px}
+.sg{flex:1;padding:11px 8px;border-radius:14px;border:1px solid var(--bd);background:var(--surf);color:var(--mute);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sg.on{background:var(--a);border-color:var(--a);color:#0A1224}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats3 div{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:12px 6px;text-align:center}
+.stats3 b{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.1}
+.stats3 small{color:var(--mute);font-size:11px}
+.row-btn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;margin-bottom:8px;border-radius:16px;border:1px solid var(--bd);background:var(--surf);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.row-btn .rv{color:var(--mute);font-size:13px}
+body.lock{overflow:hidden}
+:root[data-theme="grafite"]{--bg:#0e1318;--w:#1b222b;--surf:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--ink:#eaf0f4;--mute:#93a1ad;--acc2:rgba(255,255,255,.1);color-scheme:dark}
 </style>
 </head>
 <body>
+<button id="burger" class="burger" aria-label="Profilo e impostazioni" aria-expanded="false" aria-controls="drawer" title="Profilo e impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="ovl" id="ovl" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Profilo e impostazioni"><div id="dwrap"></div></aside>
 <main>
   <div id="view"></div>
-  <div class="foot"><button id="reset">Resetta tutto</button></div>
 </main>
 <div class="toast" id="toast"></div>
 <script>
@@ -173,7 +205,7 @@ function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+
 function weekKey(x){const d=x?new Date(x):new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return dkey(d)}
 let S={goals:[],seen:[],rewards:[]},tab="home",ED=null,NUDGE=0,CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:dkey()};
 try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
-S.rewards=S.rewards||[];S.seen=S.seen||[];S.goals=S.goals||[];S.daily=S.daily||defDaily();S.events=S.events||[];S.rec=S.rec||[];S.recLog=S.recLog||{};S.log=S.log||{};S.weekly=S.weekly||{};
+S.rewards=S.rewards||[];S.seen=S.seen||[];S.goals=S.goals||[];S.profile=S.profile||{name:"Lorenzo"};S.theme=S.theme||"notte";S.daily=S.daily||defDaily();S.events=S.events||[];S.rec=S.rec||[];S.recLog=S.recLog||{};S.log=S.log||{};S.weekly=S.weekly||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -246,7 +278,7 @@ function viewRewards(st){
   if(!S.rewards.length)return h+`<div class="empty">Zero premi, che tristezza. Scrivi cosa ti regali e a che traguardo si sblocca.</div>`;
   return h+S.rewards.map(r=>{const u=unl(r,st);return `<div class="card rw ${u||r.done?"":"lock"}"><div><strong>${esc(r.t)}</strong><small>${r.done?"Riscattato ✓":u?"Sbloccato, vai a prendertelo":"Bloccato: serve "+cond(r)}</small></div><div>${u&&!r.done?`<button class="btn" data-act="claim" data-r="${r.id}">Riscatta</button>`:""}<button class="x" data-act="delrew" data-r="${r.id}" aria-label="Elimina premio">×</button></div></div>`}).join("");
 }
-function greet(){const h=new Date().getHours();return h<6?"Ancora sveglio? Bestia. Ma un mini-step e poi dormi.":h<12?"Buongiorno, bestia. Che si fa oggi?":h<18?"Metà giornata andata, ma un mini-step ci sta sempre.":"Serata: chiudi un ultimo passo e poi ti rilassi, daje."}
+function greet(){const nm=((S.profile&&S.profile.name)||"").trim();const pre=nm?nm+", ":"";const h=new Date().getHours();return pre+(h<6?"ancora sveglio? Bestia. Ma un mini-step e poi dormi.":h<12?"buongiorno, bestia. Che si fa oggi?":h<18?"metà giornata andata, ma un mini-step ci sta sempre.":"serata: chiudi un ultimo passo e poi ti rilassi, daje.")}
 function coachList(st,area){
   const gs=area?S.goals.filter(g=>g.area===area):S.goals,L=[],nm=t=>"«"+t+"»";
   if(!area){
@@ -386,6 +418,31 @@ function commit(inp){
   if(g&&v){if(ED.i<0)g.title=v;else g.steps[ED.i].t=v}
   ED=null;save();render();
 }
+
+function applyTheme(){document.documentElement.dataset.theme=S.theme==="grafite"?"grafite":"notte"}
+function drawerHTML(){
+  const st=stats(),nm=(S.profile&&S.profile.name)||"Lorenzo",ini=(nm.trim().charAt(0)||"L").toUpperCase(),th=S.theme||"notte";
+  return `<div class="dtop"><div class="dme"><span class="av2" aria-hidden="true">${esc(ini)}</span><div><strong>${esc(nm)}</strong><small>Livello ${st.level} · ${st.xp} XP</small></div></div><button class="x2" data-act="mclose" aria-label="Chiudi">×</button></div>
+  <p class="sec2">Profilo</p>
+  <label class="fld"><span>Come ti chiami</span><input type="text" id="pfname" maxlength="24" value="${esc(nm)}" placeholder="Il tuo nome" autocomplete="give-name"></label>
+  <p class="sub" style="margin:8px 2px 0">Lo uso per il saluto in home e per l’iniziale del profilo.</p>
+  <div class="stats3" style="margin-top:14px"><div><b>${st.goals}</b><small>obiettivi chiusi</small></div><div><b>${st.steps}</b><small>mini-step</small></div><div><b>${st.best}</b><small>giorni di serie</small></div></div>
+  <p class="sec2">Aspetto</p>
+  <div class="seg" role="group" aria-label="Tema"><button class="sg${th==="notte"?" on":""}" data-act="mtheme" data-th="notte">Notte blu</button><button class="sg${th==="grafite"?" on":""}" data-act="mtheme" data-th="grafite">Grafite</button></div>
+  <p class="sec2">Dati</p>
+  <button class="row-btn" data-act="mexport"><span>Scarica un backup</span><span class="rv">.json</span></button>
+  <button class="row-btn" data-act="mreset" id="reset"><span>Resetta tutto</span><span class="rv">azzera i dati</span></button>
+  <p class="sub" style="margin:16px 2px 0;font-size:12px">Il mio 2027 · versione web. I dati restano su questo dispositivo.</p>`;
+}
+function openMenu(){
+  const d=$("drawer");$("dwrap").innerHTML=drawerHTML();$("ovl").hidden=false;d.classList.add("open");d.setAttribute("aria-hidden","false");$("burger").setAttribute("aria-expanded","true");document.body.classList.add("lock");
+  requestAnimationFrame(()=>$("ovl").classList.add("on"));
+}
+function closeMenu(){
+  const d=$("drawer");if(!d.classList.contains("open"))return;
+  d.classList.remove("open");d.setAttribute("aria-hidden","true");$("burger").setAttribute("aria-expanded","false");$("ovl").classList.remove("on");document.body.classList.remove("lock");
+  setTimeout(()=>{$("ovl").hidden=true},260);
+}
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-act]");if(!t)return;
   if(t.dataset.tab){go(t.dataset.tab);return}
@@ -406,6 +463,10 @@ document.addEventListener("click",e=>{
   else if(act==="eedit"){e.preventDefault();ED={ev:+t.dataset.e};return render()}
   else if(act==="edel"){e.preventDefault();S.events=S.events.filter(x=>x.id!=t.dataset.e)}
   else if(act==="nudge"){nextMsg();return}
+  else if(act==="mclose"){closeMenu();return}
+  else if(act==="mtheme"){S.theme=t.dataset.th;save();applyTheme();$("dwrap").innerHTML=drawerHTML();return}
+  else if(act==="mexport"){const b=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="il-mio-2027-backup-"+dkey()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Backup scaricato");return}
+  else if(act==="mreset"){if(!t.dataset.sure){t.dataset.sure="1";t.firstElementChild.textContent="Sicuro? Tocca ancora";return}const pf=S.profile,th=S.theme;S={goals:[],seen:[],rewards:[],daily:defDaily(),events:[],rec:[],recLog:{},log:{},weekly:{},profile:pf,theme:th};save();closeMenu();go("home");return}
   
   else if(!g)return;
   else if(act==="addstep"){const v=card.querySelector("[data-ns]").value.trim();if(!v)return;g.steps.push({t:v,done:false})}
@@ -417,6 +478,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   const t=e.target,ac=t.dataset.act;
+  if(t.id==="pfname"){S.profile=S.profile||{};S.profile.name=t.value.trim()||"Lorenzo";save();$("dwrap").innerHTML=drawerHTML();return}
   if(ac==="rtog"){const k=t.dataset.k,L=S.recLog[k]=S.recLog[k]||{};if(t.checked){L[t.dataset.r]=true;toast("Ricorrente fatta. +5 XP")}else delete L[t.dataset.r];if(!Object.keys(L).length)delete S.recLog[k];save();render();return}
   if(ac==="etog"){const x=S.events.find(y=>y.id==t.dataset.e);if(x){x.x=t.checked;if(t.checked)toast(EM[Math.floor(Math.random()*EM.length)])}save();render();return}
   if(ac==="dtog"){
@@ -452,8 +514,11 @@ document.addEventListener("keydown",e=>{
   const b=e.target.parentElement.querySelector(".btn");if(b)b.click();
 });
 $("reset").onclick=()=>{const b=$("reset");if(!b.dataset.s){b.dataset.s=1;b.textContent="Sicuro? Tocca ancora";return}S={goals:[],seen:[],rewards:[],daily:defDaily(),events:[],rec:[],recLog:{},log:{},weekly:{}};save();b.dataset.s="";b.textContent="Resetta tutto";tab="home";render()};
+$("burger").onclick=openMenu;
+$("ovl").onclick=closeMenu;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 setInterval(()=>{if(!$("cm")||document.hidden||ED)return;nextMsg()},9000);
-render();
+applyTheme();render();
 </script>
 </body>
 </html>
