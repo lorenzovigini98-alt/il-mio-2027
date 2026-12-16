@@ -231,7 +231,7 @@ function viewHome(st){
   return `<section class="hero" data-tab="xp" role="button" tabindex="0" aria-label="Apri raccolta punti"><span class="chip">2027</span><h1>${HERO[Math.min(st.level-1,9)].slice(0,-1)}<span class="dot">.</span></h1>
   <div class="hrow"><p class="sub"><b>Lv ${st.level}, ${LEVELS[Math.min(st.level-1,9)]}</b><br>${st.xp%100}/100 XP al prossimo livello</p><div class="ring"><svg viewBox="0 0 124 124"><g fill="none" stroke-width="9" stroke-linecap="round">${rings}</g></svg><b>${st.level}</b></div></div>
   <div class="xpbar"><i style="width:${st.xp%100}%"></i></div><div class="spark">${spark()}</div><p class="sub hint">Andamento XP, tocca per l’overview ›</p></section>${coachHTML(st,null)}${giornataHTML()}${oggiHTML()}${prevHTML()}
-  <div class="grid"><button class="tile wide" data-tab="calendario" style="--c:${HOME}"><span class="tl">Calendario</span><span class="big">${weekCount()}<small> in settimana</small></span><span class="tn">tocca per vedere tutto il mese</span></button>
+  <div class="grid">${tiles}<button class="tile wide" data-tab="calendario" style="--c:${HOME}"><span class="tl">Calendario</span><span class="big">${weekCount()}<small> in settimana</small></span><span class="tn">tocca per vedere tutto il mese</span></button>
   
   </div>`;
 }
@@ -513,7 +513,6 @@ document.addEventListener("keydown",e=>{
   if(e.key!=="Enter")return;
   const b=e.target.parentElement.querySelector(".btn");if(b)b.click();
 });
-$("reset").onclick=()=>{const b=$("reset");if(!b.dataset.s){b.dataset.s=1;b.textContent="Sicuro? Tocca ancora";return}S={goals:[],seen:[],rewards:[],daily:defDaily(),events:[],rec:[],recLog:{},log:{},weekly:{}};save();b.dataset.s="";b.textContent="Resetta tutto";tab="home";render()};
 $("burger").onclick=openMenu;
 $("ovl").onclick=closeMenu;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
