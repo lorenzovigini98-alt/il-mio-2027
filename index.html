@@ -114,6 +114,12 @@ label.st span{flex:1}
 .cd i{display:flex;gap:3px;height:5px}
 .cd u{width:5px;height:5px;border-radius:50%;background:var(--c)}
 .cd u.a{background:var(--a)}
+.cd u.r{background:var(--mute)}
+.subrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}
+.subrow:first-of-type{border-top:0}
+.submain{flex:1;min-width:0;display:flex;flex-direction:column}
+.submain b{font-size:15px}
+.subrow input{width:74px;flex:none;text-align:center}
 .cd.sel u{background:#0A1224}
 .tm{font-size:12px;font-weight:700;color:var(--a);min-width:42px}
 .up{display:flex;gap:10px;padding:5px 0;font-size:15px}.up b{min-width:108px;font-weight:700}.up span{color:var(--mute)}
@@ -221,6 +227,7 @@ function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+
 function weekKey(x){const d=x?new Date(x):new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return dkey(d)}
 let S={goals:[],seen:[],rewards:[]},tab="home",ED=null,NUDGE=0,CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:dkey()};
 try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+S.subs=S.subs||[{id:"iliad-mobile",n:"iliad mobile",a:null,c:"m",d:1,on:1},{id:"iliad-fibra",n:"iliad fibra",a:null,c:"m",d:1,on:1},{id:"netflix",n:"Netflix",a:null,c:"m",d:null,on:1},{id:"allianz",n:"Allianz Casa",a:null,c:"y",mo:2,d:null,on:1}];
 S.rewards=S.rewards||[];S.seen=S.seen||[];S.goals=S.goals||[];S.profile=S.profile||{name:"Lorenzo"};S.weight=S.weight||{log:{},start:null,target:null,by:"2027-12-31",from:null};S.theme=S.theme||"notte";S.daily=S.daily||defDaily();S.events=S.events||[];S.rec=S.rec||[];S.recLog=S.recLog||{};S.log=S.log||{};S.weekly=S.weekly||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -245,7 +252,7 @@ function viewHome(st){
   const nb=BADGES.filter(b=>b[5](st)).length,ready=S.rewards.filter(r=>unl(r,st)&&!r.done).length;
   return `<section class="hero" data-tab="xp" role="button" tabindex="0" aria-label="Apri raccolta punti"><span class="chip">2027</span><h1>${HERO[Math.min(st.level-1,9)].slice(0,-1)}<span class="dot">.</span></h1>
   <div class="hrow"><p class="sub"><b>Lv ${st.level}, ${LEVELS[Math.min(st.level-1,9)]}</b><br>${st.xp%100}/100 XP al prossimo livello</p><div class="ring"><svg viewBox="0 0 124 124"><g fill="none" stroke-width="9" stroke-linecap="round">${rings}</g></svg><b>${st.level}</b></div></div>
-  <div class="xpbar"><i style="width:${st.xp%100}%"></i></div><div class="spark">${spark()}</div><p class="sub hint">Andamento XP, tocca per l’overview ›</p></section>${coachHTML(st,null)}${giornataHTML()}${oggiHTML()}${prevHTML()}${pesoHTML()}
+  <div class="xpbar"><i style="width:${st.xp%100}%"></i></div><div class="spark">${spark()}</div><p class="sub hint">Andamento XP, tocca per l’overview ›</p></section>${coachHTML(st,null)}${giornataHTML()}${oggiHTML()}${prevHTML()}${rinnoviHTML()}${pesoHTML()}
   <div class="grid"><button class="tile wide" data-tab="calendario" style="--c:${HOME}"><span class="tl">Calendario</span><span class="big">${weekCount()}<small> in settimana</small></span><span class="tn">tocca per vedere tutto il mese</span></button>
   
   </div>`;
@@ -368,14 +375,33 @@ function prevHTML(){
   const rows=it.slice(0,6).map(x=>`<div class="up"><b>${rel(x.d,x.i)}</b><span>${x.h?x.h+" ":""}${esc(x.t)}</span></div>`).join("")||`<div class="empty small">Niente in vista nei prossimi 7 giorni.</div>`;
   return `<section class="card"><div class="head"><div><h2>In arrivo</h2></div><button class="x" data-tab="calendario" style="font-size:13px">Calendario ›</button></div>${rows}</section>`;
 }
+
+function subOn(k){const d=+k.slice(8,10),mo=+k.slice(5,7);return S.subs.filter(s=>s.on&&(s.c==="m"?(s.d||0)===d:(s.mo||0)===mo&&(!s.d||s.d===d)))}
+function nextSub(s){const now=new Date();now.setHours(0,0,0,0);if(s.c==="m"){if(!s.d)return null;let dt=new Date(now.getFullYear(),now.getMonth(),s.d);if(dt<now)dt=new Date(now.getFullYear(),now.getMonth()+1,s.d);return dt}let dt=new Date(now.getFullYear(),(s.mo||1)-1,s.d||1);if(dt<now)dt=new Date(now.getFullYear()+1,(s.mo||1)-1,s.d||1);return dt}
+function subLeft(s){const n=nextSub(s);if(n==null)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((n-t)/864e5)}
+function eur(v){return v==null||v===""?"—":"€ "+Number(v).toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function cadenza(s){return s.c==="m"?"ogni mese"+(s.d?" il "+s.d:""):"annuale, "+MESI[(s.mo||1)-1]}
+function mensile(s){return s.a==null?0:(s.c==="m"?Number(s.a):Number(s.a)/12)}
+function subsHTML(){
+  const rows=S.subs.map(s=>{const l=subLeft(s);return `<div class="subrow"><div class="submain"><b>${esc(s.n)}</b><span class="tn">${cadenza(s)}${l!=null?" · tra "+l+" gg":""}</span></div><input type="text" inputmode="decimal" data-act="subamt" data-s="${s.id}" value="${s.a==null?"":s.a}" placeholder="€" aria-label="Importo ${esc(s.n)}"><input type="text" inputmode="numeric" data-act="subday" data-s="${s.id}" value="${s.d||""}" placeholder="gg" aria-label="Giorno ${esc(s.n)}"></div>`}).join("");
+  const tot=S.subs.reduce((n,s)=>n+mensile(s),0);
+  return `<section class="card"><div class="head"><div><h2>Abbonamenti</h2></div><span class="cnt">${eur(tot)}/mese</span></div><p class="sub" style="margin:4px 0 10px">Importi e giorno di addebito li compili tu una volta sola: restano salvati. Promemoria 3 giorni prima.</p>${rows}</section>`;
+}
+function rinnoviHTML(){
+  const list=S.subs.map(s=>({s,l:subLeft(s)})).filter(x=>x.l!=null).sort((a,b)=>a.l-b.l).slice(0,4);
+  if(!list.length)return "";
+  const soon=list.some(x=>x.l<=3);
+  const rows=list.map(x=>`<div class="up"><b>${x.l===0?"Oggi":x.l===1?"Domani":"tra "+x.l+" gg"}</b><span>${esc(x.s.n)} · ${eur(x.s.a)}</span></div>`).join("");
+  return `<section class="card${soon?" done":""}"><div class="head"><div><h2>Prossimi rinnovi</h2></div><button class="x" data-tab="calendario" style="font-size:13px">Gestisci ›</button></div>${rows}${soon?'<p class="sub" style="margin:8px 0 0">Promemoria: addebito in arrivo, controlla la copertura.</p>':''}</section>`;
+}
 function viewCal(){
   const y=CAL.y,m=CAL.m,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),td=dkey();
   let cells="";for(let i=0;i<off;i++)cells+="<span></span>";
-  for(let d=1;d<=dim;d++){const k=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=S.events.some(e=>e.d===k),all=(S.log[k]||{})._all;cells+=`<button class="cd ${k===td?"today":""} ${k===CAL.sel?"sel":""}" data-act="cday" data-k="${k}"><span>${d}</span><i>${n?"<u></u>":""}${all?'<u class="a"></u>':""}</i></button>`}
+  for(let d=1;d<=dim;d++){const k=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=S.events.some(e=>e.d===k),all=(S.log[k]||{})._all;cells+=`<button class="cd ${k===td?"today":""} ${k===CAL.sel?"sel":""}" data-act="cday" data-k="${k}"><span>${d}</span><i>${n?"<u></u>":""}${all?'<u class="a"></u>':""}${subOn(k).length?'<u class="r"></u>':""}</i></button>`}
   const L=evOf(CAL.sel),lg=S.log[CAL.sel]||{},dn=S.daily.filter(x=>lg[x.id]).length,sel=new Date(CAL.sel+"T12:00:00"),we=[0,6].includes(sel.getDay());
   return `<div class="calh"><button class="back" data-act="cprev" aria-label="Mese precedente">‹</button><strong>${cap(MESI[m])} ${y}</strong><button class="back" data-act="cnext" aria-label="Mese successivo">›</button></div>
   <div class="cal">${["L","M","M","G","V","S","D"].map(x=>`<span class="wd">${x}</span>`).join("")}${cells}</div>
-  <section class="card"><div class="head"><div><h2>${cap(fmtDay(CAL.sel))}</h2></div></div>${dayRows(CAL.sel)||`<div class="empty small">Niente in agenda.</div>`}${evAdd(CAL.sel)}${CAL.sel<=td?`<div class="wkh">Fissi</div><p class="sub">${dn}/${S.daily.length} completati${lg._all?", giornata perfetta":""}</p>`:""}${we?`<p class="sub" style="margin-top:8px">${S.weekly[weekKey(sel)]?"Skin care del weekend: fatta ✓":"Weekend: skin care in programma"}</p>`:""}</section>${recCard()}`;
+  <section class="card"><div class="head"><div><h2>${cap(fmtDay(CAL.sel))}</h2></div></div>${dayRows(CAL.sel)||`<div class="empty small">Niente in agenda.</div>`}${evAdd(CAL.sel)}${CAL.sel<=td?`<div class="wkh">Fissi</div><p class="sub">${dn}/${S.daily.length} completati${lg._all?", giornata perfetta":""}</p>`:""}${we?`<p class="sub" style="margin-top:8px">${S.weekly[weekKey(sel)]?"Skin care del weekend: fatta ✓":"Weekend: skin care in programma"}</p>`:""}</section>${recCard()}${subsHTML()}`;
 }
 function swapMsg(txt){
   const m=$("cm"),c=m&&m.closest(".coach");if(!m||m.textContent===txt)return;
@@ -414,7 +440,7 @@ function viewXp(st){
 }
 function recOn(r,k){return k>=r.from&&r.days.includes(new Date(k+"T12:00:00").getDay())}
 function recRow(r,k){const dn=(S.recLog[k]||{})[r.id];return `<label class="st ${dn?"d":""}"><input type="checkbox" data-act="rtog" data-r="${r.id}" data-k="${k}" ${dn?"checked":""} ${k>dkey()?"disabled":""}>${r.h?`<small class="tm">${r.h}</small>`:""}<span>${esc(r.t)}<small class="wk">ricorrente, +5 XP</small></span></label>`}
-function dayRows(k){const it=evOf(k).map(e=>({h:e.h||"",x:evRow(e)}));S.rec.filter(r=>recOn(r,k)).forEach(r=>it.push({h:r.h||"",x:recRow(r,k)}));it.sort((a,b)=>(a.h||"99:99")<(b.h||"99:99")?-1:1);return it.map(i=>i.x).join("")}
+function dayRows(k){const it=evOf(k).map(e=>({h:e.h||"",x:evRow(e)}));subOn(k).forEach(s=>it.push({h:"00:00",x:`<div class="st"><span>Rinnovo ${esc(s.n)}${s.a!=null?" · "+eur(s.a):""}</span></div>`}));S.rec.filter(r=>recOn(r,k)).forEach(r=>it.push({h:r.h||"",x:recRow(r,k)}));it.sort((a,b)=>(a.h||"99:99")<(b.h||"99:99")?-1:1);return it.map(i=>i.x).join("")}
 function dayNames(ds){return [1,2,3,4,5,6,0].filter(n=>ds.includes(n)).map(n=>["Dom","Lun","Mar","Mer","Gio","Ven","Sab"][n]).join(" ")}
 function recCard(){
   return `<section class="card"><div class="head"><div><h2>Ricorrenti</h2></div></div>${S.rec.length?S.rec.map(r=>`<div class="st"><span>${esc(r.t)}<small class="wk">${r.h?r.h+", ":""}${dayNames(r.days)}</small></span><button class="x" data-act="rdel" data-r="${r.id}" aria-label="Elimina">×</button></div>`).join(""):`<div class="empty small">Nessuna ricorrenza. Prova con «Palestra» il lun, mer e ven.</div>`}<div class="mini"><input type="text" placeholder="Nuova ricorrente…" maxlength="70" id="nrt"><input type="time" id="nrh" aria-label="Ora"></div><div class="dchips">${[1,2,3,4,5,6,0].map((n,i)=>`<label class="dc"><input type="checkbox" value="${n}"><span>${"LMMGVSD"[i]}</span></label>`).join("")}</div><button class="btn wbtn" data-act="radd">Aggiungi ricorrente, +5 XP a volta</button></section>`;
@@ -528,6 +554,7 @@ document.addEventListener("click",e=>{
   else if(act==="eadd"){const v=$("ne").value.trim();if(!v)return;S.events.push({id:Date.now(),d:t.dataset.date,h:$("nt").value||"",t:v})}
   else if(act==="eedit"){e.preventDefault();ED={ev:+t.dataset.e};return render()}
   else if(act==="edel"){e.preventDefault();S.events=S.events.filter(x=>x.id!=t.dataset.e)}
+  else if(act==="subtog"){const s=S.subs.find(x=>x.id===t.dataset.s);if(s){s.on=s.on?0:1;save();render()}return}
   else if(act==="nudge"){nextMsg();return}
   else if(act==="mclose"){closeMenu();return}
   else if(act==="wsave"){const raw=$("wv").value.trim().replace(",",".");const v=parseFloat(raw);if(!raw||!isFinite(v)||v<25||v>300){toast("Scrivi un peso valido, es. 82,4");return}S.weight.log[dkey()]=v;save();toast("Pesata salvata. +5 XP"+"");}
@@ -547,6 +574,8 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{
   const t=e.target,ac=t.dataset.act;
   if(t.id==="pfname"){S.profile=S.profile||{};S.profile.name=t.value.trim()||"Lorenzo";save();$("dwrap").innerHTML=drawerHTML();return}
+  if(ac==="subamt"){const s=S.subs.find(x=>x.id===t.dataset.s);if(s){const v=parseFloat(String(t.value).trim().replace(",","."));s.a=isFinite(v)&&v>=0?v:null;save();render()}return}
+  if(ac==="subday"){const s=S.subs.find(x=>x.id===t.dataset.s);if(s){const d=parseInt(String(t.value).trim(),10);s.d=isFinite(d)&&d>=1&&d<=31?d:null;save();render()}return}
   if(ac==="rtog"){const k=t.dataset.k,L=S.recLog[k]=S.recLog[k]||{};if(t.checked){L[t.dataset.r]=true;toast("Ricorrente fatta. +5 XP")}else delete L[t.dataset.r];if(!Object.keys(L).length)delete S.recLog[k];save();render();return}
   if(ac==="etog"){const x=S.events.find(y=>y.id==t.dataset.e);if(x){x.x=t.checked;if(t.checked)toast(EM[Math.floor(Math.random()*EM.length)])}save();render();return}
   if(ac==="dtog"){
