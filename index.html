@@ -380,7 +380,7 @@ function subOn(k){const d=+k.slice(8,10),mo=+k.slice(5,7);return S.subs.filter(s
 function nextSub(s){const now=new Date();now.setHours(0,0,0,0);if(s.c==="m"){if(!s.d)return null;let dt=new Date(now.getFullYear(),now.getMonth(),s.d);if(dt<now)dt=new Date(now.getFullYear(),now.getMonth()+1,s.d);return dt}let dt=new Date(now.getFullYear(),(s.mo||1)-1,s.d||1);if(dt<now)dt=new Date(now.getFullYear()+1,(s.mo||1)-1,s.d||1);return dt}
 function subLeft(s){const n=nextSub(s);if(n==null)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((n-t)/864e5)}
 function eur(v){return v==null||v===""?"—":"€ "+Number(v).toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function cadenza(s){return s.c==="m"?"ogni mese"+(s.d?" il "+s.d:""):"annuale, "+MESI[(s.mo||1)-1]}
+function cadenza(s){if(s.c==="m")return s.d?"ogni mese il "+s.d:"ogni mese, giorno da impostare";return "annuale, "+MESI[(s.mo||1)-1]+(s.d?" il "+s.d:", giorno da impostare")}
 function mensile(s){return s.a==null?0:(s.c==="m"?Number(s.a):Number(s.a)/12)}
 function subsHTML(){
   const rows=S.subs.map(s=>{const l=subLeft(s);return `<div class="subrow"><div class="submain"><b>${esc(s.n)}</b><span class="tn">${cadenza(s)}${l!=null?" · tra "+l+" gg":""}</span></div><input type="text" inputmode="decimal" data-act="subamt" data-s="${s.id}" value="${s.a==null?"":s.a}" placeholder="€" aria-label="Importo ${esc(s.n)}"><input type="text" inputmode="numeric" data-act="subday" data-s="${s.id}" value="${s.d||""}" placeholder="gg" aria-label="Giorno ${esc(s.n)}"></div>`}).join("");
