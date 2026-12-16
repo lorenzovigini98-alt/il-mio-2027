@@ -168,6 +168,10 @@ label.st span{flex:1}
 .row-btn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;margin-bottom:8px;border-radius:16px;border:1px solid var(--bd);background:var(--surf);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:left}
 .row-btn .rv{color:var(--mute);font-size:13px}
 body.lock{overflow:hidden}
+:root[data-theme="giorno"]{--bg:#F5F2EC;--w:#FFFFFF;--surf:rgba(255,255,255,.76);--bd:rgba(24,32,64,.14);--ink:#131A32;--mute:#5B6583;--acc2:rgba(19,26,50,.09);color-scheme:light}
+:root[data-theme="giorno"] .glass,:root[data-theme="giorno"] .tile,:root[data-theme="giorno"] .card,:root[data-theme="giorno"] .b,:root[data-theme="giorno"] .hero,:root[data-theme="giorno"] .dhead,:root[data-theme="giorno"] .coach{box-shadow:0 10px 30px rgba(19,26,50,.09),inset 0 1px 0 rgba(255,255,255,.75)}
+:root[data-theme="giorno"] .drawer{background:linear-gradient(180deg,#FFF4EE,#F5F2EC 46%)}
+:root[data-theme="giorno"] .drchip{background:#FFFFFF}
 :root[data-theme="grafite"]{--bg:#0e1318;--w:#1b222b;--surf:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--ink:#eaf0f4;--mute:#93a1ad;--acc2:rgba(255,255,255,.1);color-scheme:dark}
 </style>
 </head>
@@ -419,7 +423,7 @@ function commit(inp){
   ED=null;save();render();
 }
 
-function applyTheme(){document.documentElement.dataset.theme=S.theme==="grafite"?"grafite":"notte"}
+function applyTheme(){document.documentElement.dataset.theme=["grafite","giorno"].includes(S.theme)?S.theme:"notte"}
 function drawerHTML(){
   const st=stats(),nm=(S.profile&&S.profile.name)||"Lorenzo",ini=(nm.trim().charAt(0)||"L").toUpperCase(),th=S.theme||"notte";
   return `<div class="dtop"><div class="dme"><span class="av2" aria-hidden="true">${esc(ini)}</span><div><strong>${esc(nm)}</strong><small>Livello ${st.level} · ${st.xp} XP</small></div></div><button class="x2" data-act="mclose" aria-label="Chiudi">×</button></div>
@@ -428,7 +432,7 @@ function drawerHTML(){
   <p class="sub" style="margin:8px 2px 0">Lo uso per il saluto in home e per l’iniziale del profilo.</p>
   <div class="stats3" style="margin-top:14px"><div><b>${st.goals}</b><small>obiettivi chiusi</small></div><div><b>${st.steps}</b><small>mini-step</small></div><div><b>${st.best}</b><small>giorni di serie</small></div></div>
   <p class="sec2">Aspetto</p>
-  <div class="seg" role="group" aria-label="Tema"><button class="sg${th==="notte"?" on":""}" data-act="mtheme" data-th="notte">Notte blu</button><button class="sg${th==="grafite"?" on":""}" data-act="mtheme" data-th="grafite">Grafite</button></div>
+  <div class="seg" role="group" aria-label="Tema"><button class="sg${th==="notte"?" on":""}" data-act="mtheme" data-th="notte">Notte</button><button class="sg${th==="grafite"?" on":""}" data-act="mtheme" data-th="grafite">Grafite</button><button class="sg${th==="giorno"?" on":""}" data-act="mtheme" data-th="giorno">Giorno</button></div>
   <p class="sec2">Dati</p>
   <button class="row-btn" data-act="mexport"><span>Scarica un backup</span><span class="rv">.json</span></button>
   <button class="row-btn" data-act="mreset" id="reset"><span>Resetta tutto</span><span class="rv">azzera i dati</span></button>
