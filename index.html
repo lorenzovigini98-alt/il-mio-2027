@@ -360,6 +360,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .v19rules li b{color:var(--ink);font-weight:700}
 .v19chk{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--v17bd);font-size:12px;font-weight:650;color:var(--a)}
 </style>
+<style id="v20-style">
+/* ===== v20: piano fisico nel calendario ===== */
+.v20fit{border-color:color-mix(in srgb,var(--a) 30%,var(--v17bd))!important}
+.v20sess{margin:14px 0 4px}
+.v20sess b{display:block;font-size:17px;font-weight:780;line-height:1.22;letter-spacing:-.015em}
+.v20meta{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 8px}
+.v20pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--v17bd)}
+.v20ex{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--v17bd)}
+.v20num{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:var(--a);background:color-mix(in srgb,var(--a) 11%,transparent);border:1px solid color-mix(in srgb,var(--a) 32%,transparent);margin-top:1px}
+.v20extxt{min-width:0;flex:1}
+.v20extxt b{display:block;font-size:14.5px;font-weight:700;line-height:1.3;letter-spacing:-.005em}
+.v20extxt small{display:block;margin-top:3px;color:var(--mute);font-size:12px;line-height:1.4}
+.v20extxt small b{display:inline;font-size:inherit;font-weight:700;color:var(--ink);letter-spacing:0}
+</style>
 </head>
 <body>
 <button id="burger" class="burger" aria-label="Profilo e impostazioni" aria-expanded="false" aria-controls="drawer" title="Profilo e impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -2524,6 +2538,107 @@ recCard=function(){return v19DietCardHTML()+_v19RecCard()};
 var _v19Render=render;
 render=function(){ensureV19();_v19Render()};
 ensureV19();
+render();
+})();
+</script>
+<script id="v20-fitness">
+/* ===== v20: piano fisico Ricomposizione 2027 nel calendario ===== */
+(function(){
+'use strict';
+var V20_START='2027-01-04',V20_END='2027-06-30';
+var V20_PHASES=[
+  {num:1,name:'Avvio e Adattamento',start:'2027-01-04',end:'2027-01-31'},
+  {num:2,name:'Costruzione e Progressione',start:'2027-02-01',end:'2027-03-28'},
+  {num:3,name:'Spinta e Definizione',start:'2027-03-29',end:'2027-05-16'},
+  {num:4,name:'Rifinitura Estiva',start:'2027-05-17',end:'2027-06-30'}
+];
+var V20_RULES=[
+  {k:'Settimane 1-4 (4 gen - 31 gen):',v:'impara la tecnica e il controllo; fermati a 2 ripetizioni dal cedimento.'},
+  {k:'Settimane 5-12 (1 feb - 28 mar):',v:'aggiungi +1-2 ripetizioni per serie oppure rallenta la fase di discesa a 3 secondi.'},
+  {k:'Settimane 13-21 (29 mar - giugno):',v:'inserisci 1-2 secondi di fermo in basso nei piegamenti/pike push-up o aumenta le serie (da 3 a 4).'},
+  {k:'Passi (NEAT):',v:'7.500-9.000 passi al giorno nei giorni d\'ufficio (martedì-venerdì); da maggio 8.500-10.000.'}
+];
+var V20_PLAN={
+  1:{type:'SPORT',title:'Basket + Core leggero',dur:95,steps:7500,ex:[
+    {n:'Mobilità caviglie e anche (pre-partita)',s:1,r:'5 min',rest:'0s'},
+    {n:'Allenamento Basket',s:1,r:'90 min',rest:'0s'},
+    {n:'Plank classico (defaticamento)',s:2,r:'30-45 s',rest:'45s'}
+  ]},
+  2:{type:'STRENGTH_A',title:'Forza A (Petto, Tricipiti, Core)',dur:25,steps:8000,ex:[
+    {n:'Piegamenti sulle braccia (push-up)',s:'3-4',r:'1-2 rip dal cedimento',rest:'90s'},
+    {n:'Diamond push-up (o mani strette)',s:3,r:'1-2 rip dal cedimento',rest:'90s'},
+    {n:'Chair/Bench dips (su sedia/divano)',s:3,r:'8-15 rip',rest:'60s'},
+    {n:'Hollow body hold (o dead bug lento)',s:3,r:'20-35 s',rest:'45s'}
+  ]},
+  3:{type:'CARDIO',title:'Corsa facile + Plank',dur:30,steps:8000,ex:[
+    {n:'Corsa lenta (ritmo chiacchiera)',s:1,r:'20-30 min',rest:'0s'},
+    {n:'Plank totale a fine corsa',s:2,r:'30 s',rest:'30s'}
+  ]},
+  4:{type:'STRENGTH_B',title:'Forza B (Schiena, Gambe, Core)',dur:25,steps:8000,ex:[
+    {n:'Rematore inverso sotto tavolo robusto (o Superman + angeli a terra)',s:'3-4',r:'8-12 rip',rest:'90s'},
+    {n:'Bulgarian split squat (piede dietro su sedia)',s:3,r:'8-12 per gamba',rest:'60s'},
+    {n:'Reverse lunges (affondi indietro)',s:'2-3',r:'10 per gamba',rest:'60s'},
+    {n:'Leg raise a terra (discesa controllata)',s:3,r:'8-12 rip',rest:'45s'}
+  ]},
+  5:{type:'CARDIO',title:'Corsa / Camminata veloce',dur:25,steps:8500,ex:[
+    {n:'Corsa facile o camminata in salita/veloce',s:1,r:'20-30 min',rest:'0s'}
+  ]},
+  6:{type:'STRENGTH_C',title:'Forza C (Spalle, Braccia, Core)',dur:25,steps:7500,ex:[
+    {n:'Pike push-up (focus spalle)',s:'3-4',r:'6-12 rip',rest:'90s'},
+    {n:'Piegamenti con pausa 1-2s in basso',s:3,r:'1-2 rip dal cedimento',rest:'90s'},
+    {n:'Curl bicipiti isometrico con asciugamano/stipite',s:3,r:'20-30 s tensione',rest:'60s'},
+    {n:'Plank + shoulder tap (bacino fermo)',s:3,r:'20-30 s',rest:'45s'}
+  ]},
+  0:{type:'RECOVERY',title:'Recupero attivo',dur:30,steps:6000,ex:[
+    {n:'Passeggiata leggera e stretching',s:1,r:'20-30 min',rest:'0s'}
+  ]}
+};
+function v20Diff(a,b){return Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5)}
+function v20Phase(k){for(var i=0;i<V20_PHASES.length;i++){var p=V20_PHASES[i];if(k>=p.start&&k<=p.end)return p}return null}
+function v20Rest(r){r=String(r||'');if(!r||r==='0s'||r==='0')return '';return r.replace(/(\d)s$/,'$1 s')}
+function v20Steps(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function v20ExHTML(ex){
+  return ex.map(function(e,i){
+    var rest=v20Rest(e.rest);
+    var meta='<b>'+esc(e.s)+' serie</b> × '+esc(e.r)+(rest?' · rec '+esc(rest):'');
+    return '<div class="v20ex"><span class="v20num">'+(i+1)+'</span><div class="v20extxt"><b>'+esc(e.n)+'</b><small>'+meta+'</small></div></div>';
+  }).join('');
+}
+function v20RulesHTML(){
+  return '<details class="v19rules" open><summary>Progressione e passi</summary><ul>'+V20_RULES.map(function(r){return '<li><b>'+esc(r.k)+'</b> '+esc(r.v)+'</li>'}).join('')+'</ul></details>';
+}
+function v20FitnessCardHTML(){
+  var td=dkey(),k=(typeof CAL!=='undefined'&&CAL&&CAL.sel)?CAL.sel:td;
+  var started=k>=V20_START,shown=started?k:V20_START;
+  var day=V20_PLAN[new Date(shown+'T12:00:00').getDay()],diff=v20Diff(shown,V20_START),week=Math.floor(diff/7)+1;
+  var ph=v20Phase(shown);
+  var cnt=!started?'dal 4 gennaio':(ph?'Fase '+ph.num:'dopo il piano');
+  var h='<section class="card v20fit" data-v20="fit"><div class="head"><div><h2>Piano fisico</h2></div><span class="cnt">'+cnt+'</span></div>';
+  if(!started){
+    var wait=v20Diff(V20_START,td);
+    h+='<p class="v19pre">Il piano parte <b>lunedì 4 gennaio 2027</b>'+(wait>0?' (tra '+wait+(wait===1?' giorno':' giorni')+')':'')+'. Ecco l\'anteprima del primo allenamento.</p>';
+  }else if(ph){
+    h+='<p class="v19sub">'+esc(cap(fmtDay(shown)))+' · giorno '+(diff+1)+' · settimana '+week+'</p>';
+  }else{
+    h+='<p class="v19sub">'+esc(cap(fmtDay(shown)))+'</p>';
+  }
+  if(ph)h+='<div class="v19tagrow"><span class="v19tag">'+esc('Fase '+ph.num+' · '+ph.name)+'</span></div>';
+  h+='<div class="v20sess"><b>'+esc(day.title)+'</b></div>';
+  h+='<div class="v20meta"><span class="v20pill">'+day.dur+' min</span><span class="v20pill">'+v20Steps(day.steps)+' passi</span><span class="v20pill">Solo corpo libero</span></div>';
+  h+=v20ExHTML(day.ex);
+  h+=v20RulesHTML();
+  if(ph)h+='<p class="v19chk">Fase '+ph.num+' fino a '+esc(fmtDay(ph.end))+' · zero attrezzi</p>';
+  else if(started&&!ph)h+='<p class="v19chk">Piano concluso il 30 giugno 2027 · scheda di mantenimento</p>';
+  h+='</section>';
+  return h;
+}
+var _v20RecCard=recCard;
+recCard=function(){
+  var h=_v20RecCard(),fit=v20FitnessCardHTML();
+  var marker='<section class="card"><div class="head"><div><h2>Ricorrenti</h2></div></div>';
+  var i=h.indexOf(marker);
+  return i>=0?h.slice(0,i)+fit+h.slice(i):h+fit;
+};
 render();
 })();
 </script>
