@@ -2561,8 +2561,7 @@ var _v19RecCard=recCard;
 recCard=function(){return v19DietCardHTML()+_v19RecCard()};
 var _v19Render=render;
 render=function(){ensureV19();_v19Render()};
-ensureV19();
-render();
+ensureV19();window.__v19diet={plan:V19_DIET,day:v19Day,checks:V19_CHECKS,start:V19_START};render();
 })();
 </script>
 <script id="v23-fitness">
@@ -3098,6 +3097,204 @@ var _v24EvRow=evRow;evRow=function(e){var h=_v24EvRow(e);if(e&&e.v24){var old='<
 var _v24Render=render;render=function(){ensureV24();_v24Render();if(V24.open)v24Paint()};
 if(typeof window!=='undefined')window.__v24={state:V24,parse:v24Parse,apply:v24Apply,confirmText:v24ConfirmText,panelHTML:v24PanelHTML,micButton:v24MicButton,open:v24Open,close:v24Close,listen:v24Listen,submit:v24Submit,answer:v24Answer,paint:v24Paint,msgsHTML:v24MsgsHTML,doneCount:v24DoneCount};
 ensureV24();render();
+})();
+
+</script>
+
+<style id="v25-style">
+/* ===== v25: menu senza Punti, card prossimo pasto, sezione Fisico ===== */
+.bnav{grid-template-columns:repeat(3,minmax(0,1fr)) 56px!important}
+@media(max-width:360px){.bnav{grid-template-columns:repeat(3,minmax(0,1fr)) 52px!important}}
+/* Prossimo pasto in Home */
+.v25meal{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--a,#ffb199) 26%,var(--bd,rgba(255,255,255,.12)));background:linear-gradient(150deg,color-mix(in srgb,var(--a,#ffb199) 7%,var(--surf,#191722)),var(--surf,#191722) 62%)}
+.v25meal:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#FFD36E,var(--a,#ffb199),#ff845e)}
+.v25meal .head{position:relative}
+.v25meal .cnt{font-size:11px;letter-spacing:.01em}
+.v25mealday{margin:5px 0 9px;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mute,#b8b1c2);line-height:1.3}
+.v25mealrow{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:17px;border:1px solid color-mix(in srgb,var(--a,#ffb199) 18%,var(--bd,rgba(255,255,255,.11)));background:color-mix(in srgb,var(--surf,#191722) 84%,#000)}
+.v25slot{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:60px;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.v25slot-pranzo{color:#2a1d05;background:linear-gradient(145deg,#FFE08A,#FFD36E);box-shadow:0 4px 12px rgba(255,211,110,.16)}
+.v25slot-cena{color:#17182d;background:linear-gradient(145deg,#C3CFFF,#9FB0FF);box-shadow:0 4px 12px rgba(159,176,255,.16)}
+.v25slot-extra{color:#25121a;background:linear-gradient(145deg,#FFD0C2,#FFB199)}
+.v25mealtxt{min-width:0;display:flex;flex-direction:column;gap:4px}
+.v25mealtxt b{font-size:15.5px;line-height:1.18;letter-spacing:-.02em;color:var(--ink,#fff7ef);overflow-wrap:anywhere}
+.v25mealtxt small{font-size:12px;line-height:1.42;color:var(--mute,#b8b1c2);font-weight:500}
+.v25mealhint{margin:9px 2px 0;font-size:11.5px;line-height:1.4;color:var(--mute,#b8b1c2)}
+.v25mealhint b{color:var(--ink,#fff7ef)}
+/* Sezione Fisico */
+.v25fit .v25stats{margin-top:12px}
+.v25fit .v25stats b{font-variant-numeric:tabular-nums}
+.v25reportsub{margin:9px 0 0;line-height:1.45}
+.v25today{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 11px;border-radius:16px;border:1px solid color-mix(in srgb,var(--a,#ffb199) 22%,var(--bd,rgba(255,255,255,.11)));background:color-mix(in srgb,var(--a,#ffb199) 6%,var(--surf,#191722))}
+.v25today.d{border-color:color-mix(in srgb,#6EE7A8 30%,var(--bd,rgba(255,255,255,.11)));background:color-mix(in srgb,#6EE7A8 7%,var(--surf,#191722))}
+.v25tdot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--a,#ffb199);box-shadow:0 0 10px color-mix(in srgb,var(--a,#ffb199) 60%,transparent)}
+.v25today.d .v25tdot{background:#6EE7A8;box-shadow:0 0 10px rgba(110,231,168,.55)}
+.v25today div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.v25today small{font-size:9.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#b8b1c2);line-height:1}
+.v25today b{font-size:13px;line-height:1.25;letter-spacing:-.01em;color:var(--ink,#fff7ef);overflow-wrap:anywhere}
+.v25tstat{font-size:10.5px;font-weight:800;white-space:nowrap;color:var(--mute,#b8b1c2);flex:none}
+.v25today.d .v25tstat{color:#6EE7A8}
+.v25week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:13px}
+.v25wd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:6px 1px 5px;border-radius:13px;border:1px solid var(--bd,rgba(255,255,255,.1));background:color-mix(in srgb,var(--surf,#191722) 87%,#000);opacity:.68}
+.v25wd small{font-size:8.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--mute,#b8b1c2);line-height:1}
+.v25wd b{font-size:12px;line-height:1;color:var(--ink,#fff7ef);font-variant-numeric:tabular-nums}
+.v25wd i{display:block;width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--mute,#b8b1c2) 52%,transparent)}
+.v25wd.done{opacity:1;border-color:color-mix(in srgb,#6EE7A8 34%,var(--bd,rgba(255,255,255,.1)));background:color-mix(in srgb,#6EE7A8 9%,var(--surf,#191722))}
+.v25wd.done i{background:#6EE7A8;box-shadow:0 0 8px rgba(110,231,168,.58)}
+.v25wd.miss i{background:#FF6B8A;opacity:.62}
+.v25wd.today{opacity:1;border-color:color-mix(in srgb,var(--a,#ffb199) 55%,var(--bd,rgba(255,255,255,.1)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a,#ffb199) 16%,transparent)}
+.v25wd.today i{background:var(--a,#ffb199);box-shadow:0 0 8px color-mix(in srgb,var(--a,#ffb199) 55%,transparent)}
+.v25wd.pre,.v25wd.future{opacity:.34}
+.v25cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.v25cats span{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;border:1px solid var(--bd,rgba(255,255,255,.11));background:color-mix(in srgb,var(--surf,#191722) 86%,#000);font-size:10px;font-weight:650;color:var(--mute,#b8b1c2);line-height:1}
+.v25cats b{color:var(--ink,#fff7ef);font-weight:850}
+.v25recent{margin-top:10px;border-top:1px solid var(--bd,rgba(255,255,255,.1))}
+.v25lastrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 1px 0;font-size:11px}
+.v25lastrow span{color:var(--mute,#b8b1c2);font-weight:650;white-space:nowrap}
+.v25lastrow b{color:var(--ink,#fff7ef);font-weight:720;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v25lastrow small{color:var(--mute,#b8b1c2);font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v25fitnote{margin:10px 0 0;line-height:1.42}
+@media(max-width:360px){.v25tstat{display:none}.v25slot{min-width:54px;padding:5px 7px;font-size:9px}.v25mealtxt b{font-size:14.5px}}
+</style>
+<script id="v25-physio">
+/* ===== v25: Home col prossimo pasto, Fisico con report allenamenti e menu senza Punti ===== */
+(function(){
+'use strict';
+var V25_DSTART='2027-01-04',V25_DFIN='2027-12-31',V25_FSTART='2027-01-04',V25_FFIN='2027-06-30';
+var V25_DOW=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+var V25_WORK={
+  1:{title:'Basket + Core leggero',dur:95,cat:'Basket'},
+  2:{title:'Forza A (Petto, Tricipiti, Core)',dur:25,cat:'Forza'},
+  3:{title:'Corsa facile + Plank',dur:30,cat:'Corsa'},
+  4:{title:'Forza B (Schiena, Gambe, Core)',dur:25,cat:'Forza'},
+  5:{title:'Corsa / Camminata veloce',dur:25,cat:'Corsa'},
+  6:{title:'Forza C (Spalle, Braccia, Core)',dur:25,cat:'Forza'},
+  0:{title:'Recupero attivo',dur:30,cat:'Recupero'}
+};
+function ensureV25(){if(!S.v25){S.v25=1;if(+S.schemaVersion<25)S.schemaVersion=25;try{save()}catch(e){}}}
+function v25AddDays(k,n){var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function v25Cap(s){s=String(s||'');return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function v25FmtDate(k){return new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
+function v25FmtDateShort(k){return new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}
+function v25DietDay(k){var p=window.__v19diet&&window.__v19diet.plan;if(!p)return null;return p.week[new Date(k+'T12:00:00').getDay()]}
+function v25Meal(day,slot){if(!day||!day.meals)return null;for(var i=0;i<day.meals.length;i++){if(day.meals[i].slot===slot)return day.meals[i]}return null}
+function v25Until(now,target,date,tk){
+  var diff=target-now;
+  if(date===tk&&diff<=0)return 'adesso';
+  var m=Math.ceil(diff/60000);if(m<1)m=1;
+  if(m<60)return 'tra '+m+' min';
+  var h=Math.floor(m/60),rm=m%60,days=Math.floor(h/24),rh=h%24;
+  if(days>=1)return 'tra '+days+'g'+(rh?' '+rh+'h':'');
+  return 'tra '+h+'h'+(rm?' '+rm+'m':'');
+}
+function v25NextMeal(now){
+  if(!(now instanceof Date))now=new Date();
+  var tk=dkey(now),day,meal,date,slot,target,when,preview=false;
+  if(tk<V25_DSTART){
+    preview=true;date=V25_DSTART;slot='Pranzo';day=v25DietDay(date);meal=v25Meal(day,slot);target=new Date(date+'T13:00:00');
+    var dd=Math.round((new Date(V25_DSTART+'T12:00:00')-new Date(tk+'T12:00:00'))/864e5);when=dd===1?'domani':'tra '+dd+' gg';
+  }else{
+    var mins=now.getHours()*60+now.getMinutes();
+    if(mins<15*60+30){date=tk;slot='Pranzo';target=new Date(tk+'T13:00:00')}
+    else if(mins<22*60+30){date=tk;slot='Cena';target=new Date(tk+'T20:00:00')}
+    else{date=v25AddDays(tk,1);slot='Pranzo';target=new Date(date+'T13:00:00')}
+    day=v25DietDay(date);meal=v25Meal(day,slot);when=v25Until(now,target,date,tk);
+  }
+  if(!meal)return null;
+  var dl=preview?'Anteprima':date===tk?'Oggi':date===v25AddDays(tk,1)?'Domani':v25Cap(v25FmtDateShort(date));
+  return {preview:preview,date:date,slot:slot,title:meal.t,detail:meal.d,tag:day.tag,when:when,dayLabel:dl,headline:preview?'Prossimo pasto':'Prossimo pasto'};
+}
+function v25NextMealHTML(now){
+  var m=v25NextMeal(now);if(!m)return '';
+  var key=m.slot.toLowerCase();
+  var h='<section class="card v25meal" data-v25="nextmeal"><div class="head"><div><h2>Prossimo pasto</h2></div><span class="cnt">'+esc(m.slot)+' · '+esc(m.when)+'</span></div>';
+  h+='<p class="v25mealday">'+esc(m.dayLabel)+' · '+esc(m.tag)+'</p>';
+  h+='<div class="v25mealrow"><span class="v25slot v25slot-'+key+'">'+esc(m.slot)+'</span><div class="v25mealtxt"><b>'+esc(m.title)+'</b><small>'+esc(m.detail)+'</small></div></div>';
+  if(m.preview)h+='<p class="v25mealhint">Anteprima: il piano alimentare parte <b>lunedì 4 gennaio 2027</b>. Da allora qui vedi sempre il pasto che ti spetta.</p>';
+  else h+='<p class="v25mealhint">Dal piano «Ricomposizione 2027» · '+esc(m.dayLabel==='Oggi'||m.dayLabel==='Domani'?m.dayLabel.toLowerCase():m.dayLabel)+' ti spetta questo.</p>';
+  return h+'</section>';
+}
+function v25InPlan(k){return k>=V25_FSTART&&k<=V25_FFIN}
+function v25Work(k){return V25_WORK[new Date(k+'T12:00:00').getDay()]}
+function v25Report(now){
+  if(!(now instanceof Date))now=new Date();
+  var tk=dkey(now),keys=[],minutes=0,cats={Forza:0,Corsa:0,Basket:0,Recupero:0};
+  Object.keys(S.fitLog||{}).forEach(function(k){if(S.fitLog[k]&&v25InPlan(k)){keys.push(k);var w=v25Work(k);minutes+=w.dur;cats[w.cat]++}});
+  keys.sort();
+  var plannedElapsed=0;
+  if(tk>=V25_FSTART){var upto=tk>V25_FFIN?V25_FFIN:tk,d=new Date(V25_FSTART+'T12:00:00'),e=new Date(upto+'T12:00:00');while(d<=e){plannedElapsed++;d.setDate(d.getDate()+1)}}
+  var totalDone=keys.length,adherence=plannedElapsed?Math.round(100*totalDone/plannedElapsed):null;
+  var wk=weekKey(tk),plannedW=0,doneW=0;
+  if(tk>=V25_FSTART&&tk<=V25_FFIN){var from=wk<V25_FSTART?V25_FSTART:wk,to=tk,dw=new Date(from+'T12:00:00'),ew=new Date(to+'T12:00:00');while(dw<=ew){plannedW++;dw.setDate(dw.getDate()+1)}keys.forEach(function(k){if(k>=wk&&k<=tk)doneW++})}
+  var strip=[];for(var i=6;i>=0;i--){var k=v25AddDays(tk,-i),state=k<V25_FSTART?'pre':k>V25_FFIN?'future':(S.fitLog&&S.fitLog[k])?'done':(k===tk?'today':'miss');strip.push({k:k,state:state,label:V25_DOW[new Date(k+'T12:00:00').getDay()],day:+k.slice(8)})}
+  var recent=keys.slice(-3).reverse().map(function(k){var w=v25Work(k);return {k:k,title:w.title,dur:w.dur,cat:w.cat,date:v25FmtDateShort(k)}});
+  var todayWork=null;if(v25InPlan(tk)){var tw=v25Work(tk);todayWork={title:tw.title,dur:tw.dur,cat:tw.cat,done:!!(S.fitLog&&S.fitLog[tk])}}
+  return {tk:tk,keys:keys,totalDone:totalDone,minutes:minutes,cats:cats,plannedElapsed:plannedElapsed,adherence:adherence,weekKey:wk,plannedW:plannedW,doneW:doneW,strip:strip,recent:recent,todayWork:todayWork,totalPlanDays:178};
+}
+function v25ReportHTML(r){
+  r=r||v25Report();
+  var pct=r.adherence==null?0:Math.max(0,Math.min(100,r.adherence));
+  var cnt=r.plannedElapsed?r.totalDone+'/'+r.plannedElapsed+' fatti':'si parte il 4 gen';
+  var week=r.plannedW?'Questa settimana <b>'+r.doneW+'/'+r.plannedW+'</b> allenamenti fatti.':r.tk<V25_FSTART?'Il piano parte <b>lunedì 4 gennaio 2027</b>: 178 giorni, 26 settimane.':r.tk>V25_FFIN?'Piano concluso il <b>30 giugno 2027</b>: report completo.':'';
+  var h='<section class="card v25fit" data-v25="report"><div class="head"><div><h2>Report allenamenti</h2></div><span class="cnt">'+cnt+'</span></div>';
+  h+='<div class="stats3 v25stats"><div><b>'+r.totalDone+'</b><small>allenamenti</small></div><div><b>'+r.minutes+'</b><small>minuti</small></div><div><b>'+(r.adherence==null?'—':r.adherence+'%')+'</b><small>aderenza</small></div></div>';
+  h+='<div class="bar"><i style="width:'+pct+'%"></i></div><p class="sub v25reportsub">'+week+'</p>';
+  if(r.todayWork)h+='<div class="v25today'+(r.todayWork.done?' d':'')+'"><span class="v25tdot"></span><div><small>Oggi</small><b>'+esc(r.todayWork.title)+'</b></div><span class="v25tstat">'+(r.todayWork.done?'fatto ✓':'da fare · '+r.todayWork.dur+' min')+'</span></div>';
+  h+='<div class="v25week" aria-label="Ultimi 7 giorni di allenamento">'+r.strip.map(function(x){return '<div class="v25wd '+x.state+'"><small>'+esc(x.label)+'</small><b>'+x.day+'</b><i></i></div>'}).join('')+'</div>';
+  if(r.totalDone){h+='<div class="v25cats"><span>Forza <b>'+r.cats.Forza+'</b></span><span>Corsa <b>'+r.cats.Corsa+'</b></span><span>Basket <b>'+r.cats.Basket+'</b></span><span>Recupero <b>'+r.cats.Recupero+'</b></span></div>';h+='<div class="v25recent">'+r.recent.map(function(x){return '<div class="v25lastrow"><span>'+esc(x.date)+'</span><b>'+esc(x.title)+'</b><small>'+x.dur+' min</small></div>'}).join('')+'</div>'}
+  else h+='<p class="noteok v25fitnote">'+(r.tk<V25_FSTART?'Ancora zero allenamenti: il primo è «Basket + Core leggero» lunedì 4 gennaio.':'Nessun allenamento spuntato finora: quando ne completi uno lo trovi qui.')+'</p>';
+  return h+'</section>';
+}
+/* Menu sospeso: via Punti, Peso diventa Fisico */
+var _v25Nav=navHTML;
+navHTML=function(){
+  var h=_v25Nav();
+  h=h.replace(/<button class="bn[^"]*" data-tab="xp"[\s\S]*?<\/button>/,'');
+  h=h.replace(/<button class="bn([^"]*)" data-tab="peso" aria-label="Peso"([^>]*)>([\s\S]*?)<\/button>/,function(m,c,rest,inner){
+    inner=inner.replace(/<svg[\s\S]*?<\/svg>/,'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>');
+    inner=inner.replace(/<span>Peso<\/span>/,'<span>Fisico</span>');
+    return '<button class="bn'+c+'" data-tab="peso" aria-label="Fisico"'+rest+'>'+inner+'</button>';
+  });
+  return h;
+};
+/* Home: card del prossimo pasto subito dopo Adesso */
+var _v25ViewHome=viewHome;
+viewHome=function(st){
+  var h=_v25ViewHome(st),card=v25NextMealHTML();
+  var i=h.indexOf('<details class="home-more">');
+  if(i>=0)return h.slice(0,i)+card+h.slice(i);
+  var j=h.indexOf('<details class="home-fold');
+  if(j>=0)return h.slice(0,j)+card+h.slice(j);
+  return h.replace(/<\/div>$/,'')+card+'</div>';
+};
+/* Intestazione e vista Fisico */
+var _v25Head=head;
+head=function(st){
+  var h=_v25Head(st);
+  if(tab==='peso'){
+    var r=v25Report();
+    var sub=(wcur()!=null?'Oggi '+fkg(wcur())+' kg'+(S.weight.target!=null?', obiettivo '+fkg(S.weight.target)+' kg':''):'Peso da impostare')+' · '+(r.plannedElapsed?r.totalDone+' allenamenti fatti':'piano allenamenti dal 4 gennaio');
+    h=h.replace('<h1>Peso</h1>','<h1>Fisico</h1>').replace(/<p class="sub">[\s\S]*?<\/p>/,'<p class="sub">'+sub+'</p>');
+  }
+  return h;
+};
+var _v25ViewPeso=viewPeso;
+viewPeso=function(){
+  var h=_v25ViewPeso();
+  h=h.replace('<h2>Obiettivo 2027</h2>','<h2>Peso 2027</h2>').replace('<h2>Andamento</h2>','<h2>Andamento peso</h2>');
+  var rep=v25ReportHTML(v25Report());
+  var i=h.indexOf('<section');
+  if(i>=0){var e=h.indexOf('</section>',i)+10;return h.slice(0,e)+rep+h.slice(e)}
+  return rep+h;
+};
+var _v25PesoHome=pesoHTML;
+pesoHTML=function(){
+  var h=_v25PesoHome();
+  return h.replace(/<h2>Peso<\/h2>/g,'<h2>Fisico</h2>').replace(/Apri il peso/g,'Apri Fisico').replace(/aria-label="Apri il peso"/g,'aria-label="Apri Fisico"');
+};
+var _v25Render=render;render=function(){ensureV25();_v25Render()};
+if(typeof window!=='undefined')window.__v25={nextMeal:v25NextMeal,nextMealHTML:v25NextMealHTML,report:v25Report,reportHTML:v25ReportHTML,work:v25Work};
+ensureV25();render();
 })();
 
 </script>
