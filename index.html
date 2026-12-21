@@ -2319,9 +2319,10 @@ function v17Postpone(cb){var act=cb.dataset.act,k=dkey(),snap=JSON.stringify(S),
   else return;
   save();render();v17UndoToast(label+' Annulla entro 5 secondi.',snap);
 }
+document.addEventListener('change',function(e){var zz=window.__v17TapInfo;if(!zz||e.target!==zz.cb)return;window.__v17TapInfo=null;window.setTimeout(function(){if(zz.snap!==JSON.stringify(S)){v17UndoToast('Fatto. Puoi annullare per 5 secondi.',zz.snap);}},0);});
 document.addEventListener('click',function(e){var zz=e.target&&e.target.closest?e.target.closest('input[data-act]'):null;if(zz&&['dtog','etog','rtog','wtog'].indexOf(zz.dataset.act)>=0&&!(e.target.closest&&e.target.closest('button'))){window.__v17TapInfo={cb:zz,snap:JSON.stringify(S)};}else if(!zz){window.__v17TapInfo=null;}},true);
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;var act=t.dataset.act;
-  if(window.__v17TapInfo){var zi=window.__v17TapInfo;window.__v17TapInfo=null;if(zi.cb===t&&['dtog','etog','rtog','wtog'].indexOf(act)>=0){if(zi.snap!==JSON.stringify(S)){v17UndoToast('Fatto. Puoi annullare per 5 secondi.',zi.snap);return;}}}
+
   if(act==='v17undo'){e.preventDefault();e.stopPropagation();var snap=window.__v17UndoSnap;if(!snap)return;try{var x=cleanImported(JSON.parse(snap));if(!x)return;S=x;ensureV17();save();render();toast('Azione annullata. Dati ripristinati.')}catch(err){}return;}
   if(act==='v17snooze'){e.preventDefault();e.stopPropagation();var key=t.dataset.key;if(key){S.remSnooze[key]=Date.now()+3600000;save();toast('Promemoria rimandato di 1 ora.')}return;}
   if(act==='v17notif'){e.preventDefault();if(typeof Notification==='undefined'){toast('Questo browser non supporta le notifiche locali');return}if(Notification.permission==='granted'){Notification.requestPermission().then(function(p){toast('Notifiche già attive');if($('dwrap'))$('dwrap').innerHTML=drawerHTML()})}else{Notification.requestPermission().then(function(p){toast(p==='granted'?'Notifiche attive su questo dispositivo':'Permesso non concesso: restano i promemoria dentro l’app');if($('dwrap'))$('dwrap').innerHTML=drawerHTML()})}return;}
