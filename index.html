@@ -2067,5 +2067,82 @@ if(typeof setInterval==="function"){
 if(typeof render==="function")render();
 
 </script>
+<script>
+/* ===== v12: Bro parla come un bro gen z vero, non da copy ===== */
+var V8_DRY=[
+  "bro, dai. due minuti e poi basta.",
+  "non ci pensare troppo, falla e basta.",
+  "vabbè, comincia da quella facile.",
+  "una cosa per volta, che poi ti sale l'ansia.",
+  "falla adesso, sennò domani ti lamenti.",
+  "bro, anche mezza fatta è meglio di zero.",
+  "su, cinque minuti e sei a posto.",
+  "non ti serve la voglia, ti serve solo iniziare.",
+  "fra, la parte difficile è iniziare. il resto viene.",
+  "prima che ci ripensi, vai.",
+  "dai che quando la spunti stai meglio, fidati."
+];
+var V8_MEME=[
+  "bro è cooking e non vuole essere disturbato.",
+  "locked in, bro. zero pensieri.",
+  "giornata da main character, oggi.",
+  "stai farmando aura e non lo sai.",
+  "W pesante in arrivo."
+];
+greet=function(){
+  const nm=((S.profile&&S.profile.name)||"").trim(),pre=nm?nm+", ":"bro, ",h=new Date().getHours();
+  return pre+(h<6?"ancora sveglio? vabbè dai, almeno una cosa e poi nanna.":h<12?"buongiorno, si parte senza troppe storie.":h<18?"metà giornata andata. come stai messo?": "serata. chiudi l’ultima e stacca, dai.");
+};
+coachList=function(st,area){
+  const gs=area?S.goals.filter(g=>g.area===area):S.goals,L=[],nm=t=>"«"+t+"»";
+  if(!area){
+    const k=dkey(),lg=S.log[k]||{},T=[];
+    S.daily.forEach(x=>T.push({t:x.t,done:!!lg[x.id]}));
+    evOf(k).forEach(e=>T.push({t:e.t,done:!!e.x,h:e.h}));
+    S.rec.filter(r=>recOn(r,k)).forEach(r=>T.push({t:r.t,done:!!(S.recLog[k]||{})[r.id],h:r.h}));
+    if([0,6].includes(new Date().getDay()))T.push({t:"routine skin care",done:!!S.weekly[weekKey()]});
+    if(T.length){
+      const left=T.filter(x=>!x.done),n=T.length,dn=n-left.length,sn=streakNow();
+      if(!left.length){
+        L.push("vabbè, giornata fatta. gg.","tutto spuntato, bro. oggi sì.","zero cose rimaste, fra. goditela.","chiusa tutta, bro. tanta roba.","fatto tutto. aura +100, te la sei guadagnata.","bro, oggi hai chiuso tutto. domani si vede.");
+        if(sn>=2)L.push("serie di "+sn+" giorni. fra non mollare adesso.");
+        return L;
+      }
+      const f=left[0].t,lf=left.length;
+      L.push(dn===0?"vabbè, zero spuntate. partiamo da "+nm(f)+", due minuti e via.":"già "+dn+" su "+n+" fatti, bene. ora ti manca "+nm(f)+".");
+      if(lf===1)L.push("dai che è l’ultima: "+nm(f)+". poi sei libero.");
+      left.slice(1,3).forEach(x=>L.push("poi c’è "+nm(x.t)+". una per volta, senza ansia."));
+      const nw=new Date(),hm=String(nw.getHours()).padStart(2,"0")+":"+String(nw.getMinutes()).padStart(2,"0"),nx=left.find(x=>x.h&&x.h>=hm);
+      if(nx)L.push("occhio che alle "+nx.h+" hai "+nm(nx.t)+". non fare tardi.");
+      L.push("ne restano "+lf+" su "+n+". dai che non è niente.");
+      if(dn>=n/2)L.push("bro sei già a metà, mica poco. continua.");
+      return L;
+    }
+  }
+  if(S.goals.length&&S.goals.every(isDone))L.push("hai chiuso tutto, fra. e adesso?");
+  if(!area){
+    if(!S.goals.length)L.push("bro, qui non c’è scritto niente. buttaci giù un obiettivo.");
+    const td=S.log[dkey()]||{},left=S.daily.filter(x=>!td[x.id]);
+    if(S.daily.length&&!left.length)L.push("fissi di oggi fatti. puoi anche respirare.");
+    else if(left.length)L.push("ti restano "+left.length+" fissi. parti da "+nm(left[0].t)+", su.");
+    if([0,6].includes(new Date().getDay())&&!S.weekly[weekKey()])L.push("è weekend, bro. skin care e poi pensiamo al resto.");
+    const sn=streakNow();if(sn>=2)L.push("serie di "+sn+" giorni. non romperla proprio oggi, dai.");
+    const ev=evOf(dkey()).filter(e=>!e.x),nw=new Date(),hm=String(nw.getHours()).padStart(2,"0")+":"+String(nw.getMinutes()).padStart(2,"0"),nx=ev.find(e=>e.h&&e.h>=hm);
+    if(nx)L.push("occhio che alle "+nx.h+" hai "+nm(nx.t)+". non fare tardi.");
+    else if(ev.length)L.push("oggi hai "+ev.length+" cose in agenda. una alla volta.");
+    const rl=S.rec.filter(r=>recOn(r,dkey())&&!(S.recLog[dkey()]||{})[r.id]);if(rl.length)L.push("ricorrente di oggi: "+nm(rl[0].t)+". +5 XP, letteralmente gratis.");
+    const tm=evOf(dkey(new Date(Date.now()+864e5))).filter(e=>!e.x)[0];if(tm)L.push("domani hai "+nm(tm.t)+(tm.h?" alle "+tm.h:"")+". preparati stasera.");
+    const rd=S.rewards.find(r=>unl(r,st)&&!r.done);if(rd)L.push("oh, il premio "+nm(rd.t)+" è sbloccato. te lo sei meritato, vai a prenderlo.");
+    const need=100-st.xp%100;if(st.xp>0&&need<=30)L.push("mancano "+need+" XP al livello "+(st.level+1)+", tipo "+Math.ceil(need/10)+" passi. sei quasi.");
+  }
+  gs.filter(g=>g.steps.length>1&&g.steps.filter(s=>!s.done).length===1).forEach(g=>L.push(nm(g.title)+" è a un passo. chiudila e sono +30 XP."));
+  gs.filter(g=>!g.steps.length).slice(0,1).forEach(g=>L.push(nm(g.title)+" così com’è è troppo vago. spezzalo in robe piccole."));
+  if(!area)AREAS.forEach(a=>{const z=aStat(a[0]);if(z.gs&&z.d===0&&st.steps>0)L.push(a[1]+" è a zero, fra. ma davvero?")});
+  else{const z=aStat(area);if(z.n&&z.d===z.n)L.push("qui è tutto chiuso. puoi anche rallentare.");else if(z.gs&&z.d===0)L.push("zero passi qui. parti da quella più scema, dai.");else if(z.n)L.push("al "+z.p+"%, mica male. continua così.")}
+  L.push(greet(),...V8_DRY,...V8_MEME);return L;
+};
+if(typeof render==="function")render();
+
+</script>
 </body>
 </html>
