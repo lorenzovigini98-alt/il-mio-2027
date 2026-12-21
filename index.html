@@ -217,6 +217,66 @@ body.lock{overflow:hidden}
 .wrow2 span{flex:1;color:var(--mute);font-size:14px}
 .wrow2 input{width:82px;flex:none;text-align:center}
 .noteok{font-size:12px;color:var(--mute);margin:8px 0 0}
+/* ---- v4: Oggi, rito, quick add, statistiche ---- */
+input[type=date],input[type=number]{flex:1;min-width:0;border:1px solid var(--bd);background:var(--surf);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);padding:12px 14px;border-radius:16px;font:inherit}
+main{padding-bottom:150px!important}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:35;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border-top:1px solid var(--bd)}
+.bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--mute);font:inherit;font-size:10px;font-weight:700;padding:5px 2px;border-radius:14px;cursor:pointer}
+.bn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bn.on{color:var(--a);background:var(--surf)}
+.fab{position:fixed;right:max(16px,calc((100vw - 560px)/2 + 16px));bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:36;width:56px;height:56px;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 55%,var(--w));background:linear-gradient(145deg,var(--c),var(--a));color:#0A1224;font:inherit;font-size:31px;font-weight:500;line-height:1;box-shadow:0 14px 34px rgba(0,0,0,.42);cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.fab:active{transform:scale(.93)}
+.toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;z-index:90}
+.focuscard{background:radial-gradient(100% 120% at 100% 0%,color-mix(in srgb,var(--c) 22%,var(--surf)),transparent 70%),var(--surf)}
+.focusmeta{font-size:12px;color:var(--mute);margin:4px 0 6px}
+.home-more{margin-bottom:14px;border:1px solid var(--bd);border-radius:24px;background:var(--surf);overflow:hidden}
+.home-more summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.home-more summary::-webkit-details-marker{display:none}
+.home-more summary::after{content:"+";font-size:22px;font-weight:500;color:var(--a)}
+.home-more[open] summary::after{content:"−"}
+.home-more summary span{color:var(--mute);font-size:12px;font-weight:600;margin-left:auto}
+.home-more .hmbody{padding:0 10px 4px}
+.home-more .card{border-radius:22px}
+.ritocard{border-color:color-mix(in srgb,var(--a) 55%,var(--bd));background:linear-gradient(135deg,color-mix(in srgb,var(--a) 13%,var(--surf)),var(--surf))}
+.macro{border-color:color-mix(in srgb,var(--a) 35%,var(--bd));background:radial-gradient(110% 100% at 0% 0%,color-mix(in srgb,var(--a) 17%,var(--surf)),transparent 68%),var(--surf)}
+.macrofoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.macrofoot .btn{padding:10px 14px;font-size:13px}
+.arearow{display:flex;flex-direction:column;gap:5px;padding:10px 0;border-top:1px solid var(--bd)}
+.arearow:first-of-type{border-top:0}
+.arearowtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.arearowtop b{font-weight:700}
+.arearowtop span{color:var(--mute);font-size:12px;text-align:right}
+.areabar{height:5px;border-radius:9px;background:var(--acc2);overflow:hidden}
+.areabar i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.ritrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bd)}
+.ritrow:first-of-type{border-top:0}
+.ritrow b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--a);display:block;margin-bottom:2px}
+.ritrow span{font-size:14px;line-height:1.4}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:560px;margin:0 auto;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,var(--bg)),var(--bg) 46%);border:1px solid var(--bd);border-bottom:0;border-radius:30px 30px 0 0;padding:18px 18px calc(26px + env(safe-area-inset-bottom,0px));box-shadow:0 -22px 70px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.8,.2,1);color:var(--ink)}
+.sheet.open{transform:none}
+#sovl{z-index:65}
+.shhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.shhead h2{font-size:24px;letter-spacing:-.03em;margin:0}
+.shsec{margin:14px 0 2px}
+.shcard{border:1px solid var(--bd);background:var(--surf);border-radius:20px;padding:13px;margin-bottom:10px}
+.shcard h3{font-size:15px;margin:0 0 8px}
+.shgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shgrid .full{grid-column:1/-1}
+.shgrid input,.shgrid select,.shgrid button{width:100%;min-width:0}
+.shgrid .btn{padding:11px 12px;font-size:14px}
+.shnote{font-size:12px;color:var(--mute);margin:8px 0 0}
+.sittags{display:flex;flex-wrap:wrap;gap:6px}
+.sittag{font-size:12px;font-weight:700;border:1px solid var(--bd);background:var(--surf);color:var(--ink);border-radius:99px;padding:6px 10px;cursor:pointer}
+.sittag.on{background:var(--a);border-color:var(--a);color:#0A1224}
+.ritinput{display:flex;gap:8px;align-items:center;margin:8px 0}
+.ritinput span{width:24px;height:24px;border-radius:50%;background:var(--a);color:#0A1224;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.ritinput input{width:100%;font-size:14px}
+.savedbox{border:1px solid color-mix(in srgb,var(--c) 45%,var(--bd));border-radius:18px;padding:12px;background:color-mix(in srgb,var(--c) 10%,transparent);margin-top:10px}
+.v4badge{font-size:11px;font-weight:700;color:var(--mute);background:var(--acc2);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.caldaynav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.caldaynav h2{flex:1;text-align:center}
+.swipehint{font-size:11px;color:var(--mute);text-align:center;margin:-4px 0 10px}
+
 </style>
 </head>
 <body>
@@ -227,6 +287,10 @@ body.lock{overflow:hidden}
   <div id="view"></div>
 </main>
 <div class="toast" id="toast"></div>
+<nav id="bottomNav" class="bnav" aria-label="Navigazione principale"></nav>
+<button id="fab" class="fab" data-act="quickopen" aria-label="Aggiungi al volo" title="Aggiungi al volo">+</button>
+<div class="ovl" id="sovl" hidden></div>
+<section class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-label="Aggiungi o modifica"><div id="sheetInner"></div></section>
 <script>
 const AREAS=[["salute","Fisico & sport","#FF6B8A"],["relazioni","Gente & chill","#FFB199"],["progetti","Progetti miei","#9FB0FF"]];
 const BCOL="#FFB199",PCOL="#9FB0FF",HOME="#FFB199";
@@ -697,6 +761,370 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 setInterval(()=>{if(!$("cm")||document.hidden||ED)return;nextMsg()},9000);
 applyTheme();render();
 if(typeof navigator!=="undefined"&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+<script>
+/* ===== v4 core: modello, Oggi, rito, statistiche, PWA ===== */
+function ensureV4(){
+  if(!S.reviews||typeof S.reviews!=="object"||Array.isArray(S.reviews))S.reviews={};
+  if(!S.focus||typeof S.focus!=="object"||Array.isArray(S.focus))S.focus={};
+}
+function uid4(){return Date.now()+Math.floor(Math.random()*1000)}
+function areaXP(id){
+  let xp=0;
+  S.goals.filter(g=>g.area===id).forEach(g=>{xp+=g.steps.filter(s=>s.done).length*10;if(isDone(g))xp+=30});
+  if(id==="salute"){
+    Object.keys(S.log).forEach(k=>{const L=S.log[k]||{};xp+=Object.keys(L).filter(x=>x!=="_all").length*2+(L._all?10:0)});
+    xp+=Object.keys(S.weight.log||{}).length*5;
+  }
+  return xp;
+}
+function areaStatsHTML(id){
+  const a=AREAS.find(x=>x[0]===id),z=aStat(id),xp=areaXP(id);
+  return `<section class="card"><div class="head"><div><h2>${a[1]} in numeri</h2></div><span class="cnt">${z.p}%</span></div><div class="bar"><i style="width:${z.p}%"></i></div><div class="stats3"><div><b>${z.gs}</b><small>obiettivi</small></div><div><b>${z.d}/${z.n}</b><small>mini-step</small></div><div><b>${xp}</b><small>XP area</small></div></div><p class="sub" style="margin-top:10px">${z.gs?z.d===z.n&&z.n?"Tutto chiuso qui: aggiungi il prossimo obiettivo o goditelo.":"Progresso dei tuoi obiettivi in quest’area.":"Nessun obiettivo qui: aggiungine uno e spaccalo in mini-step."}</p></section>`;
+}
+function macroFisicoHTML(){
+  const c=wcur(),t=S.weight.target,s=wStart(),p=wPct(),wk=wWeek(),k=dkey(),L=S.log[k]||{},dn=S.daily.filter(x=>L[x.id]).length,n=S.daily.length;
+  const wTxt=c!=null?fkg(c)+" kg":"—",tTxt=t!=null?fkg(t)+" kg":"da impostare";
+  const pace=wk?(wk.ok===false?"fuori ritmo di "+fkg(Math.abs(wk.diff))+" kg":"in rotta"):"da impostare";
+  return `<section class="card macro"><div class="head"><div><h2>Macro obiettivo · Fisico 2027</h2></div><span class="cnt">${p}%</span></div><p class="sub" style="margin:6px 0 4px">Il percorso dell’anno è il <b>peso</b>. Fissi quotidiani, allenamenti e obiettivi sportivi sono micro obiettivi dentro questo macro: qui contano insieme.</p><div class="stats3" style="margin-top:12px"><div><b>${wTxt}</b><small>peso oggi</small></div><div><b>${tTxt}</b><small>traguardo 2027</small></div><div><b>${p}%</b><small>del percorso</small></div></div><div class="bar" style="margin-top:12px"><i style="width:${p}%"></i></div><div class="macrofoot"><span class="sub">Oggi fissi <b>${dn}/${n}</b> · serie <b>${streakNow()} gg</b> · peso <b>${pace}</b></span><button class="btn" data-tab="peso">Apri il percorso</button></div></section>`;
+}
+function todayItems(){
+  const k=dkey(),L=S.log[k]||{},arr=[];
+  evOf(k).forEach(e=>{const m=e.h?Number(e.h.slice(0,2))*60+Number(e.h.slice(3,5)):720;arr.push({kind:"event",act:"etog",id:e.id,t:e.t,sub:e.h?"Impegno · "+e.h:"Impegno di oggi",done:!!e.x,ord:100+m})});
+  S.rec.filter(r=>recOn(r,k)).forEach(r=>{const m=r.h?Number(r.h.slice(0,2))*60+Number(r.h.slice(3,5)):730;arr.push({kind:"rec",act:"rtog",id:r.id,day:k,t:r.t,sub:r.h?"Ricorrente · "+r.h:"Ricorrente di oggi",done:!!(S.recLog[k]||{})[r.id],ord:200+m})});
+  S.daily.forEach(x=>arr.push({kind:"daily",act:"dtog",id:x.id,t:x.t,sub:"Fisso giornaliero",done:!!L[x.id],ord:300}));
+  if([0,6].includes(new Date().getDay()))arr.push({kind:"skin",act:"wtog",id:"skin",t:"Routine skin care",sub:"Weekend",done:!!S.weekly[weekKey()],ord:400});
+  arr.sort((a,b)=>a.ord-b.ord);return arr;
+}
+function todayFocusHTML(){
+  const all=todayItems(),todo=all.filter(x=>!x.done),done=all.filter(x=>x.done),shown=[...todo,...done].slice(0,3),dn=done.length,n=all.length,p=n?Math.round(100*dn/n):0;
+  if(!n)return '<section class="card focuscard"><div class="head"><div><h2>Oggi</h2></div></div><p class="sub" style="margin:8px 0 0">Niente in lista. Aggiungi un impegno o un fisso con il +.</p></section>';
+  const rows=shown.map(x=>{
+    let attrs="";
+    if(x.kind==="daily")attrs=`data-d="${x.id}"`;
+    else if(x.kind==="event")attrs=`data-e="${x.id}"`;
+    else if(x.kind==="rec")attrs=`data-r="${x.id}" data-k="${x.day}"`;
+    return `<label class="st ${x.done?"d":""}"><input type="checkbox" data-act="${x.act}" ${attrs} ${x.done?"checked":""}><span>${esc(x.t)}<small class="wk">${esc(x.sub)}</small></span></label>`;
+  }).join("");
+  return `<section class="card focuscard"><div class="head"><div><h2>Oggi</h2></div><span class="cnt">${dn}/${n} fatti · ${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div><p class="focusmeta">Le 3 cose che contano adesso. Tocca il cerchio e vai.</p>${rows}${todo.length>3?`<p class="noteok">Ancora ${todo.length-3} cose da fare: le trovi tutte qui sotto.</p>`:""}</section>`;
+}
+function navHTML(){
+  const items=[["home","Oggi",'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["calendario","Calendario",'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/>'],["xp","Punti",'<path d="M4 19V5M10 19V9M16 19V3M22 19H2"/>'],["peso","Peso",'<path d="M5 21h14l2-12H3z"/><path d="M9 9a3 3 0 0 1 6 0"/>']];
+  return items.map(x=>`<button class="bn${tab===x[0]?" on":""}" data-tab="${x[0]}" aria-label="${x[1]}" ${tab===x[0]?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${x[2]}</svg><span>${x[1]}</span></button>`).join("");
+}
+function updateNav(){const e=$("bottomNav");if(e)e.innerHTML=navHTML()}
+function viewHome(st){
+  const rings=AREAS.map((a,i)=>{const r=[54,41,28][i],C=[339,258,176][i],p=aStat(a[0]).p/100;return `<circle cx="62" cy="62" r="${r}" stroke="var(--acc2)"/><circle class="rg" cx="62" cy="62" r="${r}" stroke="${a[2]}" stroke-dasharray="${C}" style="--C:${C};stroke-dashoffset:${C*(1-p)}"/>`}).join("");
+  const all=todayItems(),rest=Math.max(0,all.length-3);
+  return `<section class="hero" data-tab="xp" role="button" tabindex="0" aria-label="Apri raccolta punti"><span class="chip">2027</span><h1>${HERO[Math.min(st.level-1,9)].slice(0,-1)}<span class="dot">.</span></h1><div class="hrow"><p class="sub"><b>Lv ${st.level}, ${LEVELS[Math.min(st.level-1,9)]}</b><br>${st.xp%100}/100 XP al prossimo livello</p><div class="ring"><svg viewBox="0 0 124 124"><g fill="none" stroke-width="9" stroke-linecap="round">${rings}</g></svg><b>${st.level}</b></div></div><div class="xpbar"><i style="width:${st.xp%100}%"></i></div><div class="spark">${spark()}</div><p class="sub hint">Andamento XP, tocca per l’overview ›</p></section>${coachHTML(st,null)}${todayFocusHTML()}${ritoHomeHTML()}${rinnoviHTML()}${pesoHTML()}<button class="tile wide" data-tab="calendario" style="--c:${HOME};margin-bottom:14px"><span class="tl">Calendario</span><span class="big">${weekCount()}<small> in settimana</small></span><span class="tn">tocca per vedere tutto il mese</span></button><details class="home-more"><summary>Tutto il resto di oggi <span>${rest?rest+" cose":"giornata, fissi, in arrivo"}</span></summary><div class="hmbody">${giornataHTML()}${oggiHTML()}${prevHTML()}</div></details>`;
+}
+function weekDays(wk){const d=new Date((wk||weekKey())+"T12:00:00");return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return dkey(x)})}
+function nextWeekKey(wk){const d=new Date((wk||weekKey())+"T12:00:00");d.setDate(d.getDate()+7);return dkey(d)}
+function weekStats(wk){
+  const days=weekDays(wk),set=new Set(days),today=dkey(),elapsed=days.filter(k=>k<=today),eset=new Set(elapsed);
+  let dailyDone=0,perfect=0,recDone=0,steps=0,closed=0,weightCount=0,wFirst=null,wLast=null;
+  const areaSteps={},areaXp={};
+  Object.keys(S.log||{}).forEach(k=>{if(!eset.has(k))return;const L=S.log[k]||{};dailyDone+=Object.keys(L).filter(x=>x!=="_all").length;if(L._all)perfect++});
+  Object.keys(S.recLog||{}).forEach(k=>{if(eset.has(k))recDone+=Object.values(S.recLog[k]||{}).filter(Boolean).length});
+  S.goals.forEach(g=>{g.steps.forEach(s=>{if(s.done&&eset.has(s.dt)){steps++;areaSteps[g.area]=(areaSteps[g.area]||0)+1;areaXp[g.area]=(areaXp[g.area]||0)+10}});if(isDone(g)&&g.cd&&eset.has(g.cd)){closed++;areaXp[g.area]=(areaXp[g.area]||0)+30}});
+  days.filter(k=>eset.has(k)&&S.weight.log&&S.weight.log[k]!=null).forEach(k=>{const v=S.weight.log[k];if(wFirst==null)wFirst=v;wLast=v;weightCount++});
+  const fixedXp=dailyDone*2+perfect*10;
+  areaXp.salute=(areaXp.salute||0)+fixedXp+weightCount*5;
+  return{days,elapsed,possible:S.daily.length*elapsed.length,dailyDone,perfect,recDone,steps,closed,weightCount,wFirst,wLast,areaSteps,areaXp};
+}
+function buildReview(wk){
+  const w=weekStats(wk),m=xpMap(),dayXp=w.days.map(k=>({k,v:m[k]||0})),best=[...dayXp].sort((a,b)=>b.v-a.v)[0];
+  const wins=[];
+  const closedTitles=S.goals.filter(g=>isDone(g)&&g.cd&&w.days.includes(g.cd)).map(g=>g.title);
+  const topArea=AREAS.map(a=>({name:a[1],steps:w.areaSteps[a[0]]||0,xp:w.areaXp[a[0]]||0})).sort((a,b)=>b.xp-a.xp)[0];
+  if(topArea&&topArea.xp>0)wins.push(`${topArea.name}: ${topArea.steps} mini-step e ${topArea.xp} XP.`);
+  if(closedTitles.length)wins.push(closedTitles.length===1?`Hai chiuso «${closedTitles[0]}».`:`Hai chiuso ${closedTitles.length} obiettivi: ${closedTitles.slice(0,2).map(t=>"«"+t+"»").join(", ")}.`);
+  if(w.weightCount>=2){const d=+(w.wLast-w.wFirst).toFixed(1);wins.push(`Peso: ${fkg(w.wFirst)} → ${fkg(w.wLast)} kg (${d>0?"+":d<0?"−":""}${fkg(Math.abs(d))} kg), ${w.weightCount} pesate.`)}
+  else if(w.weightCount===1)wins.push(`Peso: pesata registrata a ${fkg(w.wLast)} kg. La costanza si costruisce così.`);
+  if(w.dailyDone>0)wins.push(`Fissi giornalieri: ${w.dailyDone} spuntati${w.possible?" su "+w.possible:""}${w.perfect?`, ${w.perfect} giornate perfette`:""}.`);
+  if(w.recDone>0)wins.push(`${w.recDone} ricorrenti completate.`);
+  if(streakNow()>=3)wins.push(`Serie attuale di ${streakNow()} giorni: non è fortuna.`);
+  if(best&&best.v>0)wins.push(`Giorno migliore: ${cap(new Date(best.k+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long"}))} con ${best.v} XP.`);
+  if(!wins.length)wins.push("Settimana ancora vuota: nessun dato da celebrare. Va bene, lunedì si riparte.");
+  const stalled=[];
+  const stale=S.goals.filter(g=>!isDone(g)&&!g.steps.some(s=>s.done&&w.days.includes(s.dt)));
+  stale.slice(0,2).forEach(g=>stalled.push(`«${g.title}» non ha fatto passi avanti questa settimana.`));
+  AREAS.forEach(a=>{const gs=S.goals.filter(g=>g.area===a[0]);if(gs.length&&!(w.areaSteps[a[0]]>0)&&!stale.some(g=>g.area===a[0]))stalled.push(`${a[1]}: zero mini-step completati.`)});
+  if(w.possible>0&&w.dailyDone/w.possible<0.55)stalled.push(`Fissi giornalieri: ${w.dailyDone} su ${w.possible}. Copertura bassa, senza drammi: riprendi dal più facile.`);
+  if(S.weight.target!=null&&w.weightCount===0)stalled.push("Peso: nessuna pesata questa settimana.");
+  else if(S.weight.target!=null&&w.weightCount>0&&wWeek()&&wWeek().ok===false)stalled.push(`Peso: ${fkg(Math.abs(wWeek().diff))} kg fuori dalla traiettoria ideale.`);
+  if(!stalled.length)stalled.push("Nessun arretrato evidente: la settimana è in ordine. Non inventarti problemi.");
+  const next=AREAS.map(a=>proposalForArea(a[0]));
+  return{wins:wins.slice(0,3),stalled:stalled.slice(0,3),next};
+}
+function proposalForArea(id){
+  const a=AREAS.find(x=>x[0]===id),gs=S.goals.filter(g=>g.area===id&&!isDone(g)).sort((x,y)=>(x.due||"9999").localeCompare(y.due||"9999"));
+  if(id==="salute"){
+    const g=gs[0],open=g?(g.steps.find(s=>!s.done)||null):null;
+    if(S.weight.target!=null&&wcur()!=null){
+      const nx=wExpected(7),pace=wWeek()&&wWeek().ok===false?"rientra in rotta":"mantieni la rotta";
+      return{area:id,t:`Macro Fisico · ${pace}: peso verso ${fkg(nx)} kg${g?`, più un passo su «${g.title}»`:""}`};
+    }
+    if(g)return{area:id,t:open?`Macro Fisico · prossimo passo di «${g.title}»: ${open.t}`:`Macro Fisico · spaccalo in mini-step: «${g.title}»`};
+    return{area:id,t:"Macro Fisico · imposta il percorso peso e fai i 4 fissi"};
+  }
+  const g=gs[0];
+  if(g){const s=g.steps.find(x=>!x.done);return{area:id,t:s?`${a[1]} · avanza su «${g.title}»: ${s.t}`:`${a[1]} · dai forma a «${g.title}» con 3 mini-step`}}
+  return{area:id,t:`${a[1]} · scegli un piccolo obiettivo e fai il primo passo`};
+}
+function viewRito(){
+  ensureV4();const wk=weekKey(),saved=S.reviews[wk],r=saved||buildReview(wk),days=weekDays(wk),last=days[6];
+  const range=new Date(days[0]+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" → "+new Date(last+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"});
+  const block=(label,arr)=>`<div class="ritrow"><div><b>${label}</b><span>${arr.map(x=>"• "+esc(x)).join("<br>")}</span></div></div>`;
+  let h=`<section class="card"><div class="head"><div><h2>Settimana ${esc(range)}</h2></div><span class="v4badge">${saved?"Rito salvato ✓":"Anteprima automatica"}</span></div><p class="sub" style="margin:6px 0 4px">Cosa ha funzionato, cosa è rimasto indietro e tre obiettivi concreti per la settimana prossima.</p>${block("Ha funzionato",r.wins)}${block("Indietro",r.stalled)}</section>`;
+  if(saved){
+    h+=`<section class="card"><div class="head"><div><h2>Focus della prossima settimana</h2></div></div>${saved.next.map((x,i)=>`<div class="ritinput"><span>${i+1}</span><div style="flex:1"><span style="color:var(--ink);font-size:14px">${esc(x.t)}</span></div></div>`).join("")}<button class="btn wbtn" data-act="ritoreset">Rivedi il rito</button><p class="noteok">Il focus apparirà in home da lunedì e potrai spuntarlo.</p></section>`;
+  }else{
+    h+=`<section class="card"><div class="head"><div><h2>3 obiettivi per la prossima settimana</h2></div></div><p class="sub" style="margin:6px 0 2px">Li ho preparati dai tuoi dati. Puoi cambiarli prima di salvare.</p>${r.next.map((x,i)=>`<div class="ritinput"><span>${i+1}</span><input type="text" id="rv${i}" value="${esc(x.t)}" maxlength="120" aria-label="Obiettivo ${i+1}"></div>`).join("")}<button class="btn wbtn" data-act="ritosave">Salva il rito e prepara il focus</button><p class="noteok">+20 XP quando chiudi il rito. Domenica sera l’app te lo ricorda.</p></section>`;
+  }
+  const past=Object.keys(S.reviews).filter(k=>k!==wk).sort().reverse().slice(0,4);
+  if(past.length)h+=`<section class="card"><div class="head"><div><h2>Riti precedenti</h2></div></div>${past.map(k=>`<div class="ritrow"><div><b>${esc(new Date(k+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"}))}</b><span>${esc((S.reviews[k].wins||[])[0]||"Rito salvato")}</span></div></div>`).join("")}</section>`;
+  return h;
+}
+function ritoHomeHTML(){
+  ensureV4();const wk=weekKey(),now=new Date(),saved=S.reviews[wk],sun=now.getDay()===0&&now.getHours()>=18,f=S.focus[wk];
+  if(sun&&!saved)return `<section class="card ritocard"><div class="head"><div><h2>Stasera: rito settimanale</h2></div><span class="v4badge">domenica</span></div><p class="sub" style="margin:7px 0 12px">Due minuti: cosa ha funzionato, cosa è rimasto indietro e i 3 obiettivi della prossima settimana. Il riepilogo è già pronto.</p><button class="btn wbtn" data-act="openrito">Apri il rito settimanale</button></section>`;
+  if(f&&f.length){const dn=f.filter(x=>x.done).length;return `<section class="card"><div class="head"><div><h2>Focus di questa settimana</h2></div><span class="cnt">${dn}/${f.length}</span></div><p class="focusmeta">I 3 obiettivi scelti nel rito di domenica.</p>${f.map((x,i)=>`<label class="st ${x.done?"d":""}"><input type="checkbox" data-act="ftog" data-wk="${wk}" data-i="${i}" ${x.done?"checked":""}><span>${esc(x.text||x.t)}</span></label>`).join("")}</section>`}
+  if(saved&&sun)return `<section class="card"><div class="head"><div><h2>Rito chiuso ✓</h2></div></div><p class="sub" style="margin:7px 0 0">Focus pronto: da lunedì lo trovi in home.</p></section>`;
+  return "";
+}
+function areaComparisonHTML(){
+  return `<section class="card"><div class="head"><div><h2>Confronto per area</h2></div><span class="cnt">XP e avanzamento</span></div>${AREAS.map(a=>{const z=aStat(a[0]),xp=areaXP(a[0]);return `<div class="arearow"><div class="arearowtop"><b>${a[1]}</b><span>${z.d}/${z.n} step · ${xp} XP · ${z.p}%</span></div><div class="areabar"><i style="width:${z.p}%;background:${a[2]}"></i></div></div>`}).join("")}</section><button class="btn wbtn" data-act="openrito" style="margin-bottom:14px">Apri il rito settimanale</button>`;
+}
+
+</script>
+<script>
+/* ===== v4 overrides: integrazione con le funzioni v3 ===== */
+const _v3stats=stats;
+stats=function(){const st=_v3stats();ensureV4();st.xp+=Object.keys(S.reviews).length*20;st.level=Math.floor(st.xp/100)+1;return st};
+const _v3xpMap=xpMap;
+xpMap=function(){const m=_v3xpMap();ensureV4();Object.keys(S.reviews).forEach(w=>{const r=S.reviews[w];if(r&&r.dt)m[r.dt]=(m[r.dt]||0)+20});return m};
+const _v3cleanImported=cleanImported;
+cleanImported=function(raw){const x=_v3cleanImported(raw);if(x){x.reviews=x.reviews&&typeof x.reviews==="object"&&!Array.isArray(x.reviews)?x.reviews:{};x.focus=x.focus&&typeof x.focus==="object"&&!Array.isArray(x.focus)?x.focus:{};return x}return x};
+const _v3head=head;
+head=function(st){
+  if(tab==="rito")return `<div class="dhead"><button class="back" data-tab="home" aria-label="Indietro">‹</button><h1>Rito</h1><p class="sub">Domenica sera · 2 minuti · ${S.reviews&&S.reviews[weekKey()]?"fatto ✓":"da fare"}</p></div>`;
+  return _v3head(st);
+};
+const _v3viewXp=viewXp;
+viewXp=function(st){return _v3viewXp(st)+areaComparisonHTML()};
+const _v3drawerHTML=drawerHTML;
+drawerHTML=function(){
+  ensureV4();const done=S.reviews[weekKey()];
+  let h=_v3drawerHTML();
+  h=h.replace('<p class="sec2">Dati</p>',`<p class="sec2">Rito</p><button class="row-btn" data-act="openrito"><span>Rito settimanale</span><span class="rv">${done?"fatto ✓":"da fare"}</span></button><p class="sec2">Dati</p>`);
+  return h.replace("versione web.","versione web 4.");
+};
+function render(){
+  ensureV4();
+  const st=stats(),a=AREAS.find(x=>x[0]===tab);
+  document.documentElement.style.setProperty("--c",a?a[2]:tab==="premi"?PCOL:tab==="badge"?BCOL:tab==="rito"?PCOL:HOME);
+  $("view").innerHTML=tab==="home"?viewHome(st):head(st)+(a?coachHTML(st,tab):"")+(tab==="badge"?viewBadge(st):tab==="premi"?viewRewards(st):tab==="calendario"?viewCal():tab==="xp"?viewXp(st):tab==="peso"?viewPeso():tab==="rito"?viewRito():viewArea());
+  if(ED){const e=document.querySelector(".ed");if(e){e.focus();e.select()}}
+  updateNav();
+  const fresh=BADGES.filter(b=>b[5](st)&&!S.seen.includes(b[0]));
+  if(fresh.length){S.seen.push(...fresh.map(b=>b[0]));save();toast("Badge sbloccato: "+fresh[0][2]+". "+fresh[0][4],4200)}
+  const fr=S.rewards.filter(r=>!r.n&&unl(r,st));
+  if(fr.length){fr.forEach(r=>r.n=1);save();if(!fresh.length)toast("Premio sbloccato: "+fr[0].t+". Vai a prenderlo!",4200)}
+}
+function viewArea(){
+  const list=S.goals.filter(g=>g.area===tab);
+  const lead=tab==="salute"?macroFisicoHTML()+areaStatsHTML(tab):areaStatsHTML(tab);
+  let h=lead+`<div class="add"><input type="text" id="ng" placeholder="Cosa ti sei messo in testa?" maxlength="80"><button class="btn" data-act="addgoal">Aggiungi</button></div>`;
+  if(!list.length)return h+`<div class="empty">Qui è tutto fermo. Scrivi un obiettivo e spaccalo in mini-step.</div>`;
+  return h+list.map(g=>{
+    const d=g.steps.filter(s=>s.done).length,p=g.steps.length?100*d/g.steps.length:0;
+    return `<div class="card ${isDone(g)?"done":""}" data-g="${g.id}">
+      <div class="head"><div><h2>${esc(g.title)}</h2><button class="x" data-act="goaledit" data-gid="${g.id}" aria-label="Modifica obiettivo">✎</button></div><span class="cnt">${isDone(g)?"Fatto":d+"/"+g.steps.length} <button class="x" data-act="delgoal" aria-label="Elimina obiettivo">×</button></span></div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      <div class="gdue"><label>Scadenza <input type="date" data-act="gdue" value="${g.due||""}" aria-label="Scadenza obiettivo"></label>${g.due&&dueInfo(g)?`<span class="chip2 ${dueInfo(g).cls}">${dueInfo(g).txt}</span>`:""}</div>
+      ${g.steps.map((s,i)=>ED&&ED.id===g.id&&ED.i===i?`<div class="st">${edIn(s.t)}</div>`:`<label class="st ${s.done?"d":""}"><input type="checkbox" data-act="tog" data-i="${i}" ${s.done?"checked":""}><span>${esc(s.t)}</span><button class="x" data-act="edit" data-i="${i}" aria-label="Modifica passo">✎</button><button class="x" data-act="delstep" data-i="${i}" aria-label="Elimina passo">×</button></label>`).join("")}
+      <div class="mini"><input type="text" placeholder="Mini-step da fare…" maxlength="80" data-ns="${g.id}"><button class="btn" data-act="addstep">+</button></div>
+    </div>`}).join("");
+}
+function evRow(e){return `<label class="st ${e.x?"d":""}"><input type="checkbox" data-act="etog" data-e="${e.id}" ${e.x?"checked":""}>${e.h?`<small class="tm">${e.h}</small>`:""}<span>${esc(e.t)}</span><button class="x" data-act="eventedit" data-e="${e.id}" aria-label="Modifica impegno">✎</button><button class="x" data-act="edel" data-e="${e.id}" aria-label="Elimina impegno">×</button></label>`}
+function recCard(){
+  return `<section class="card"><div class="head"><div><h2>Ricorrenti</h2></div></div>${S.rec.length?S.rec.map(r=>`<div class="st"><span>${esc(r.t)}<small class="wk">${r.h?r.h+", ":""}${dayNames(r.days)}</small></span><button class="x" data-act="recedit" data-r="${r.id}" aria-label="Modifica ricorrente">✎</button><button class="x" data-act="rdel" data-r="${r.id}" aria-label="Elimina">×</button></div>`).join(""):`<div class="empty small">Nessuna ricorrenza. Prova con «Palestra» il lun, mer e ven.</div>`}<div class="mini"><input type="text" placeholder="Nuova ricorrente…" maxlength="70" id="nrt"><input type="time" id="nrh" aria-label="Ora"></div><div class="dchips">${[1,2,3,4,5,6,0].map((n,i)=>`<label class="dc"><input type="checkbox" value="${n}"><span>${"LMMGVSD"[i]}</span></label>`).join("")}</div><button class="btn wbtn" data-act="radd">Aggiungi ricorrente, +5 XP a volta</button></section>`;
+}
+function subRowHTML(s){
+  const l=subLeft(s);
+  return `<div class="subrow"><div class="submain"><b>${esc(s.n)}</b><span class="tn">${cadenza(s)}${l!=null?" · tra "+l+" gg":""}</span></div><input type="text" inputmode="decimal" data-act="subamt" data-s="${s.id}" value="${s.a==null?"":s.a}" placeholder="€" aria-label="Importo ${esc(s.n)}"><input type="text" inputmode="numeric" data-act="subday" data-s="${s.id}" value="${s.d||""}" placeholder="gg" aria-label="Giorno ${esc(s.n)}"><button class="x" data-act="subman" data-s="${s.id}" aria-label="Pagamento mio" style="font-size:18px;opacity:${s.m?1:.35}">${s.m?"€":"○"}</button><button class="x" data-act="subedit" data-s="${s.id}" aria-label="Modifica ${esc(s.n)}">✎</button><button class="x subdel" data-act="delsub" data-s="${s.id}" aria-label="Elimina ${esc(s.n)}">×</button></div>`;
+}
+function subsHTML(){
+  const rows=S.subs.map(subRowHTML).join("");
+  const tot=S.subs.reduce((n,s)=>n+mensile(s),0),anyAmt=S.subs.some(s=>s.a!=null);
+  const future=S.events.filter(e=>e.d>=dkey()&&!e.x).length;
+  const canIcs=S.subs.some(s=>s.m&&s.on&&subLeft(s)!=null)||future>0;
+  return `<section class="card"><div class="head"><div><h2>Abbonamenti e scadenze</h2></div><span class="cnt">${anyAmt?eur(tot)+"/mese":"—/mese"}</span></div><p class="sub" style="margin:4px 0 10px">Solo pagamenti manuali: importi e giorno li compili una volta sola. Tocca € sulle voci che paghi tu: quelle ti avvisano 3 giorni prima.</p>${rows||'<div class="empty small">Nessuna scadenza manuale.</div>'}
+  <div class="subadd"><input type="text" id="nsn" class="full" maxlength="40" placeholder="Nuova scadenza: nome" aria-label="Nome scadenza"><input type="text" inputmode="decimal" id="nsa" placeholder="Importo €" aria-label="Importo"><select id="nsf" aria-label="Cadenza"><option value="m">Ogni mese</option><option value="y">Ogni anno</option></select><input type="text" inputmode="numeric" id="nsd" placeholder="Giorno 1-31" aria-label="Giorno"><input type="text" inputmode="numeric" id="nsm" placeholder="Mese 1-12 (annuale)" aria-label="Mese se annuale"><button class="btn" data-act="addsub">Aggiungi scadenza manuale</button></div>
+  ${canIcs?'<button class="btn wbtn" data-act="ics">Promemoria in calendario (.ics)</button><p class="noteok">Scadenze manuali: avviso 3 giorni prima. Impegni in arrivo: 30 minuti prima se hanno un’ora, altrimenti alle 09:00.</p>':""}</section>`;
+}
+function icsLocalD(d){return d.getFullYear()+icsPad(d.getMonth()+1)+icsPad(d.getDate())}
+function icsLocalDT(d){return icsLocalD(d)+"T"+icsPad(d.getHours())+icsPad(d.getMinutes())+"00"}
+buildICS=function(){
+  const list=S.subs.filter(s=>s.m&&s.on&&subLeft(s)!=null),now=new Date(),stamp=now.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Il mio 2027//Agenda smart//IT","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  list.forEach(s=>{const d=nextSub(s);if(!d)return;L.push("BEGIN:VEVENT","UID:"+s.id+"-scadenza@ilmio2027","DTSTAMP:"+stamp,"DTSTART:"+icsDT(d),"DTEND:"+icsLocalD(d)+"T100000");if(s.c==="y")L.push("RRULE:FREQ=YEARLY");else if(s.d)L.push("RRULE:FREQ=MONTHLY;BYMONTHDAY="+s.d);L.push("SUMMARY:"+icsEsc("Da pagare: "+s.n),"DESCRIPTION:"+icsEsc("Scadenza manuale da Il mio 2027. Importo: "+(s.a!=null?eur(s.a):"da definire")+"."),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc("Tra 3 giorni da pagare: "+s.n),"TRIGGER:-P3D","END:VALARM","END:VEVENT")});
+  const events=S.events.filter(e=>e.d>=dkey()&&!e.x).sort((a,b)=>(a.d+ (a.h||"09:00")).localeCompare(b.d+(b.h||"09:00")));
+  events.forEach(e=>{let start,end,trigger,when;if(/^\d{2}:\d{2}$/.test(e.h||"")){const dt=new Date(e.d+"T"+e.h+":00");if(isNaN(dt.getTime()))return;start=icsLocalDT(dt);end=icsLocalDT(new Date(dt.getTime()+3600000));trigger="-PT30M";when="30 minuti prima"}else{const dt=new Date(e.d+"T09:00:00");start=icsLocalDT(dt);end=icsLocalDT(new Date(dt.getTime()+3600000));trigger="-PT15M";when="alle 09:00"}L.push("BEGIN:VEVENT","UID:event-"+e.id+"@ilmio2027","DTSTAMP:"+stamp,"DTSTART:"+start,"DTEND:"+end,"SUMMARY:"+icsEsc("Impegno: "+e.t),"DESCRIPTION:"+icsEsc("Impegno da Il mio 2027, avviso "+when+"."),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc("Impegno: "+e.t),"TRIGGER:"+trigger,"END:VALARM","END:VEVENT")});
+  L.push("END:VCALENDAR");return L.join("\r\n")+"\r\n";
+};
+
+</script>
+<script>
+/* ===== v4 interazioni: quick add, modifica completa, swipe, rito ===== */
+let SHEET=null,TX4=null;
+const V4_ACTS=new Set(["quickopen","sheetclose","openrito","ritosave","ritoreset","qaddtask","qaddgoal","qaddweight","qaddfixed","subnew","subedit","subsave","recedit","recsave","eventedit","eventsave","goaledit","goalsave","rewedit","rewsave","cdprev","cdnext"]);
+function closeSheet(){
+  const s=$("sheet");if(!s||!s.classList.contains("open"))return;
+  s.classList.remove("open");s.setAttribute("aria-hidden","true");$("sovl").classList.remove("on");
+  setTimeout(()=>{$("sovl").hidden=true},260);
+  if(!$("drawer").classList.contains("open"))document.body.classList.remove("lock");
+  SHEET=null;
+}
+function sheetHTML(){
+  const close='<div class="shhead"><h2>'+({quick:"Aggiungi al volo",sub:"Scadenza manuale",rec:"Ricorrente",event:"Impegno",goal:"Obiettivo",rew:"Premio"}[SHEET.type]||"Modifica")+'</h2><button class="x2" data-act="sheetclose" aria-label="Chiudi">×</button></div>';
+  if(SHEET.type==="quick")return close+`
+    <div class="shcard"><h3>Impegno</h3><div class="shgrid"><input type="text" id="qtt" class="full" placeholder="Cosa devi fare?" maxlength="80"><input type="date" id="qtd" value="${dkey()}" aria-label="Data"><input type="time" id="qth" aria-label="Ora facoltativa"><button class="btn full" data-act="qaddtask">Aggiungi impegno</button></div></div>
+    <div class="shcard"><h3>Obiettivo</h3><div class="shgrid"><input type="text" id="qgt" class="full" placeholder="Obiettivo da raggiungere" maxlength="90"><select id="qga" aria-label="Area">${AREAS.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join("")}</select><button class="btn" data-act="qaddgoal">Aggiungi</button></div></div>
+    <div class="shcard"><h3>Peso</h3><div class="shgrid"><input type="text" id="qwt" inputmode="decimal" placeholder="Es. 82,4" maxlength="6" aria-label="Peso di oggi"><button class="btn" data-act="qaddweight">Registra oggi</button></div></div>
+    <div class="shcard"><h3>Fisso giornaliero</h3><div class="shgrid"><input type="text" id="qfx" class="full" placeholder="Es. 20 squat" maxlength="60"><button class="btn full" data-act="qaddfixed">Aggiungi fisso</button></div></div>
+    <div class="shgrid"><button class="btn" data-act="subnew">Nuova scadenza manuale</button><button class="btn" data-act="openrito">Rito settimanale</button></div>`;
+  if(SHEET.type==="sub"){
+    const s=SHEET.id!=null?S.subs.find(x=>String(x.id)===String(SHEET.id)):null;
+    const f=s?s.c:"m",mo=s&&s.mo?s.mo:"",d=s&&s.d?s.d:"",a=s&&s.a!=null?s.a:"",n=s?s.n:"";
+    return close+`<div class="shcard"><div class="shgrid"><input type="text" id="sbn" class="full" placeholder="Nome della scadenza" maxlength="50" value="${esc(n)}" aria-label="Nome"><input type="text" id="sba" inputmode="decimal" placeholder="Importo €" value="${a}" aria-label="Importo"><select id="sbf" aria-label="Cadenza"><option value="m" ${f==="m"?"selected":""}>Ogni mese</option><option value="y" ${f==="y"?"selected":""}>Ogni anno</option></select><input type="text" id="sbd" inputmode="numeric" placeholder="Giorno 1-31" value="${d}" aria-label="Giorno"><input type="text" id="sbm" inputmode="numeric" placeholder="Mese 1-12 (se annuale)" value="${mo}" aria-label="Mese"></div><p class="shnote">Solo scadenze manuali. Il promemoria a 3 giorni si attiva con € nella riga.</p><button class="btn wbtn" data-act="subsave" style="margin-top:12px">${s?"Salva modifiche":"Aggiungi scadenza"}</button></div>`;
+  }
+  if(SHEET.type==="rec"){
+    const r=SHEET.id!=null?S.rec.find(x=>String(x.id)===String(SHEET.id)):null,ds=r?r.days:[];
+    return close+`<div class="shcard"><div class="shgrid"><input type="text" id="rt" class="full" placeholder="Nome ricorrente" maxlength="70" value="${r?esc(r.t):""}" aria-label="Nome ricorrente"><input type="time" id="rh" value="${r?r.h||"":""}" aria-label="Ora facoltativa"></div><p class="shsec">Giorni</p><div class="sittags">${[1,2,3,4,5,6,0].map((n,i)=>`<label class="sittag ${ds.includes(n)?"on":""}"><input type="checkbox" class="rdc" value="${n}" ${ds.includes(n)?"checked":""} hidden>${"LMMGVSD"[i]}</label>`).join("")}</div><p class="shnote">Ogni ricorrente spuntata vale +5 XP.</p><button class="btn wbtn" data-act="recsave" style="margin-top:12px">${r?"Salva modifiche":"Aggiungi ricorrente"}</button></div>`;
+  }
+  if(SHEET.type==="event"){
+    const e=SHEET.id!=null?S.events.find(x=>String(x.id)===String(SHEET.id)):null;
+    return close+`<div class="shcard"><div class="shgrid"><input type="text" id="etitle" class="full" placeholder="Impegno" maxlength="80" value="${e?esc(e.t):""}" aria-label="Titolo impegno"><input type="date" id="edate" value="${e?e.d:dkey()}" aria-label="Data"><input type="time" id="ehour" value="${e?e.h||"":""}" aria-label="Ora facoltativa"><button class="btn full" data-act="eventsave">${e?"Salva modifiche":"Aggiungi impegno"}</button></div></div>`;
+  }
+  if(SHEET.type==="goal"){
+    const g=SHEET.id!=null?S.goals.find(x=>String(x.id)===String(SHEET.id)):null;if(!g)return close;
+    return close+`<div class="shcard"><div class="shgrid"><input type="text" id="gtitle" class="full" placeholder="Titolo obiettivo" maxlength="90" value="${esc(g.title)}" aria-label="Titolo obiettivo"><select id="garea" aria-label="Area">${AREAS.map(a=>`<option value="${a[0]}" ${g.area===a[0]?"selected":""}>${a[1]}</option>`).join("")}</select><input type="date" id="gdue2" value="${g.due||""}" aria-label="Scadenza"><button class="btn full" data-act="goalsave">Salva modifiche</button></div></div>`;
+  }
+  if(SHEET.type==="rew"){
+    const r=SHEET.id!=null?S.rewards.find(x=>String(x.id)===String(SHEET.id)):null;if(!r)return close;
+    const sel=r.k==="lv"?"lv:"+r.v:"b:"+r.v,opts=`<optgroup label="Livello">`+[2,3,4,5,6,7,8,9,10].map(n=>`<option value="lv:${n}" ${sel==="lv:"+n?"selected":""}>Livello ${n}</option>`).join("")+`</optgroup><optgroup label="Badge">`+BADGES.map(b=>`<option value="b:${b[0]}" ${sel==="b:"+b[0]?"selected":""}>${b[2]}</option>`).join("")+`</optgroup>`;
+    return close+`<div class="shcard"><div class="shgrid"><input type="text" id="rwtitle" class="full" maxlength="90" value="${esc(r.t)}" aria-label="Premio"><select id="rwcond" aria-label="Si sblocca con">${opts}</select><button class="btn full" data-act="rewsave">Salva modifiche</button></div></div>`;
+  }
+  return close;
+}
+function openSheet(type,id){
+  SHEET={type:type,id:id==null?null:id};
+  $("sheetInner").innerHTML=sheetHTML();
+  const s=$("sheet");$("sovl").hidden=false;s.classList.add("open");s.setAttribute("aria-hidden","false");document.body.classList.add("lock");
+  requestAnimationFrame(()=>$("sovl").classList.add("on"));
+}
+function shiftCalDay(n){const d=new Date(CAL.sel+"T12:00:00");d.setDate(d.getDate()+n);CAL.sel=dkey(d);CAL.y=d.getFullYear();CAL.m=d.getMonth();render();window.scrollTo(0,0)}
+const _v3viewCal=viewCal;
+viewCal=function(){
+  let h=_v3viewCal();
+  const title=cap(fmtDay(CAL.sel));
+  return h.replace(`<div class="head"><div><h2>${title}</h2></div></div>`,`<div class="caldaynav"><button class="back" data-act="cdprev" aria-label="Giorno precedente">‹</button><h2>${title}</h2><button class="back" data-act="cdnext" aria-label="Giorno successivo">›</button></div><p class="swipehint">Scorri a destra o sinistra per cambiare giorno</p>`);
+};
+function v4Click(e){
+  const t=e.target.closest("[data-act]");if(!t)return;
+  const act=t.dataset.act;if(!V4_ACTS.has(act))return;
+  if(e.preventDefault)e.preventDefault();ensureV4();
+  if(act==="quickopen"){openSheet("quick",null);return}
+  if(act==="sheetclose"){closeSheet();return}
+  if(act==="openrito"){closeMenu();closeSheet();go("rito");return}
+  if(act==="subnew"){openSheet("sub",null);return}
+  if(act==="subedit"){openSheet("sub",t.dataset.s);return}
+  if(act==="recedit"){openSheet("rec",t.dataset.r);return}
+  if(act==="eventedit"){openSheet("event",t.dataset.e);return}
+  if(act==="goaledit"){openSheet("goal",t.dataset.gid);return}
+  if(act==="rewedit"){openSheet("rew",t.dataset.r);return}
+  if(act==="cdprev"){shiftCalDay(-1);return}
+  if(act==="cdnext"){shiftCalDay(1);return}
+  if(act==="ritosave"){
+    const vals=[0,1,2].map(i=>String(($("rv"+i)||{}).value||"").trim());
+    if(vals.some(x=>!x)){toast("Scrivi tutti e tre gli obiettivi, anche brevi.");return}
+    const wk=weekKey(),r=buildReview(wk),next=vals.map((txt,i)=>({area:r.next[i].area,t:txt}));
+    S.reviews[wk]={at:new Date().toISOString(),dt:dkey(),wins:r.wins,stalled:r.stalled,next:next};
+    S.focus[nextWeekKey(wk)]=next.map(x=>({id:uid4(),text:x.t,area:x.area,done:false}));
+    save();go("rito");toast("Rito chiuso. Focus pronto: +20 XP");
+    return;
+  }
+  if(act==="ritoreset"){
+    const wk=weekKey();delete S.reviews[wk];delete S.focus[nextWeekKey(wk)];save();render();toast("Puoi rifare il rito");return;
+  }
+  if(act==="qaddtask"){
+    const title=String($("qtt").value||"").trim(),date=String($("qtd").value||"").trim(),hour=String($("qth").value||"").trim();
+    if(!title){toast("Scrivi cosa devi fare");return}if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast("Scegli una data valida");return}
+    S.events.push({id:uid4(),d:date,h:hour,t:title});save();closeSheet();go(tab);toast("Impegno aggiunto");return;
+  }
+  if(act==="qaddgoal"){
+    const title=String($("qgt").value||"").trim(),area=$("qga").value;if(!title){toast("Scrivi l’obiettivo");return}
+    S.goals.unshift({id:uid4(),area:AREAS.some(a=>a[0]===area)?area:"progetti",title:title,steps:[]});save();closeSheet();render();toast("Obiettivo aggiunto");return;
+  }
+  if(act==="qaddweight"){
+    const raw=String($("qwt").value||"").trim().replace(",","."),v=parseFloat(raw);if(!raw||!isFinite(v)||v<25||v>300){toast("Scrivi un peso valido, es. 82,4");return}
+    const k=dkey(),had=S.weight.log[k]!=null;S.weight.log[k]=v;if(S.weight.start==null)S.weight.start=v;if(!S.weight.from)S.weight.from=k;save();closeSheet();render();toast(had?"Pesata di oggi aggiornata":"Pesata salvata. +5 XP");return;
+  }
+  if(act==="qaddfixed"){
+    const v=String($("qfx").value||"").trim();if(!v){toast("Scrivi il nuovo fisso");return}S.daily.push({id:uid4(),t:v});save();closeSheet();render();toast("Fisso aggiunto");return;
+  }
+  if(act==="subsave"){
+    const n=String($("sbn").value||"").trim();if(!n){toast("Scrivi il nome della scadenza");return}
+    const raw=String($("sba").value||"").trim().replace(",","."),a=raw===""?null:parseFloat(raw);if(raw!==""&&(!isFinite(a)||a<0)){toast("Importo non valido");return}
+    const f=$("sbf").value==="y"?"y":"m",dd=parseInt(String($("sbd").value||"").trim(),10);if(!isFinite(dd)||dd<1||dd>31){toast("Scrivi un giorno da 1 a 31");return}
+    let mo=0;if(f==="y"){mo=parseInt(String($("sbm").value||"").trim(),10);if(!isFinite(mo)||mo<1||mo>12){toast("Per l’annuale scrivi il mese da 1 a 12");return}}
+    if(SHEET.id!=null){const s=S.subs.find(x=>String(x.id)===String(SHEET.id));if(s){s.n=n;s.a=a;s.c=f;s.d=dd;s.mo=mo}}
+    else S.subs.push({id:"s"+uid4(),n:n,a:a,c:f,mo:mo,d:dd,on:1,m:1});
+    save();closeSheet();render();toast("Scadenza salvata");return;
+  }
+  if(act==="recsave"){
+    const title=String($("rt").value||"").trim(),h=String($("rh").value||"").trim(),ds=[...document.querySelectorAll("#sheet .rdc:checked")].map(x=>+x.value);
+    if(!title){toast("Scrivi il nome della ricorrente");return}if(!ds.length){toast("Scegli almeno un giorno");return}
+    if(SHEET.id!=null){const r=S.rec.find(x=>String(x.id)===String(SHEET.id));if(r){r.t=title;r.h=h;r.days=ds}}
+    else S.rec.push({id:uid4(),t:title,h:h,days:ds,from:dkey()});
+    save();closeSheet();render();toast("Ricorrente salvata");return;
+  }
+  if(act==="eventsave"){
+    const title=String($("etitle").value||"").trim(),date=String($("edate").value||"").trim(),h=String($("ehour").value||"").trim();
+    if(!title){toast("Scrivi l’impegno");return}if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast("Scegli una data valida");return}
+    if(SHEET.id!=null){const x=S.events.find(y=>String(y.id)===String(SHEET.id));if(x){x.t=title;x.d=date;x.h=h;if(x.d!==dkey()&&x.d>dkey())x.x=false}}
+    else S.events.push({id:uid4(),d:date,h:h,t:title});
+    save();closeSheet();render();toast("Impegno salvato");return;
+  }
+  if(act==="goalsave"){
+    const g=S.goals.find(x=>String(x.id)===String(SHEET.id));if(!g)return;const title=String($("gtitle").value||"").trim();if(!title){toast("Scrivi il titolo");return}
+    g.title=title;g.area=$("garea").value||g.area;g.due=String($("gdue2").value||"")||null;save();closeSheet();render();toast("Obiettivo aggiornato");return;
+  }
+  if(act==="rewsave"){
+    const r=S.rewards.find(x=>String(x.id)===String(SHEET.id));if(!r)return;const title=String($("rwtitle").value||"").trim();if(!title){toast("Scrivi il premio");return}
+    const c=$("rwcond").value.split(":");r.t=title;r.k=c[0];r.v=c[0]==="lv"?+c[1]:c[1];save();closeSheet();render();toast("Premio aggiornato");return;
+  }
+}
+function v4Change(e){
+  const t=e.target;if(t.dataset&&t.dataset.act==="ftog"){
+    const f=(S.focus[t.dataset.wk]||[])[+t.dataset.i];if(f){f.done=!!t.checked;f.dt=f.done?dkey():null;save();render();if(f.done)toast("Focus spuntato. Daje.")}
+  }
+}
+document.addEventListener("click",v4Click);
+document.addEventListener("change",v4Change);
+document.addEventListener("touchstart",e=>{if(tab!=="calendario"||!e.touches||e.touches.length!==1)return;const tag=(e.target.tagName||"").toUpperCase();if(["INPUT","SELECT","TEXTAREA","BUTTON"].includes(tag))return;TX4={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+document.addEventListener("touchend",e=>{if(!TX4||tab!=="calendario")return;const t=e.changedTouches&&e.changedTouches[0];if(!t){TX4=null;return}const dx=t.clientX-TX4.x,dy=t.clientY-TX4.y;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)shiftCalDay(dx<0?1:-1)},{passive:true});
+function bootV4(){
+  ensureV4();
+  const s=$("sovl"),sh=$("sheet");if(s)s.addEventListener("click",closeSheet);
+  if(sh){sh.addEventListener("click",e=>{const lab=e.target.closest("label.sittag");if(lab){const cb=lab.querySelector("input");setTimeout(()=>{lab.classList.toggle("on",!!(cb&&cb.checked))},0)}})}
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&SHEET)closeSheet()});
+  render();
+}
+bootV4();
+
 </script>
 </body>
 </html>
