@@ -412,6 +412,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .v21row .v27ftime{min-width:42px}
 @media(max-width:360px){.v27range{min-width:84px;font-size:10.5px}.v27wtxt b{font-size:13.5px}.v27wtxt small{font-size:10.5px}}
 </style>
+<style id="v28-style">
+/* ===== v28: Bro nutrizionista e piano alimentare flessibile ===== */
+.v28dnet{margin:10px 2px 0;padding:10px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--a,#ffb199) 28%,var(--bd,rgba(255,255,255,.12)));background:color-mix(in srgb,var(--a,#ffb199) 7%,var(--surf,#191722));font-size:12px;line-height:1.45;color:var(--ink,#fff7ef)}
+.v28dnet b{color:var(--a,#ffb199);font-weight:800}
+.v19meal[data-v28-meal="1"]{border-color:color-mix(in srgb,var(--a,#ffb199) 24%,var(--bd,rgba(255,255,255,.1)))}
+</style>
 </head>
 <body>
 <div id="v26splash" class="v26splash" role="status" aria-label="Avvio de Il mio 2027">
@@ -822,7 +828,7 @@ document.addEventListener("click",e=>{
   const act=t.dataset.act,card=t.closest("[data-g]"),g=card&&S.goals.find(x=>x.id==card.dataset.g);
   if(act==="addgoal"){const v=$("ng").value.trim();if(!v)return;S.goals.unshift({id:Date.now(),area:tab,title:v,steps:[]})}
   else if(act==="addrew"){const v=$("nr").value.trim();if(!v)return;const c=$("nrc").value.split(":");S.rewards.push({id:Date.now(),t:v,k:c[0],v:c[0]==="lv"?+c[1]:c[1]})}
-  else if(act==="claim"){S.rewards.find(x=>x.id==t.dataset.r).done=1;toast("Te lo sei meritato. Goditelo, bro.")}
+  else if(act==="claim"){const _v28r=S.rewards.find(x=>x.id==t.dataset.r);if(_v28r)_v28r.done=1;const _v28n=window.v28OnRewardClaimed?window.v28OnRewardClaimed(_v28r):"";toast(_v28n?("Te lo sei meritato. "+_v28n):"Te lo sei meritato. Goditelo, bro.")}
   else if(act==="delrew"){if(!t.dataset.sure){t.dataset.sure=1;t.textContent="Elimina?";t.style.fontSize="13px";return}S.rewards=S.rewards.filter(x=>x.id!=t.dataset.r)}
   else if(act==="dadd"){const v=$("nd").value.trim();if(!v)return;S.daily.push({id:Date.now(),t:v})}
   else if(act==="dedit"){e.preventDefault();ED={daily:+t.dataset.d};return render()}
@@ -1669,7 +1675,7 @@ function v6Claim(r){
   if(avail<cost){toast("Mancano "+v6Pts(cost-avail)+" punti premio. Continua così.");return}
   S.spent=(S.spent||0)+cost;r.done=true;r.claimedAt=new Date().toISOString();
   if(r.wid){Object.keys(S.wishes||{}).forEach(mk=>{(S.wishes[mk].items||[]).forEach(w=>{if(String(w.id)===String(r.wid))w.status="riscattato"})})}
-  save();render();toast("Premio riscattato: -"+v6Pts(cost)+" punti. Il livello non scende. Goditelo, bro.");
+  var _v28n=window.v28OnRewardClaimed?window.v28OnRewardClaimed(r):"";save();render();toast("Premio riscattato: -"+v6Pts(cost)+" punti. Il livello non scende. "+(_v28n||"Goditelo, bro."));
 }
 function v6WishHomeHTML(){
   ensureV6();const mk=v6MonthKey(),m=v6Month(mk);if(m.done)return "";
@@ -2534,7 +2540,7 @@ var V19_DIET={
 function v19Ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 var V19_CHECKS=(function(){var a=[],d=new Date('2027-01-18T12:00:00'),end=new Date('2027-12-31T12:00:00');while(d<=end){a.push(v19Ymd(d));d.setDate(d.getDate()+14)}return a})();
 function v19Diff(a,b){return Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5)}
-function v19Day(k){var d=new Date(k+'T12:00:00');return V19_DIET.week[d.getDay()]}
+function v19Day(k){var d=new Date(k+'T12:00:00'),base=V19_DIET.week[d.getDay()];return typeof window.v28DietDay==='function'?window.v28DietDay(k,base):base}
 function v19NextCheck(k){for(var i=0;i<V19_CHECKS.length;i++){if(V19_CHECKS[i]>=k)return V19_CHECKS[i]}return null}
 function ensureV19(){
   var changed=false;
@@ -2574,6 +2580,7 @@ function v19DietCardHTML(){
     h+='<p class="v19sub">'+esc(cap(fmtDay(shown)))+' · giorno '+(diff+1)+'</p>';
   }
   h+='<div class="v19tagrow"><span class="v19tag">'+esc(day.tag)+'</span>'+(V19_CHECKS.indexOf(shown)>=0?'<span class="v19tag v19tagchk">Check-in</span>':'')+'</div>';
+  if(day&&day.v28note)h+='<p class="v28dnet" data-v28="diet-note">'+day.v28note+'</p>';
   h+=v19MealsHTML(day.meals);
   h+=v19RulesHTML();
   if(V19_CHECKS.indexOf(shown)>=0){h+='<p class="v19chk">Check-in in programma: peso a digiuno e circonferenza vita.</p>'}
@@ -2919,6 +2926,7 @@ function v24ParseWeight(norm){
   return v24Num(v);
 }
 function v24Parse(raw){
+  if(typeof window.v28Parse==='function'){var v28r=window.v28Parse(raw);if(v28r)return v28r;}
   var orig=String(raw||'').trim(),norm=v24Norm(orig);
   if(!norm)return {ok:false,message:'Scrivimi o dettami qualcosa, bro.'};
   var tk=v24Today();
@@ -3003,6 +3011,7 @@ function v24Area(title){
 }
 function v24ConfirmText(a){
   if(!a)return '';
+  if(typeof window.v28Confirm==='function'&&(a.kind==='dietPlan'||a.kind==='dietReset'))return window.v28Confirm(a);
   if(a.kind==='weight'){
     var had=S.weight&&S.weight.log&&S.weight.log[a.date]!=null;
     return 'Peso di oggi: '+v24Fmt(a.value)+' kg. '+(had?'Sostituisco la pesata di oggi?':'Salvo la pesata?')+' Vale +5 XP.';
@@ -3013,6 +3022,7 @@ function v24ConfirmText(a){
 function v24Apply(a){
   ensureV24();
   if(!a)return {ok:false,message:'Niente da salvare, bro.'};
+  if(typeof window.v28Apply==='function'&&(a.kind==='dietPlan'||a.kind==='dietReset'))return window.v28Apply(a);
   if(a.kind==='weight'){
     var w=S.weight||(S.weight={log:{},start:null,target:null,by:'2027-12-31',from:null});w.log=w.log||{};
     var had=w.log[a.date]!=null;w.log[a.date]=a.value;if(w.start==null)w.start=a.value;if(!w.from)w.from=a.date;
@@ -3031,7 +3041,7 @@ function v24Apply(a){
   }
   return {ok:false,message:'Non so salvare questo, bro.'};
 }
-function v24ChatInit(){if(!V24.msgs.length)V24.msgs.push({who:'bro',text:'Yo, sono Bro. Scrivimi o dettami quello che ti serve: «aggiungi palestra domani alle 18», «leggere 20 minuti ogni giorno», «peso 82,4». Ti mostro come lo salvo e tu confermi.'});}
+function v24ChatInit(){if(!V24.msgs.length)V24.msgs.push({who:'bro',text:'Yo, sono Bro. Scrivimi o dettami quello che ti serve: «aggiungi palestra domani alle 18», «peso 82,4» oppure chiedimi «cosa mangio oggi?», «posso mangiare pizza stasera?» o «aggiungi salmone al piano». Per dieta e calendario ti mostro come lo salvo e tu confermi.'});}
 function v24Add(who,text,confirm){V24.msgs.push({who:who,text:text,confirm:!!confirm});if(V24.msgs.length>40)V24.msgs.shift()}
 var V24_MIC_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v6a3.5 3.5 0 0 0 3.5 3.5Z" fill="currentColor"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21m-3.5 0h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function v24MicButton(){return '<button type="button" class="v24mic" data-act="v24mic" aria-label="Parla con Bro: detti o scrivi un obiettivo o la pesata" title="Parla con Bro">'+V24_MIC_SVG+'<span class="v24mlab">Bro</span></button>'}
@@ -3045,7 +3055,7 @@ function v24MsgsHTML(){
   }).join('');
 }
 function v24PanelHTML(){
-  return '<div class="v24ovl" id="v24ovl" hidden><section class="v24sheet" role="dialog" aria-modal="true" aria-label="Parla con Bro"><div class="v24head"><div class="v24who"><img src="avatar/idle.webp?v=9" alt="" width="42" height="42"><div><strong>Parla con Bro</strong><small id="v24state">Scrivi o premi il micro</small></div></div><button type="button" class="v24close" data-act="v24close" aria-label="Chiudi">×</button></div><div class="v24msgs" id="v24msgs" aria-live="polite"></div><div class="v24composer"><input type="text" id="v24text" maxlength="220" autocomplete="off" enterkeyhint="send" placeholder="Scrivi qui… es. leggere 20 minuti domani" aria-label="Messaggio per Bro"><button type="button" class="v24send" data-act="v24send">Invia</button><button type="button" class="v24recbtn" id="v24recbtn" data-act="v24listen" aria-label="Detta a Bro">'+V24_MIC_SVG+'<span>Detta</span></button></div><p class="v24foot">Locale e gratuito: resta sul tuo dispositivo. Bro capisce comandi come «aggiungi…», «ricordami di…», «ogni giorno…», «peso 82,4».</p></section></div>';
+  return '<div class="v24ovl" id="v24ovl" hidden><section class="v24sheet" role="dialog" aria-modal="true" aria-label="Parla con Bro"><div class="v24head"><div class="v24who"><img src="avatar/idle.webp?v=9" alt="" width="42" height="42"><div><strong>Parla con Bro</strong><small id="v24state">Scrivi o premi il micro</small></div></div><button type="button" class="v24close" data-act="v24close" aria-label="Chiudi">×</button></div><div class="v24msgs" id="v24msgs" aria-live="polite"></div><div class="v24composer"><input type="text" id="v24text" maxlength="220" autocomplete="off" enterkeyhint="send" placeholder="Scrivi a Bro… es. cosa mangio oggi?" aria-label="Messaggio per Bro"><button type="button" class="v24send" data-act="v24send">Invia</button><button type="button" class="v24recbtn" id="v24recbtn" data-act="v24listen" aria-label="Detta a Bro">'+V24_MIC_SVG+'<span>Detta</span></button></div><p class="v24foot">Locale e gratuito: resta sul tuo dispositivo. Bro capisce calendario, peso e dieta: può spiegare il piano, adattarlo o inserire un piatto se resta negli obiettivi.</p></section></div>';
 }
 function v24EnsureDOM(){
   if(V24.mounted)return true;
@@ -3200,7 +3210,7 @@ function v25AddDays(k,n){var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);
 function v25Cap(s){s=String(s||'');return s?s.charAt(0).toUpperCase()+s.slice(1):s}
 function v25FmtDate(k){return new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
 function v25FmtDateShort(k){return new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}
-function v25DietDay(k){var p=window.__v19diet&&window.__v19diet.plan;if(!p)return null;return p.week[new Date(k+'T12:00:00').getDay()]}
+function v25DietDay(k){var p=window.__v19diet&&window.__v19diet.plan;if(!p)return null;return typeof window.__v19diet.day==='function'?window.__v19diet.day(k):p.week[new Date(k+'T12:00:00').getDay()]}
 function v25Meal(day,slot){if(!day||!day.meals)return null;for(var i=0;i<day.meals.length;i++){if(day.meals[i].slot===slot)return day.meals[i]}return null}
 function v25Until(now,target,date,tk){
   var diff=target-now;
@@ -3701,6 +3711,287 @@ window.__v27=window.__v27||{};
 Object.assign(window.__v27,{work:V27_WORK,fit:V27_FIT,workList:window.v27WorkList,hasWork:window.v27HasWork,workRow:window.v27WorkRow,fitSlot:window.v27FitSlot,fitTime:window.v27FitTime,fitPill:window.v27FitPill,min:v27Min,isSportTitle:v27IsSportTitle});
 ensureV27();
 render();
+})();
+</script>
+<script id="v28-diet-ai">
+/* ===== v28: Bro risponde sul piano alimentare, lo adatta e gestisce premi e piatti nuovi ===== */
+(function(){
+'use strict';
+var V28_START='2027-01-04';
+var V28_BUDGET={Pranzo:{max:850,minProt:25},Cena:{max:800,minProt:30},Extra:{max:240,minProt:0}};
+var V28_DISHES=[
+  {id:'carbonara',re:/\bcarbonara\b/i,name:'Carbonara',detail:'Pasta 100 g (a secco), 2 uova, guanciale 40 g, Pecorino/Grana 15 g',kcal:780,prot:32,flex:true},
+  {id:'lasagna',re:/\b(lasagna|lasagne|tortellini)\b/i,name:'Lasagna o tortellini',detail:'1 porzione standard di lasagna (250-280 g) oppure tortellini 100-120 g',kcal:760,prot:35,flex:true},
+  {id:'gnocchi',re:/\bgnocchi\b/i,name:'Gnocchi al ragù',detail:'Gnocchi 220-250 g + ragù magro 100 g + Grana 10 g',kcal:680,prot:30},
+  {id:'pasta_ragu',re:/\bpasta.*rag[uù]\b/i,name:'Pasta al ragù',detail:'Pasta 110 g (a secco) + ragù magro 120 g + Grana 10 g',kcal:640,prot:32},
+  {id:'pasta_pesto',re:/\bpasta.*pesto\b/i,name:'Pasta al pesto',detail:'Pasta 100 g (a secco) + pesto 25-30 g + Grana 10 g',kcal:690,prot:28,flex:true},
+  {id:'pasta_panna',re:/\bpasta.*(tonno.*limone.*panna|panna).*\b/i,name:'Pasta tonno, limone e panna',detail:'Pasta 100 g (a secco) + tonno sgocciolato 80 g + panna 30-40 g',kcal:650,prot:36},
+  {id:'pasta_tonno',re:/\bpasta.*tonno\b/i,name:'Pasta al tonno',detail:'Pasta 100 g (a secco) + tonno sgocciolato 80-112 g + olio EVO 10 g',kcal:610,prot:38},
+  {id:'pasta',re:/\b(pasta|spaghetti|penne|fusilli|rigatoni|tagliatelle|lasagnette)\b/i,name:'Pasta',detail:'Pasta 100 g (a secco), condimento semplice, fonte proteica magra 100-150 g + verdura',kcal:620,prot:28},
+  {id:'riso',re:/\b(riso|risotto|cous cous|couscous|farro|orzo)\b/i,name:'Riso, risotto o cereale in chicchi',detail:'Riso o cereale 70-80 g a secco (o cous cous pronto 200 g) + proteina magra 150 g + verdura',kcal:600,prot:30},
+  {id:'pizza',re:/\bpizz/i,name:'Pizza',detail:'1 pizza margherita intera (circa 350 g), senza antipasti fritti; acqua o bibita zero',kcal:900,prot:36,flex:true},
+  {id:'ristorante',re:/\b(ristorante|ordinazione|asporto|trattoria|osteria|pizzeria|cena fuori|pranzo fuori)\b/i,name:'Pasto al ristorante',detail:'1 piatto unico (carne/pesce + contorno) o 1 pizza semplice, senza antipasti fritti né dolce; acqua o bibita zero',kcal:850,prot:40,flex:true},
+  {id:'sushi',re:/\b(sushi|sashimi|poke)\b/i,name:'Sushi o poke',detail:'10 pezzi di sushi/sashimi oppure poke con riso 100 g e salmone 120 g; no tempura/fritti, salse leggere',kcal:580,prot:38,flex:true},
+  {id:'burger',re:/\b(burger|hamburger|cheeseburger|panino)\b/i,name:'Burger o panino',detail:'1 burger semplice (non doppio), insalata, patatine piccole o saltate; niente salse grasse',kcal:820,prot:42,flex:true},
+  {id:'pollo_corn',re:/pollo.*(corn flakes|impanato)|pollo.*corn/i,name:'Pollo ai corn flakes',detail:'Pollo 200 g impanato con 25-30 g corn flakes (forno/air fryer)',kcal:520,prot:48},
+  {id:'polpette',re:/\bpolpette\b/i,name:'Polpette di carne magra',detail:'3-4 polpette medie (180-200 g) al forno/sugo leggero',kcal:560,prot:42},
+  {id:'pollo',re:/\b(pollo|tacchino|petto di pollo|carne bianca)\b/i,name:'Pollo o tacchino',detail:'Pollo/tacchino 180-200 g + verdura 200 g + pane 50-60 g o patate 200 g',kcal:600,prot:50},
+  {id:'salmone',re:/\bsalmone\b/i,name:'Salmone',detail:'Salmone 180 g + verdura 200 g + patate 200 g (oppure pane 50 g)',kcal:560,prot:42},
+  {id:'pesce',re:/\b(merluzzo|branzino|orata|pesce|tonno fresco|gamberi|gamberetti)\b/i,name:'Pesce magro',detail:'Pesce magro 200 g + verdura 200 g + pane 50 g o patate 200 g',kcal:470,prot:45},
+  {id:'uova',re:/\b(frittata|uova|omelette)\b/i,name:'Uova o frittata',detail:'2 uova o frittata di 2 uova + verdura 200 g + pane 60 g',kcal:450,prot:30},
+  {id:'legumi',re:/\b(legumi|ceci|fagioli|lenticchie|tofu|tempeh|seitan)\b/i,name:'Legumi o proteina vegetale',detail:'Ceci/fagioli/lenticchie 150 g cotti oppure tofu 180 g + verdura 200 g + pane 50 g',kcal:520,prot:28},
+  {id:'yogurt',re:/\byogurt\b/i,name:'Yogurt',detail:'1 vasetto (125-170 g), greco/skyr senza zuccheri aggiunti',kcal:110,prot:10},
+  {id:'coca',re:/\b(coca[ -]?cola|coca\b|cola classica)\b/i,name:'Coca-Cola',detail:'1 lattina 330 ml (conta come Extra della settimana)',kcal:139,prot:0,extra:true},
+  {id:'pancake',re:/\bpancake\b/i,name:'Pancake + Nutella',detail:'2-3 pancake medi + Nutella 15-20 g (pesata)',kcal:500,prot:12,extra:true},
+  {id:'dolce',re:/\b(gelato|tiramisù|tiramisu|dessert|dolce|biscotti|cioccolata|nutella)\b/i,name:'Dessert',detail:'1 porzione piccola (circa 100-120 g), senza aggiungere un secondo dolce nella giornata',kcal:360,prot:7,flex:true},
+  {id:'patatine',re:/\b(patatine fritte|patate fritte|frittura|fritti|fried)\b/i,name:'Fritti o patatine',detail:'Porzione piccola 100-120 g usando forno/air fryer, con 180-200 g pollo/pesce e verdura',kcal:420,prot:8,side:true},
+  {id:'colazione',re:/\b(colazione|brunch|cornetto|brioche)\b/i,name:'Colazione al bar',detail:'1 brioche semplice (circa 80-100 g) + caffè senza zucchero; niente seconda brioche né succo zuccherato',kcal:320,prot:8,flex:true,extra:true},
+  {id:'aperitivo',re:/\b(aperitivo|spritz|drink)\b/i,name:'Aperitivo',detail:'1 drink + pochi stuzzichini (una porzione, non il vassoio intero); poi cena leggera proteica',kcal:380,prot:10,flex:true}
+];
+function v28Norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()}
+function v28Cap(s){s=String(s||'').trim();return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function v28Num(n){return Math.round(Number(n)||0)}
+function v28Pad(n){return String(n).padStart(2,'0')}
+function v28AddDays(k,n){var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+v28Pad(d.getMonth()+1)+'-'+v28Pad(d.getDate())}
+function v28DateLabel(k){var tk=dkey();if(k===tk)return 'oggi';if(k===v28AddDays(tk,1))return 'domani';if(k===v28AddDays(tk,2))return 'dopodomani';return new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
+function ensureV28(){
+  var ch=false;
+  if(!S.v28){S.v28=1;ch=true}
+  if(+S.schemaVersion<28){S.schemaVersion=28;ch=true}
+  if(!S.diet||typeof S.diet!=='object'||Array.isArray(S.diet)){S.diet={v:1};ch=true}
+  if(!S.diet.overrides||typeof S.diet.overrides!=='object'||Array.isArray(S.diet.overrides)){S.diet.overrides={};ch=true}
+  if(!Array.isArray(S.diet.customDishes)){S.diet.customDishes=[];ch=true}
+  if(ch){try{save()}catch(e){}}
+}
+function v28BaseDay(k){var p=window.__v19diet&&window.__v19diet.plan;if(!p)return null;return p.week[new Date(k+'T12:00:00').getDay()]||null}
+function v28CloneMeals(meals){return (meals||[]).map(function(m){return {slot:m.slot,t:m.t,d:m.d,kcal:m.kcal,prot:m.prot,v28:m.v28}})}
+function v28DietDay(k,base){
+  ensureV28();
+  var b=base||v28BaseDay(k);if(!b)return b;
+  var ov=S.diet.overrides&&S.diet.overrides[k];
+  if(!ov)return b;
+  return {tag:b.tag+(ov.kind==='reward'?' · premio':ov.mode==='flex'?' · flessibile':' · modificato da Bro'),meals:v28CloneMeals(ov.meals),v28note:ov.note||'',v28kind:ov.kind};
+}
+function v28FindDish(text){
+  var s=v28Norm(text);
+  for(var i=0;i<V28_DISHES.length;i++){var d=V28_DISHES[i];if(d.re.test(s)){
+    var x={id:d.id,name:d.name,detail:d.detail,kcal:d.kcal,prot:d.prot,flex:!!d.flex,side:!!d.side,extra:!!d.extra};
+    if(d.id==='pizza'&&/(fritta|patatine|wurstel|diavola|4 formaggi|quattro formaggi|salsiccia|calzone|ripieno|doppia)/i.test(s)){
+      x.name='Pizza più ricca';x.detail='Mezza pizza (2 tranci) + verdura 200 g; aggiungi 150 g pollo/tacchino se manca proteina; niente antipasti fritti';x.kcal=680;x.prot=32;x.flex=true;
+    }
+    if(d.id==='pasta'&&/forno|gratinata|lasagn/i.test(s)){x.name='Pasta al forno';x.detail='Una porzione controllata (220-250 g), condimento semplice e verdura di contorno';x.kcal=720;x.prot=30;x.flex=true}
+    return x;
+  }}
+  return null;
+}
+function v28Heuristic(text){
+  var s=v28Norm(text);
+  var heavy=/(fritt|maionese|panna|burro|strutto|formaggi|quattro form|doppio|doppia|nutella|besciamella)/.test(s);
+  if(/insalata|verdure|verdura/.test(s)&&!/(pollo|tacchino|manzo|vitello|salmone|pesce|tonno|uova|legumi|ceci|tofu|carne|riso|pasta)/.test(s))return {id:'solo_verdura',name:v28Cap(text),detail:'Da sola non basta: 200 g verdura + 180-200 g pollo/tacchino, 200 g pesce oppure 2 uova',kcal:260,prot:12,flex:false,low:true};
+  if(/(salmone|merluzzo|branzino|orata|pesce|tonno|gamber)/.test(s))return {id:'custom_pesce',name:v28Cap(text),detail:'Pesce 200 g + verdura 200 g + patate 200 g o pane 50 g',kcal:520,prot:42,flex:heavy};
+  if(/(pollo|tacchino|manzo|vitello|carne|filetto)/.test(s))return {id:'custom_carne',name:v28Cap(text),detail:'Carne magra 180-200 g + verdura 200 g + pane 50-60 g o patate 200 g',kcal:560,prot:44,flex:heavy};
+  if(/(pasta|spaghetti|penne|fusilli|rigatoni|tagliatelle)/.test(s))return {id:'custom_pasta',name:v28Cap(text),detail:'Pasta 100 g a secco + condimento semplice + fonte proteica magra 100-150 g + verdura',kcal:620,prot:28,flex:heavy};
+  if(/(riso|risotto|cous|cereale|farro|orzo|quinoa)/.test(s))return {id:'custom_cereale',name:v28Cap(text),detail:'Cereale 70-100 g a secco (o pronto 200 g) + proteina magra 150 g + verdura',kcal:600,prot:30,flex:heavy};
+  if(/(legumi|ceci|fagioli|lenticchie|tofu|tempeh)/.test(s))return {id:'custom_legumi',name:v28Cap(text),detail:'Legumi 150 g cotti o tofu 180 g + verdura 200 g + pane 50 g',kcal:520,prot:28,flex:heavy};
+  if(/(fritt|patatine)/.test(s))return {id:'custom_fritti',name:v28Cap(text),detail:'Porzione piccola 100 g al forno/air fryer, solo insieme a 180-200 g pollo/pesce e verdura',kcal:480,prot:10,flex:true,side:true};
+  return {id:'custom',name:v28Cap(text),detail:'1 porzione normale (circa 300-350 g) + verdura 200 g; condimento semplice e fonte proteica magra da 150 g',kcal:heavy?720:560,prot:heavy?25:30,flex:heavy,custom:true};
+}
+function v28DishFromText(text){return v28FindDish(text)||v28Heuristic(text)}
+function v28MealEstimate(m){if(!m)return {kcal:0,prot:0};if(m.kcal!=null&&m.prot!=null)return {kcal:+m.kcal||0,prot:+m.prot||0};var d=v28FindDish(m.t)||v28Heuristic(m.t);return {kcal:d.kcal||0,prot:d.prot||0}}
+function v28DayTotals(day){var k=0,p=0;(day.meals||[]).forEach(function(m){var e=v28MealEstimate(m);k+=e.kcal;p+=e.prot});return {kcal:Math.round(k),prot:Math.round(p)}}
+function v28ParseWhen(norm,tk){
+  var date=tk,explicit=false;
+  if(/\bdopodomani\b|\bdopo domani\b/.test(norm)){date=v28AddDays(tk,2);explicit=true}
+  else if(/\bdomani\b/.test(norm)){date=v28AddDays(tk,1);explicit=true}
+  else if(/\boggi\b|\bstasera\b|\bstamattina\b/.test(norm)){date=tk;explicit=true}
+  else{
+    var days={lunedi:1,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6,domenica:0};
+    var wm=norm.match(/\b(prossim[oa]\s+)?(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/);
+    if(wm){var target=days[wm[2]],cur=new Date(tk+'T12:00:00').getDay(),delta=(target-cur+7)%7;if(delta===0)delta=7;if(/^questo\s/.test(wm[0]))delta=0;date=v28AddDays(tk,delta);explicit=true}
+    else{
+      var dm=norm.match(/\b(?:il\s+)?(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/);
+      if(dm){var months={gennaio:0,febbraio:1,marzo:2,aprile:3,maggio:4,giugno:5,luglio:6,agosto:7,settembre:8,ottobre:9,novembre:10,dicembre:11},dd=+dm[1],mo=months[dm[2]],yy=new Date(tk+'T12:00:00').getFullYear(),cand=new Date(yy,mo,dd,12);if(cand.getMonth()===mo&&cand.getDate()===dd){var ks=cand.getFullYear()+'-'+v28Pad(cand.getMonth()+1)+'-'+v28Pad(cand.getDate());if(ks<tk)cand=new Date(yy+1,mo,dd,12);date=cand.getFullYear()+'-'+v28Pad(cand.getMonth()+1)+'-'+v28Pad(cand.getDate());explicit=true}}
+    }
+  }
+  return {date:date,explicit:explicit};
+}
+function v28Slot(norm,fallback){
+  if(/\bpranzo\b|\bpranzo\b|\bmezzogiorno\b/.test(norm))return 'Pranzo';
+  if(/\bcena\b|\bstasera\b|\bserale\b|\bsera\b|\bcenare\b/.test(norm))return 'Cena';
+  if(/\bextra\b|\bsnack\b|\bmerenda\b|\bspuntino\b|\bdessert\b|\bdolce\b|\bgelato\b/.test(norm))return 'Extra';
+  return fallback||null;
+}
+function v28StartsQuery(norm){return /^(cosa|che cosa|che|quali|quanto|quante|come|perche|posso bere|va bene|e sano|e equilibrato)\b/.test(norm)||/\?$/.test(norm)}
+function v28StripDish(norm){
+  var s=' '+norm.replace(/[?!.,;:]+/g,' ')+' ';
+  var m=s.match(/\b(?:sostituisci(?:re)?|scambia(?:re)?|cambia(?:re)?|rimpiazza(?:re)?|metti(?:mi)?|aggiungi(?:mi)?|inserisci(?:re)?|mangio|mangiamo|mangerei|vorrei mangiare|voglio mangiare|posso mangiare|posso farmi|posso prendere|posso ordinare)\b([\s\S]*)$/);
+  var tail=m?m[1]:s;
+  tail=tail.replace(/\b(al|nel|in)\s+piano(?:\s+alimentare)?\b/g,' ');
+  tail=tail.replace(/\b(la|il|lo|le|i|gli|un|una|della|del|dello|dei|degli|delle)\s+(pranzo|cena|extra|pasto|piatto)\b/g,' ');
+  tail=tail.replace(/\b(pranzo|cena|extra|pasto|piatto)\b/g,' ');
+  tail=tail.replace(/\b(oggi|domani|dopodomani|dopo domani|stasera|stamattina|prossimo|prossima|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/g,' ');
+  tail=tail.replace(/\b(?:il\s+)?\d{1,2}\s+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/g,' ');
+  tail=tail.replace(/^\s*(con|al posto di|invece di|di|a|per|come)\s+/,' ');
+  tail=tail.replace(/^\s*(la|il|lo|le|i|gli|un|una|del|della|dello|dei|degli|delle)\s+/,' ');
+  tail=tail.replace(/\s+(a|per|come|di)\s+(pranzo|cena|extra)\b.*$/,' ');
+  tail=tail.replace(/\s+(oggi|domani|dopodomani|dopo domani|stasera|stamattina|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b.*$/,' ');
+  tail=tail.replace(/\s+(di|per|da|a|il|in|con|su)\s*$/,' ');
+  tail=tail.replace(/\s+/g,' ').replace(/^[\s:-]+|[\s:-]+$/g,'').trim();
+  return tail;
+}
+function v28ExplicitGrams(norm){var m=norm.match(/\b(\d{2,3})\s*(?:g|gr|grammi)\b/);return m?+m[1]:null}
+function v28GramsProblem(dish,grams){
+  if(!grams)return '';
+  var s=v28Norm(dish.name+' '+dish.id);
+  if(/pasta|riso|cereale|cous|farro|orzo|quinoa|gnocchi/.test(s)&&grams>120)return 'Per il piano la porzione giusta è 100-120 g a secco (o 220-250 g se gnocchi): '+grams+' g sposterebbero troppo i carboidrati.';
+  if(/pollo|tacchino|carne|salmone|pesce|merluzzo|branzino|orata|tonno/.test(s)&&grams>250)return 'Meglio restare su 180-220 g: '+grams+' g di proteina sono troppi nello stesso pasto.';
+  if(/pizza/.test(s)&&grams>380)return 'Una pizza intera è già 350-380 g: non la farei più grande.';
+  return '';
+}
+function v28FlexUsed(date,skipId){
+  var wk=weekKey(date),n=0,ovs=S.diet.overrides||{};
+  Object.keys(ovs).forEach(function(k){var o=ovs[k];if(k===date&&o&&String(o.rewardId||'')===String(skipId||'')&&skipId)return;if(weekKey(k)===wk&&o&&(o.mode==='flex'||o.kind==='reward'))n++});
+  return n;
+}
+function v28BuildChange(raw,source,opts){
+  ensureV28();
+  opts=opts||{};
+  var tk=dkey(),norm=v28Norm(raw),when=v28ParseWhen(norm,tk),date=opts.date||when.date;
+  var dish=opts.dish||v28FindDish(norm);
+  if(!dish){var tail=v28StripDish(norm);dish=tail&&tail.length>=2?v28Heuristic(tail):null}
+  if(!dish)return {ok:false,message:'Dimmi preciso quale piatto vuoi mettere, per esempio «salmone con verdure» o «pasta al pesto».'};
+  var slot=opts.slot||v28Slot(norm,dish.extra?'Extra':'Cena');
+  if(dish.side&&slot!=='Extra')return {ok:false,message:dish.name+' da solo non è un pasto completo, bro. Posso farne una porzione piccola al forno accanto a 180-200 g di pollo/pesce e verdura: dimmi il piatto principale.'};
+  if(dish.low&&!opts.reward)return {ok:false,message:'Così è troppo povero di proteine: '+dish.detail+'. Aggiungi una fonte proteica e poi lo inserisco volentieri.'};
+  var grams=v28ExplicitGrams(norm);if(!opts.reward){var gp=v28GramsProblem(dish,grams);if(gp)return {ok:false,message:gp}}
+  if(date<V28_START)date=V28_START;
+  if(opts.reward){
+    var guard=0;while(S.diet.overrides[date]&&String(S.diet.overrides[date].rewardId||'')!==String(opts.rewardId||'')&&guard<14){date=v28AddDays(date,1);guard++}
+  }
+  var b=v28BaseDay(date);if(!b)return {ok:false,message:'Non trovo il piano per quella data.'};
+  var baseMeal=null;(b.meals||[]).forEach(function(m){if(m.slot===slot)baseMeal=m});
+  var mode=opts.reward?'reward':((dish.flex||dish.kcal>((V28_BUDGET[slot]||V28_BUDGET.Cena).max+100)||slot==='Extra'&&dish.kcal>240)?'flex':'normal');
+  if(mode==='flex'&&!opts.reward&&slot!=='Extra'&&v28FlexUsed(date,'')>=1)return {ok:false,message:'In questa settimana hai già un pasto flessibile o un premio registrato. Per tenere il percorso, meglio spostarlo alla prossima settimana oppure scegliere una versione più leggera.'};
+  return {ok:true,date:date,slot:slot,dish:dish,mode:mode,source:source||'swap',baseName:baseMeal?baseMeal.t:'',rewardId:opts.rewardId||'',rewardTitle:opts.rewardTitle||''};
+}
+function v28Action(raw,source,opts){
+  var c=v28BuildChange(raw,source,opts);if(!c.ok)return {ok:false,message:c.message};
+  return {ok:true,action:{kind:'dietPlan',mode:c.mode,source:c.source,date:c.date,slot:c.slot,dish:c.dish,baseName:c.baseName,rewardId:c.rewardId,rewardTitle:c.rewardTitle}};
+}
+function v28Confirm(a){
+  if(!a)return '';
+  if(a.kind==='dietReset')return 'Ripristino il piano base di '+v28DateLabel(a.date)+'? Le modifiche di Bro per quel giorno spariscono.';
+  var when=v28DateLabel(a.date),slot=a.slot.toLowerCase(),dish=a.dish;
+  var start=a.mode==='reward'?'Premio «'+a.rewardTitle+'»: lo registro a '+slot+' di '+when+'.':a.source==='add'?'Aggiungo «'+dish.name+'» a '+slot+' di '+when+'.':'Sostituisco '+(a.baseName?'«'+a.baseName+'»':'il pasto')+' a '+slot+' di '+when+' con «'+dish.name+'».';
+  var comp=a.mode==='reward'||a.mode==='flex'?' Alleggerisco l’altro pasto: proteina magra + verdura, niente pasta/pane/purè né Extra.':' Mantengo la struttura del piano.';
+  return start+' Porzione: '+dish.detail+'. Stima ~'+v28Num(dish.kcal)+' kcal e '+v28Num(dish.prot)+' g proteine.'+comp+' Confermi?';
+}
+function v28ApplyDiet(a){
+  ensureV28();
+  if(a.kind==='dietReset'){
+    if(S.diet.overrides&&S.diet.overrides[a.date])delete S.diet.overrides[a.date];
+    save();render();return {ok:true,message:'Fatto: il piano di '+v28DateLabel(a.date)+' torna quello originale.'};
+  }
+  if(a.kind!=='dietPlan'||!a.date||!a.dish)return {ok:false,message:'Non ho capito come salvare questa modifica, bro.'};
+  var base=v28BaseDay(a.date);if(!base)return {ok:false,message:'Piano non trovato per quella data.'};
+  var slot=a.slot||'Cena',meals=v28CloneMeals(base.meals);
+  var dish=a.dish;
+  if((a.mode==='reward'||a.mode==='flex')&&slot!=='Extra'){
+    meals=meals.filter(function(m){return m.slot==='Extra'});
+    // niente Extra nei giorni flessibili: teniamo solo pranzo/cena
+    meals=[];
+    var other=slot==='Cena'?'Pranzo':'Cena';
+    var lean=slot==='Cena'?{slot:'Pranzo',t:'Pranzo leggero · compensazione',d:'Pollo/tacchino 180-200 g + verdura 200 g; niente pasta, pane, purè né dolce',kcal:340,prot:44,v28:1}:{slot:'Cena',t:'Cena leggera · compensazione',d:'Pollo/tacchino 180-200 g + verdura 200 g; niente pasta, pane, purè né dolce',kcal:320,prot:44,v28:1};
+    meals.push(lean);
+  }
+  var found=false;
+  meals=meals.map(function(m){if(m.slot===slot){found=true;return {slot:slot,t:dish.name,d:dish.detail,kcal:dish.kcal,prot:dish.prot,v28:1}}return m});
+  if(!found)meals.push({slot:slot,t:dish.name,d:dish.detail,kcal:dish.kcal,prot:dish.prot,v28:1});
+  var order={Pranzo:1,Cena:2,Extra:3};meals.sort(function(x,y){return (order[x.slot]||9)-(order[y.slot]||9)});
+  var note=a.mode==='reward'?'<b>Premio riscattato:</b> '+esc(a.rewardTitle||dish.name)+'. Pasto programmato con porzione controllata e altro pasto alleggerito per restare in rotta.':
+           a.mode==='flex'?'<b>Modifica flessibile:</b> '+esc(dish.name)+' inserito con compensazione nello stesso giorno.':'<b>Modificato da Bro:</b> '+esc(dish.name)+' al posto di '+esc(a.baseName||'pasto base')+'.';
+  S.diet.overrides[a.date]={kind:a.mode==='reward'?'reward':a.source||'swap',mode:a.mode,slot:slot,meals:meals,note:note,rewardId:a.rewardId||'',rewardTitle:a.rewardTitle||'',updatedAt:new Date().toISOString()};
+  if(a.source==='add'||dish.custom){var exists=S.diet.customDishes.some(function(x){return v28Norm(x.name)===v28Norm(dish.name)});if(!exists)S.diet.customDishes.push({name:dish.name,detail:dish.detail,kcal:dish.kcal,prot:dish.prot,at:a.date})}
+  save();render();
+  var totals=v28DayTotals({meals:meals});
+  return {ok:true,message:'Fatto: «'+dish.name+'» è a '+slot.toLowerCase()+' di '+v28DateLabel(a.date)+'. '+(a.mode==='reward'||a.mode==='flex'?'Altro pasto alleggerito, proteine restano coperte. ':'')+'Stima giornata: circa '+totals.kcal+' kcal e '+totals.prot+' g proteine.'};
+}
+function v28DayAnswer(k,slot){
+  var tk=dkey(),preview=k<V28_START,shown=preview?V28_START:k,day=v28DietDay(shown);if(!day)return 'Piano alimentare non disponibile.';
+  var meals=day.meals||[],chosen=slot?meals.filter(function(m){return m.slot===slot}):meals;
+  if(!chosen.length)return 'A '+slot.toLowerCase()+' non c’è nulla nel piano di '+v28DateLabel(k)+'.';
+  var bits=chosen.map(function(m){var e=v28MealEstimate(m);return m.slot+': '+m.t+' — '+m.d+' (~'+v28Num(e.kcal)+' kcal, '+v28Num(e.prot)+' g proteine)'});
+  var tot=v28DayTotals({meals:chosen});
+  var head=preview?'Il piano parte lunedì 4 gennaio. Anteprima: ':(slot?'Ecco '+slot.toLowerCase()+' di ':'Piano di ')+v28DateLabel(k)+': ';
+  return head+bits.join(' · ')+'. Totale '+(slot?'stimato':'giornaliero stimato')+': circa '+tot.kcal+' kcal e '+tot.prot+' g proteine.'+(day.v28note?' Nota: '+String(day.v28note).replace(/<[^>]+>/g,''):'');
+}
+function v28RulesAnswer(norm){
+  var b=v28BaseDay(V28_START),rules=(b&&window.__v19diet?window.__v19diet.plan.rules:[]);
+  var key=norm.includes('coca')?'coca':norm.includes('pancake')||norm.includes('nutella')?'pancake':norm.includes('anti')||norm.includes('doppia')?'anti':norm.includes('pure')||norm.includes('purè')?'pure':'';
+  if(key){var r=rules.find(function(x){return v28Norm(x.k).includes(key)});if(r)return r.k+': '+r.v}
+  return 'Le regole del piano: '+rules.map(function(r){return r.k+' — '+r.v}).join(' · ');
+}
+function v28Parse(raw){
+  ensureV28();
+  var orig=String(raw||'').trim(),norm=v28Norm(orig),tk=dkey();
+  if(!norm)return null;
+  var dietCtx=/\b(dieta|alimentazione|piano alimentare|regole|piano|modifica|pasto|pasti|pranzo|cena|colazione|extra|calorie|kcal|proteine|macro|carboidrati|porzione|porzioni|grammi|mangiare|mangio|mangiamo|piatto|piatti|pizza|sushi|burger|ristorante|asporto)\b/.test(norm);
+  if(!dietCtx)return null;
+  // Reset di una modifica
+  if(/\b(annulla|ripristina|resetta|togli|rimuovi)\b/.test(norm)&&/\b(modifica|piano|giorno|dieta|pasto)\b/.test(norm)){
+    var dwhen=v28ParseWhen(norm,tk);return {ok:true,action:{kind:'dietReset',date:dwhen.date<V28_START?V28_START:dwhen.date}};
+  }
+  // Regole e domande generali
+  if(/\b(regole|anti-doppia|anti doppia|coca cola classica|pancake)\b/.test(norm)&&v28StartsQuery(norm))return {ok:false,message:v28RulesAnswer(norm)};
+  if(/\b(quante calorie|quante proteine|quanto ha|macro|kcal)\b/.test(norm)){
+    var whenQ=v28ParseWhen(norm,tk),slotQ=v28Slot(norm,null),dishQ=v28FindDish(norm);
+    if(dishQ&&!whenQ.explicit&&!slotQ)return {ok:false,message:'Stima per '+dishQ.name.toLowerCase()+': circa '+v28Num(dishQ.kcal)+' kcal e '+v28Num(dishQ.prot)+' g proteine. Porzione: '+dishQ.detail+'.'};
+    if(whenQ.explicit||slotQ||/\b(oggi|domani|pranzo|cena|giornata|piano)\b/.test(norm))return {ok:false,message:v28DayAnswer(whenQ.date<V28_START?V28_START:whenQ.date,slotQ)};
+  }
+  if(/\b(cosa|quali|che cosa|menu| piano alimentare|dieta di)\b/.test(norm)&&/\b(mangio|mangiamo|mangiare|mangiarsi|si mangia|pasti|pranzo|cena|extra|piano|menu|dieta)\b/.test(norm)&&!/\b(sostituisci|scambia|aggiungi|inserisci|metti)\b/.test(norm)){
+    var wq=v28ParseWhen(norm,tk),sq=v28Slot(norm,null);
+    return {ok:false,message:v28DayAnswer(wq.date<V28_START?V28_START:wq.date,sq)};
+  }
+  if(/\b(quanta pasta|quale porzione|porzione giusta|quanti grammi)\b/.test(norm)&&! /\b(sostituisci|scambia|aggiungi|inserisci|metti)\b/.test(norm)){
+    var dd=v28FindDish(norm)||v28Heuristic(v28StripDish(norm)||norm);return {ok:false,message:'Porzione consigliata per '+dd.name.toLowerCase()+': '+dd.detail+'. Stima ~'+v28Num(dd.kcal)+' kcal e '+v28Num(dd.prot)+' g proteine.'};
+  }
+  var asksCan=/^(posso|si puo|potrei|che ne dici|e ok|va bene)\b/.test(norm)||/\b(posso mangiare|posso prendere|posso ordinare|posso farmi)\b/.test(norm);
+  var cmdReset=false;
+  var cmdSwap=/\b(sostituisci|sostituire|scambia|scambiare|cambia|cambiare|rimpiazza|rimpiazzare|al posto di|invece di)\b/.test(norm);
+  var cmdAdd=/\b(aggiungi|aggiungere|inserisci|inserire|mettimi|metti|mettiamo|voglio mangiare|vorrei mangiare|mangio|mangiamo)\b/.test(norm);
+  if(asksCan&&(/\?$/.test(orig)||/\b(mangiare|prendere|ordinare|farmi)\b/.test(norm))){
+    var dc=v28BuildChange(orig,'can-eat',{});if(!dc.ok)return {ok:false,message:dc.message};
+    return {ok:true,action:{kind:'dietPlan',mode:dc.mode,source:'can-eat',date:dc.date,slot:dc.slot,dish:dc.dish,baseName:dc.baseName}};
+  }
+  if(cmdSwap||cmdAdd){
+    // Domande tipo "cosa posso mangiare" sono già state gestite sopra.
+    var isAdd=cmdAdd&&!cmdSwap;var ch=v28BuildChange(orig,isAdd?'add':'swap',{});
+    if(!ch.ok)return {ok:false,message:ch.message};
+    return {ok:true,action:{kind:'dietPlan',mode:ch.mode,source:isAdd?'add':'swap',date:ch.date,slot:ch.slot,dish:ch.dish,baseName:ch.baseName}};
+  }
+  // Domanda generica già coperta: prova a rispondere sul pasto corrente.
+  if(/\b(pasto|pranzo|cena|extra|dieta|piano|pizza|pasta|proteine|calorie)\b/.test(norm)){
+    var wg=v28ParseWhen(norm,tk),sg=v28Slot(norm,null);return {ok:false,message:v28DayAnswer(wg.date<V28_START?V28_START:wg.date,sg)};
+  }
+  return null;
+}
+function v28IsFoodReward(t){var s=v28Norm(t);return /\b(pizza|pizze|ristorante|ristoranti|ordinazione|asporto|trattoria|osteria|pizzeria|sushi|burger|hamburger|panino|cena fuori|pranzo fuori|mangiare fuori|dessert|dolce|gelato|colazione|aperitivo|brunch|street food)\b/.test(s)}
+function v28OnRewardClaimed(r){
+  if(!r||!v28IsFoodReward(r.t))return '';
+  var now=new Date(),tk=dkey(now),date=tk;
+  if(date<V28_START)date=V28_START;
+  else if(now.getHours()*60+now.getMinutes()>=16*60)date=v28AddDays(tk,1);
+  var dish=v28FindDish(r.t)||v28Heuristic(r.t);
+  var rn=v28Norm(r.t),slot=/\b(colazione|brunch|cornetto|brioche|dessert|dolce|gelato)\b/.test(rn)?'Extra':v28Slot(rn,dish.extra?'Extra':'Cena');
+  var c=v28BuildChange('', 'reward',{dish:dish,slot:slot,reward:true,rewardId:r.id,rewardTitle:r.t,date:date});
+  if(!c.ok){return 'Il premio resta salvato, ma il piano non è stato toccato: '+c.message}
+  var ac=v28ApplyDiet({kind:'dietPlan',mode:'reward',source:'reward',date:c.date,slot:c.slot,dish:c.dish,baseName:c.baseName,rewardId:r.id,rewardTitle:r.t});
+  return ac.ok?'In piano: «'+dish.name+'» a '+c.slot.toLowerCase()+' di '+v28DateLabel(c.date)+', altro pasto alleggerito.':'Premio salvato; piano non modificato: '+ac.message;
+}
+window.v28DietDay=v28DietDay;window.v28Parse=v28Parse;window.v28Confirm=v28Confirm;window.v28Apply=v28ApplyDiet;window.v28OnRewardClaimed=v28OnRewardClaimed;window.v28FindDish=v28FindDish;
+window.__v28=window.__v28||{};Object.assign(window.__v28,{parse:v28Parse,confirm:v28Confirm,apply:v28ApplyDiet,dish:v28FindDish,day:v28DietDay,estimate:v28MealEstimate,onReward:v28OnRewardClaimed,budget:V28_BUDGET});
+var _v28Render=render;render=function(){ensureV28();_v28Render()};
+ensureV28();render();
 })();
 </script>
 </body>
