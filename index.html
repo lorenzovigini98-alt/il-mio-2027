@@ -1795,5 +1795,154 @@ function bootV8(){if(typeof render==="function")render()}
 bootV8();
 
 </script>
+<style id="v9-style">
+/* ===== v9: avatar grande nella card XP in home ===== */
+.hero.v9hero{overflow:hidden;isolation:isolate;padding:16px 18px 20px}
+.v9top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:4}
+.v9tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;line-height:1;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 48%,transparent);background:color-mix(in srgb,var(--a) 10%,transparent);padding:6px 9px;border-radius:999px;white-space:nowrap}
+.v9tag i{width:5px;height:5px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+.v9stage{position:relative;height:clamp(280px,78vw,372px);display:flex;align-items:flex-end;justify-content:center;margin:2px 0 0;z-index:1;pointer-events:none}
+.v9stage:before{content:"";position:absolute;left:50%;bottom:7%;width:78%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 38%,transparent) 0%,color-mix(in srgb,var(--c) 12%,transparent) 36%,transparent 69%);filter:blur(10px);z-index:-2;animation:v9glow 4.2s ease-in-out infinite}
+.v9avatar{display:block;height:100%;width:auto;max-width:94%;object-fit:contain;transform-origin:50% 94%;filter:drop-shadow(0 18px 20px rgba(0,0,0,.45));will-change:transform;user-select:none;-webkit-user-drag:none;animation:v9Idle 3.6s ease-in-out infinite}
+.v9hero h1.v9word{position:relative;z-index:3;margin:0 0 2px;font-size:clamp(38px,11vw,54px);line-height:.9}
+.v9hero .hrow{position:relative;z-index:3;align-items:center;margin-bottom:12px}
+.v9hero .xpbar{position:relative;z-index:3}
+.v9hero .hint{position:relative;z-index:3}
+@keyframes v9glow{0%,100%{opacity:.58;transform:translateX(-50%) scale(.94)}50%{opacity:1;transform:translateX(-50%) scale(1.07)}}
+@keyframes v9Idle{0%,100%{transform:translateY(0) rotate(-.25deg) scale(1)}50%{transform:translateY(-5px) rotate(.3deg) scale(1.012)}}
+@keyframes v9Bounce{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.018)}58%{transform:translateY(0) scale(.99)}72%{transform:translateY(-5px) scale(1.008)}}
+@keyframes v9Eager{0%,100%{transform:translateY(0) rotate(-1.2deg) scale(1)}50%{transform:translateY(-8px) rotate(1.4deg) scale(1.028)}}
+@keyframes v9Jump{0%,100%{transform:translateY(0) scale(1)}18%{transform:translateY(3px) scale(.985,.97)}45%{transform:translateY(-20px) scale(1.035)}68%{transform:translateY(0) scale(1.01,.985)}}
+@keyframes v9Present{0%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-4px) rotate(-1.6deg) scale(1.025)}}
+@keyframes v9Surprise{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.04) rotate(-1.8deg)}55%{transform:scale(1.015) rotate(1.8deg)}}
+@keyframes v9Down{0%,100%{transform:translateY(4px) rotate(-.5deg) scale(.988)}50%{transform:translateY(8px) rotate(.2deg) scale(.98)}}
+@keyframes v9Sad{0%,100%{transform:translateY(5px) rotate(0) scale(.985)}50%{transform:translateY(9px) rotate(-.7deg) scale(.975)}}
+@keyframes v9Rest{0%,100%{transform:translateY(3px) scale(.985) rotate(0)}50%{transform:translateY(-2px) scale(1.012) rotate(.5deg)}}
+@keyframes v9Run{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-10px) rotate(1.6deg)}}
+.v9hero[data-state="step_done"] .v9avatar{animation:v9Bounce 1.35s cubic-bezier(.35,1.5,.55,1) infinite}
+.v9hero[data-state="almost_goal"] .v9avatar{animation:v9Eager 1.55s ease-in-out infinite}
+.v9hero[data-state="level_up"] .v9avatar{animation:v9Jump .95s cubic-bezier(.35,1.4,.5,1) infinite}
+.v9hero[data-state="level_up"] .v9stage:before{background:radial-gradient(circle,#FFD36E 0%,rgba(255,160,74,.55) 35%,transparent 70%);animation-duration:1.15s;opacity:.95}
+.v9hero[data-state="reward_unlocked"] .v9avatar{animation:v9Present 1.7s ease-in-out infinite}
+.v9hero[data-state="reward_unlocked"] .v9stage:before{background:radial-gradient(circle,#FFE08A 0%,rgba(255,190,70,.42) 34%,transparent 70%)}
+.v9hero[data-state="bonus"] .v9avatar{animation:v9Surprise 1.15s ease-in-out infinite}
+.v9hero[data-state="bonus"] .v9stage:before{background:radial-gradient(circle,#FFE08A 0%,rgba(255,153,108,.42) 36%,transparent 70%);animation-duration:1.5s}
+.v9hero[data-state="xp_down"] .v9avatar{animation:v9Down 4.4s ease-in-out infinite;filter:drop-shadow(0 14px 16px rgba(0,0,0,.38)) saturate(.7) brightness(.9)}
+.v9hero[data-state="xp_down"] .v9stage:before{background:radial-gradient(circle,rgba(130,160,210,.3) 0%,transparent 66%);animation-duration:5s;opacity:.55}
+.v9hero[data-state="bad_day"] .v9avatar{animation:v9Sad 5.2s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35)) saturate(.48) brightness(.86)}
+.v9hero[data-state="bad_day"] .v9stage:before{background:radial-gradient(circle,rgba(120,145,190,.25) 0%,transparent 66%);animation-duration:5.6s;opacity:.45}
+.v9hero[data-state="rest"] .v9avatar{animation:v9Rest 5.4s ease-in-out infinite;filter:drop-shadow(0 16px 18px rgba(0,0,0,.4)) saturate(.92)}
+.v9hero[data-state="rest"] .v9stage:after{content:"z z";position:absolute;right:14%;top:13%;font-size:15px;font-weight:800;letter-spacing:.14em;color:color-mix(in srgb,var(--c) 75%,transparent);animation:v9Z 3.6s ease-in-out infinite}
+@keyframes v9Z{0%,100%{opacity:.25;transform:translate(0,4px) rotate(-4deg)}50%{opacity:.85;transform:translate(4px,-6px) rotate(4deg)}}
+.v9hero[data-state="workout"] .v9avatar{animation:v9Run .68s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.v9avatar,.v9stage:before,.v9stage:after{animation:none!important}}
+
+</style>
+<script>
+/* ===== v9: avatar 2.5D nella card XP ===== */
+var V9_STATES=["idle","step_done","almost_goal","level_up","reward_unlocked","bonus","xp_down","bad_day","rest","workout"];
+var V9_LABELS={idle:"pronto",step_done:"locked in",almost_goal:"quasi fatto",level_up:"level up",reward_unlocked:"premio sbloccato",bonus:"bonus XP",xp_down:"in ricarica",bad_day:"giornata no",rest:"riposo",workout:"in azione"};
+var V9_LAST=null,V9_TRANSIENT=null,V9_TIMER=null,V9_ACT=null;
+
+function v9Snap(st){
+  var all=todayItems();
+  return {xp:st.xp,level:st.level,ready:S.rewards.filter(function(r){return !r.done&&unl(r,st)}).length,done:all.filter(function(x){return x.done}).length,total:all.length,weight:Object.keys((S.weight&&S.weight.log)||{}).length,reviews:Object.keys(S.reviews||{}).length};
+}
+function v9NearGoal(st){
+  if(st.xp%100>=70)return true;
+  return S.goals.some(function(g){
+    if(isDone(g)||!g.steps||!g.steps.length)return false;
+    var d=g.steps.filter(function(s){return s.done}).length;
+    return d>=Math.max(1,Math.ceil(g.steps.length*.7))&&d<g.steps.length;
+  });
+}
+function v9QuietDays(){
+  var m=xpMap(),today=dkey(),anyPast=false,i,k,d;
+  Object.keys(m).forEach(function(x){if(x<today&&m[x]>0)anyPast=true});
+  if(!anyPast)return 0;
+  for(i=1;i<=5;i++){d=new Date();d.setDate(d.getDate()-i);k=dkey(d);if((m[k]||0)>0)break}
+  return Math.min(5,i-1);
+}
+function v9BaseState(st){
+  var all=todayItems(),total=all.length,done=all.filter(function(x){return x.done}).length;
+  if(total>0&&done>=total)return "rest";
+  if(v9NearGoal(st))return "almost_goal";
+  if(total>0&&done>0)return "step_done";
+  if(done===0){
+    var h=new Date().getHours();
+    if(v9QuietDays()>=2)return "xp_down";
+    if(total>0&&h>=18)return "bad_day";
+  }
+  return "idle";
+}
+function v9SetTransient(state,ms){
+  V9_TRANSIENT={state:state,until:Date.now()+ms};
+  if(V9_TIMER&&typeof clearTimeout==="function")clearTimeout(V9_TIMER);
+  if(typeof setTimeout==="function"){
+    V9_TIMER=setTimeout(function(){
+      V9_TRANSIENT=null;
+      if(typeof tab!=="undefined"&&tab==="home")render();
+    },ms+40);
+  }
+}
+function v9State(st){
+  if(V9_TRANSIENT&&Date.now()<V9_TRANSIENT.until)return V9_TRANSIENT.state;
+  if(V9_TRANSIENT&&Date.now()>=V9_TRANSIENT.until)V9_TRANSIENT=null;
+  return v9BaseState(st);
+}
+function v9HeroHTML(st){
+  var state=v9State(st),label=V9_LABELS[state]||"avatar";
+  var rings=AREAS.map(function(a,i){
+    var r=[54,41,28][i],C=[339,258,176][i],p=aStat(a[0]).p/100;
+    return '<circle cx="62" cy="62" r="'+r+'" stroke="var(--acc2)"/><circle class="rg" cx="62" cy="62" r="'+r+'" stroke="'+a[2]+'" stroke-dasharray="'+C+'" style="--C:'+C+';stroke-dashoffset:'+(C*(1-p))+'"/>';
+  }).join("");
+  var word=HERO[Math.min(st.level-1,9)].slice(0,-1),lvlName=LEVELS[Math.min(st.level-1,9)];
+  var h='<section class="hero v9hero" data-state="'+state+'" data-tab="xp" role="button" tabindex="0" aria-label="Apri raccolta punti. Avatar: '+esc(label)+'">';
+  h+='<div class="v9top"><span class="chip">2027</span><span class="v9tag"><i></i>'+esc(label)+'</span></div>';
+  h+='<div class="v9stage"><img class="v9avatar" src="avatar/'+state+'.webp?v=9" alt="Avatar: '+esc(label)+'" draggable="false" decoding="async" onerror="this.onerror=null;this.src=&apos;avatar/idle.webp?v=9&apos;"></div>';
+  h+='<h1 class="v9word">'+word+'<span class="dot">.</span></h1>';
+  h+='<div class="hrow"><p class="sub"><b>Lv '+st.level+', '+lvlName+'</b><br>'+(st.xp%100)+'/100 XP al prossimo livello</p><div class="ring"><svg viewBox="0 0 124 124"><g fill="none" stroke-width="9" stroke-linecap="round">'+rings+'</g></svg><b>'+st.level+'</b></div></div>';
+  h+='<div class="xpbar"><i style="width:'+(st.xp%100)+'%"></i></div>';
+  h+='<p class="sub hint">Andamento XP, tocca per l’overview ›</p></section>';
+  return h;
+}
+
+/* Sostituisce solo la hero della home, lasciando intatte le altre card */
+var _v9OldViewHome=viewHome;
+viewHome=function(st){return _v9OldViewHome(st).replace(/<section[^>]*class="hero[^"]*"[^>]*>[\s\S]*?<\/section>/,v9HeroHTML(st))};
+
+/* Reazioni temporanee agli eventi dell'app */
+var _v9Render=render;
+render=function(){
+  var st=stats(),snap=v9Snap(st);
+  if(V9_LAST){
+    var d=snap.xp-V9_LAST.xp;
+    if(d>0){
+      var kind="step_done";
+      if(snap.level>V9_LAST.level)kind="level_up";
+      else if(snap.ready>V9_LAST.ready)kind="reward_unlocked";
+      else if(snap.weight>V9_LAST.weight)kind="workout";
+      else if(d===20&&snap.done===V9_LAST.done)kind="bonus";
+      v9SetTransient(kind,kind==="level_up"?4600:kind==="reward_unlocked"?4000:kind==="bonus"?3400:3000);
+    }else if(d<0&&snap.done<V9_LAST.done){
+      v9SetTransient("xp_down",2300);
+    }
+  }
+  _v9Render();
+  V9_LAST=snap;
+};
+
+
+/* Precarica le altre pose dopo il primo paint */
+if(typeof Image!=="undefined"&&typeof setTimeout==="function"){
+  setTimeout(function(){
+    if(typeof Image==="undefined")return;
+    V9_STATES.forEach(function(n){if(n!=="idle"){var im=new Image();im.src="avatar/"+n+".webp?v=9"}});
+  },700);
+}
+
+render();
+
+</script>
 </body>
 </html>
