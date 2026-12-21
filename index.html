@@ -1944,5 +1944,75 @@ if(typeof Image!=="undefined"&&typeof setTimeout==="function"){
 render();
 
 </script>
+<style id="v10-style">
+/* ===== v10: layout anello a sinistra, avatar a destra + micro-movimenti vivi ===== */
+.v9hero.v10hero{position:relative;display:block;overflow:hidden;isolation:isolate;min-height:348px;padding:16px 14px 15px 18px}
+.v10copy{position:relative;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-width:53%}
+.v10hero .v10ring{width:78px;height:78px;margin:0 0 1px;align-self:flex-start}
+.v10hero .v10ring svg{width:78px;height:78px}
+.v10hero .v10ring b{font-size:21px}
+.v10meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.v10meta .chip{font-size:11px;padding:3px 9px}
+.v10hero .v9tag{font-size:9px;line-height:1;padding:5px 7px;letter-spacing:.08em}
+.v10hero .v10word{margin:0;font-size:clamp(31px,8.8vw,45px);line-height:.88;letter-spacing:-.045em;text-shadow:0 2px 16px rgba(11,17,40,.75)}
+.v10lvl{font-size:12.5px;line-height:1.28;text-shadow:0 1px 10px rgba(11,17,40,.85)}
+.v10hero .xpbar{width:100%;height:7px}
+.v10hero .hint{font-size:11px;line-height:1.25;opacity:.92}
+.v10hero .v10stage{position:absolute;right:1px;bottom:-12px;width:min(64vw,246px);height:clamp(315px,86vw,370px);z-index:1;display:flex;align-items:flex-end;justify-content:flex-end;margin:0;pointer-events:none}
+.v10hero .v10stage:before{width:84%;left:50%;bottom:5%}
+.v10hero .v10sway{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:flex-end;transform-origin:50% 96%;animation:v10Sway var(--sway-dur,6.2s) ease-in-out infinite;animation-delay:-1.45s;will-change:transform}
+.v10hero .v10float{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:flex-end;transform-origin:50% 96%;animation:v10Breath var(--breath-dur,3.8s) ease-in-out infinite;animation-delay:-.55s;will-change:transform}
+.v9hero.v10hero .v9avatar{height:100%;width:auto;max-width:100%;object-fit:contain;transform-origin:50% 96%;animation:v10Fabric var(--fab-dur,4.9s) ease-in-out infinite !important;animation-delay:-2.1s !important;will-change:transform}
+
+/* Ritmi diversi per stato: i tre loop non sono sincroni, quindi il gesto cambia sempre */
+.v9hero.v10hero{--breath-dur:3.8s;--breath-amp:4px;--sway-dur:6.2s;--sway-rot:1deg;--sway-x:1.5px;--fab-dur:4.9s;--fab:.012;--fab-rot:.35deg}
+.v9hero.v10hero[data-state="step_done"]{--breath-dur:2.8s;--breath-amp:8px;--sway-dur:3.7s;--sway-rot:1.5deg;--sway-x:2px;--fab-dur:3.8s;--fab:.019;--fab-rot:.55deg}
+.v9hero.v10hero[data-state="almost_goal"]{--breath-dur:1.15s;--breath-amp:8px;--sway-dur:2.05s;--sway-rot:1.9deg;--sway-x:2.5px;--fab-dur:1.55s;--fab:.02;--fab-rot:.65deg}
+.v9hero.v10hero[data-state="level_up"]{--breath-dur:.95s;--breath-amp:18px;--sway-dur:2.2s;--sway-rot:1.7deg;--sway-x:2px;--fab-dur:1.9s;--fab:.027;--fab-rot:.8deg}
+.v9hero.v10hero[data-state="reward_unlocked"]{--breath-dur:2.15s;--breath-amp:6px;--sway-dur:4s;--sway-rot:1.6deg;--sway-x:2px;--fab-dur:3.3s;--fab:.018;--fab-rot:.5deg}
+.v9hero.v10hero[data-state="bonus"]{--breath-dur:1.02s;--breath-amp:9px;--sway-dur:2.25s;--sway-rot:2deg;--sway-x:2.4px;--fab-dur:1.8s;--fab:.024;--fab-rot:.7deg}
+.v9hero.v10hero[data-state="xp_down"]{--breath-dur:5.8s;--breath-amp:2.5px;--sway-dur:6.8s;--sway-rot:.9deg;--sway-x:1.2px;--fab-dur:6.2s;--fab:.008;--fab-rot:.25deg}
+.v9hero.v10hero[data-state="bad_day"]{--breath-dur:6.2s;--breath-amp:2.2px;--sway-dur:5.9s;--sway-rot:.8deg;--sway-x:1px;--fab-dur:6.8s;--fab:.007;--fab-rot:.22deg}
+.v9hero.v10hero[data-state="rest"]{--breath-dur:5.3s;--breath-amp:5px;--sway-dur:7.2s;--sway-rot:.8deg;--sway-x:1.2px;--fab-dur:6s;--fab:.014;--fab-rot:.28deg}
+.v9hero.v10hero[data-state="workout"]{--breath-dur:.62s;--breath-amp:9px;--sway-dur:1.35s;--sway-rot:2deg;--sway-x:2.6px;--fab-dur:1.05s;--fab:.02;--fab-rot:.68deg}
+
+@keyframes v10Breath{0%,100%{transform:translateY(0) scaleY(1)}42%{transform:translateY(calc(-1 * var(--breath-amp,4px))) scaleY(1.008)}58%{transform:translateY(calc(-.42 * var(--breath-amp,4px))) scaleY(1.003)}}
+@keyframes v10Sway{0%,100%{transform:translateX(0) rotate(0deg)}16%{transform:translateX(var(--sway-x,1.5px)) rotate(var(--sway-rot,1deg))}34%{transform:translateX(calc(var(--sway-x,1.5px)*.25)) rotate(calc(var(--sway-rot,1deg)*-.35))}52%{transform:translateX(calc(var(--sway-x,1.5px)*-.8)) rotate(calc(var(--sway-rot,1deg)*-.9))}70%{transform:translateX(calc(var(--sway-x,1.5px)*.55)) rotate(calc(var(--sway-rot,1deg)*.55))}86%{transform:translateX(calc(var(--sway-x,1.5px)*-.2)) rotate(calc(var(--sway-rot,1deg)*-.18))}}
+@keyframes v10Fabric{0%,100%{transform:scale(1,1) rotate(0deg)}22%{transform:scale(calc(1 + var(--fab,.012)),calc(1 - var(--fab,.012))) rotate(var(--fab-rot,.35deg))}48%{transform:scale(calc(1 - var(--fab,.012)*.7),calc(1 + var(--fab,.012)*.7)) rotate(calc(var(--fab-rot,.35deg)*-.7))}74%{transform:scale(calc(1 + var(--fab,.012)*.45),calc(1 - var(--fab,.012)*.45)) rotate(calc(var(--fab-rot,.35deg)*.5))}}
+
+/* Anche con Riduci movimento resta un respiro lento, non sparisce tutto */
+@media (prefers-reduced-motion:reduce){
+  .v9hero.v10hero{--breath-dur:8s!important;--breath-amp:2.4px!important;--sway-dur:11s!important;--sway-rot:.55deg!important;--sway-x:1px!important;--fab-dur:9.5s!important;--fab:.006!important;--fab-rot:.18deg!important}
+  .v10hero .v10sway{animation:v10Sway var(--sway-dur) ease-in-out infinite!important}
+  .v10hero .v10float{animation:v10Breath var(--breath-dur) ease-in-out infinite!important}
+  .v9hero.v10hero .v9avatar{animation:v10Fabric var(--fab-dur) ease-in-out infinite!important}
+}
+
+</style>
+<script>
+/* ===== v10: hero con anello in alto a sinistra e avatar a destra ===== */
+v9HeroHTML=function(st){
+  var state=v9State(st),label=V9_LABELS[state]||"avatar";
+  var rings=AREAS.map(function(a,i){
+    var r=[54,41,28][i],C=[339,258,176][i],p=aStat(a[0]).p/100;
+    return '<circle cx="62" cy="62" r="'+r+'" stroke="var(--acc2)"/><circle class="rg" cx="62" cy="62" r="'+r+'" stroke="'+a[2]+'" stroke-dasharray="'+C+'" style="--C:'+C+';stroke-dashoffset:'+(C*(1-p))+'"/>';
+  }).join("");
+  var word=HERO[Math.min(st.level-1,9)].slice(0,-1),lvlName=LEVELS[Math.min(st.level-1,9)];
+  var h='<section class="hero v9hero v10hero" data-state="'+state+'" data-tab="xp" role="button" tabindex="0" aria-label="Apri raccolta punti. Avatar: '+esc(label)+'">';
+  h+='<div class="v10copy">';
+  h+='<div class="ring v10ring"><svg viewBox="0 0 124 124"><g fill="none" stroke-width="9" stroke-linecap="round">'+rings+'</g></svg><b>'+st.level+'</b></div>';
+  h+='<div class="v10meta"><span class="chip">2027</span><span class="v9tag"><i></i>'+esc(label)+'</span></div>';
+  h+='<h1 class="v9word v10word">'+word+'<span class="dot">.</span></h1>';
+  h+='<p class="sub v10lvl"><b>Lv '+st.level+', '+lvlName+'</b><br>'+(st.xp%100)+'/100 XP al prossimo livello</p>';
+  h+='<div class="xpbar"><i style="width:'+(st.xp%100)+'%"></i></div>';
+  h+='<p class="sub hint">Tocca per l’overview XP ›</p>';
+  h+='</div>';
+  h+='<div class="v9stage v10stage"><div class="v10sway"><div class="v10float"><img class="v9avatar" src="avatar/'+state+'.webp?v=10" alt="Avatar: '+esc(label)+'" draggable="false" decoding="async" onerror="this.onerror=null;this.src=&apos;avatar/idle.webp?v=10&apos;"></div></div></div>';
+  h+='</section>';
+  return h;
+};
+if(typeof render==="function")render();
+
+</script>
 </body>
 </html>
