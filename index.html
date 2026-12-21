@@ -2014,5 +2014,58 @@ v9HeroHTML=function(st){
 if(typeof render==="function")render();
 
 </script>
+<style id="v11-style">
+/* ===== v11: Bro è l'avatar della card XP e parla dentro la card ===== */
+.v11bubble-slot{display:block;width:100%}
+.v11bro{position:relative;display:flex;align-items:flex-start;width:100%;max-width:100%;margin:1px 0 0;padding:10px 11px;border-radius:17px 17px 17px 6px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 17%,#151d3b),#131a34 68%);border:1px solid color-mix(in srgb,var(--c) 31%,var(--bd));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.22);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform .15s}
+.v11bro:active{transform:scale(.982)}
+.v11bro:after{content:"";position:absolute;right:-6px;bottom:13px;width:11px;height:11px;background:#151d3b;border-top:1px solid color-mix(in srgb,var(--c) 31%,var(--bd));border-right:1px solid color-mix(in srgb,var(--c) 31%,var(--bd));transform:rotate(45deg);border-radius:2px}
+.v11bro .av{display:none!important}
+.v11bro .bub{display:flex;flex-direction:column;min-width:0;font-size:13px;line-height:1.2}
+.v11bro .bub b{font-size:8px;line-height:1.1;letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:4px}
+.v11bro #cm{display:block;font-size:14px;font-weight:800;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+@media(max-width:430px){.v11hero-sharing .v10copy,.v10hero .v10copy{max-width:49%}.v11bro{padding:9px 10px}.v11bro #cm{font-size:13px}}
+
+/* Reaction: quando Bro cambia battuta l'avatar fa un piccolo cenno */
+.v10hero.v11-talk .v10float{animation:v11TalkFloat .9s ease-in-out 1!important}
+.v10hero.v11-talk .v10sway{animation:v11TalkSway .9s ease-in-out 1!important}
+@keyframes v11TalkFloat{0%,100%{transform:translateY(0) scaleY(1)}25%{transform:translateY(-5px) scaleY(1.025)}50%{transform:translateY(1px) scaleY(.985)}72%{transform:translateY(-2px) scaleY(1.012)}}
+@keyframes v11TalkSway{0%,100%{transform:rotate(0deg) translateX(0)}28%{transform:rotate(-1.7deg) translateX(-1.5px)}55%{transform:rotate(1.5deg) translateX(1.5px)}78%{transform:rotate(-.6deg) translateX(-.5px)}}
+
+</style>
+<script>
+/* ===== v11: Bro parla dalla card XP con l'avatar ===== */
+var _v11Hero=v9HeroHTML;
+v9HeroHTML=function(st){
+  var h=_v11Hero(st).replaceAll('?v=10','?v=11');
+  return h.replace('</div><div class="v9stage v10stage">','<div class="v11bubble-slot"></div></div><div class="v9stage v10stage">');
+};
+var _v11ViewHome=viewHome;
+viewHome=function(st){
+  var html=_v11ViewHome(st);
+  var m=html.match(/<button class="coach" data-act="nudge"[\s\S]*?<\/button>/);
+  if(m){
+    var bubble=m[0].replace('<button class="coach"','<button class="coach v11bro"');
+    html=html.replace(m[0],'').replace('<div class="v11bubble-slot"></div>',bubble);
+  }
+  return html;
+};
+var _v11NextMsg=nextMsg,V11_TALK_TIMER=null;
+function v11Talk(){
+  if(typeof document==="undefined"||!document.querySelector)return;
+  var hero=document.querySelector(".v10hero");if(!hero||!hero.classList)return;
+  hero.classList.add("v11-talk");
+  if(V11_TALK_TIMER&&typeof clearTimeout==="function")clearTimeout(V11_TALK_TIMER);
+  if(typeof setTimeout==="function")V11_TALK_TIMER=setTimeout(function(){hero.classList.remove("v11-talk")},950);
+}
+nextMsg=function(){_v11NextMsg();v11Talk()};
+if(typeof setInterval==="function"){
+  setInterval(function(){
+    try{if(typeof tab!=="undefined"&&tab==="home"&&(!document.visibilityState||document.visibilityState!=="hidden"))nextMsg()}catch(e){}
+  },16000);
+}
+if(typeof render==="function")render();
+
+</script>
 </body>
 </html>
