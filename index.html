@@ -305,6 +305,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media (max-width:360px){.decbtns{grid-template-columns:1fr}.v5trendline{flex-direction:column;align-items:flex-start}}
 
 </style>
+<style>
+/* ---- v6: Bisogni del mese e premi a punti ---- */
+.wishcard{border-color:color-mix(in srgb,var(--a) 48%,var(--bd));background:radial-gradient(110% 120% at 100% 0%,color-mix(in srgb,var(--a) 16%,var(--surf)),transparent 68%),var(--surf)}
+.wishcard .btn{padding:10px 14px;font-size:13px}
+.wishask .sub{line-height:1.4}
+.wishrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 0;border-top:1px solid var(--bd);margin-top:8px}
+.wishrow b{display:block;font-size:14px;margin-bottom:2px}
+.wishrow small{display:block;font-size:11px;color:var(--mute);line-height:1.35}
+.wishrow small.v6big{color:var(--a);margin-top:3px}
+.pointscard{border-color:color-mix(in srgb,var(--a) 36%,var(--bd));background:radial-gradient(110% 110% at 0% 0%,color-mix(in srgb,var(--a) 14%,var(--surf)),transparent 70%),var(--surf)}
+.pointscard .stats3 b{font-size:20px}
+.rw .v6meta{display:inline-block;margin-top:3px;font-size:10px;color:var(--mute);opacity:.9}
+.v6manual{margin:10px 0 14px;border:1px solid var(--bd);border-radius:20px;background:var(--surf);padding:0 12px}
+.v6manual summary{cursor:pointer;list-style:none;padding:13px 2px;font-size:13px;font-weight:700;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.v6manual summary::-webkit-details-marker{display:none}
+.v6manual summary::after{content:"+";font-size:19px;color:var(--a)}
+.v6manual[open] summary::after{content:"−"}
+.v6manual .radd{padding:0 0 12px}
+@media (max-width:360px){.wishrow{flex-direction:column}.wishrow .x{align-self:flex-end}}
+
+</style>
 </head>
 <body>
 <button id="burger" class="burger" aria-label="Profilo e impostazioni" aria-expanded="false" aria-controls="drawer" title="Profilo e impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1488,6 +1509,117 @@ document.addEventListener("click",function(e){
 },true);
 function bootV5(){ensureV5();v5Snapshot(false);render();}
 bootV5();
+
+</script>
+<script>
+/* ===== v6 core: Bisogni del mese di Bro, premi a punti spendibili ===== */
+function ensureV6(){
+  ensureV5();
+  if(!Number.isFinite(+S.spent)||+S.spent<0)S.spent=0;
+  if(!S.wishes||typeof S.wishes!=="object"||Array.isArray(S.wishes))S.wishes={};
+  S.schemaVersion=Math.max(6,+S.schemaVersion||0);
+}
+function v6MonthKey(d){const x=d||new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")}
+function v6MonthLabel(mk){const p=mk.split("-");return new Date(+p[0],+p[1]-1,1,12).toLocaleDateString("it-IT",{month:"long",year:"numeric"})}
+function v6Month(mk){ensureV6();const k=mk||v6MonthKey(),m=S.wishes[k];return m&&typeof m==="object"?m:{at:null,done:false,items:[]}}
+function v6WishItems(mk){const m=v6Month(mk);return Array.isArray(m.items)?m.items:[]}
+function v6EnsureMonth(mk){ensureV6();const k=mk||v6MonthKey();if(!S.wishes[k]||typeof S.wishes[k]!=="object")S.wishes[k]={at:null,done:false,items:[]};if(!Array.isArray(S.wishes[k].items))S.wishes[k].items=[];return S.wishes[k]}
+function v6Pts(n){return String(Math.max(0,Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function v6Eur(n){const v=Math.round(n*100)/100;return (Number.isInteger(v)?String(v):v.toFixed(2).replace(".",","))+" €"}
+function v6Price(cost){return Math.max(50,Math.round(cost*20/50)*50)}
+function v6Band(cost){return cost<=30?{id:"piccolo",label:"piccolo"}:cost<=100?{id:"medio",label:"medio"}:{id:"grande",label:"grande"}}
+function v6Available(){return Math.max(0,stats().xp-(S.spent||0))}
+function v6CatLabel(c){return c==="casa"?"Casa":"Personale"}
+function v6WishRow(w){
+  const b=v6Band(+w.cost||0);
+  return `<div class="wishrow"><div><b>${esc(w.title)}</b><small>${v6CatLabel(w.cat)} · ${v6Eur(+w.cost||0)} stimati → ${v6Pts(w.points)} punti · ${b.label}${w.status==="riscattato"?" · riscattato ✓":""}</small>${b.id==="grande"&&w.status!=="riscattato"?'<small class="v6big">Grande: Bro suggerisce di spezzarlo in tappe o spostarlo nei prossimi mesi.</small>':""}</div><button class="x" data-act="wishdel" data-id="${esc(w.id)}" aria-label="Togli ${esc(w.title)}">×</button></div>`;
+}
+function v6WishSheetHTML(){
+  ensureV6();const mk=v6MonthKey(),m=v6Month(mk),items=v6WishItems(mk),casa=items.filter(x=>x.cat==="casa"),pers=items.filter(x=>x.cat!=="casa");
+  const block=(cat,label,question,arr)=>`<div class="shcard wishask"><h3>${label}</h3><p class="sub" style="margin:0 0 8px">${question}</p><div class="shgrid"><input type="text" id="wi-${cat}-t" class="full" maxlength="70" placeholder="${cat==="casa"?"Es. macchina del caffè":"Es. scarpe da corsa"}" aria-label="${label}: cosa"><input type="text" id="wi-${cat}-c" inputmode="decimal" maxlength="8" placeholder="Costo stimato € (es. 79)" aria-label="${label}: costo stimato"><button class="btn" data-act="wishadd" data-cat="${cat}">Valuta e aggiungi</button></div>${arr.length?arr.map(v6WishRow).join(""):'<p class="shnote">Ancora niente qui. Bro non inventa prezzi: scrivi una stima anche larga.</p>'}<p class="shnote">${arr.length}/3 voci · 20 punti per ogni euro stimato, arrotondati a 50.</p></div>`;
+  const total=items.reduce((n,w)=>n+(+w.points||0),0);
+  return `<div class="shhead"><h2>Bisogni del mese</h2><button class="x2" data-act="sheetclose" aria-label="Chiudi">×</button></div><p class="sub" style="margin:2px 2px 12px">${esc(v6MonthLabel(mk))} · Bro valuta costo e utilità e mette tutto nella raccolta premi a punti. Massimo 3 voci per categoria: tieni il meglio.</p>${block("casa","Casa","Cosa servirebbe davvero a casa questo mese?",casa)}${block("pers","Personale","Cosa vorresti per te, che non sia un obiettivo travestito da premio?",pers)}<div class="shgrid"><button class="btn wbtn full" data-act="wishdone">Ho finito: chiudi i bisogni del mese</button><button class="btn full" data-act="sheetclose">Torna senza chiudere</button></div><p class="shnote">${items.length?`${items.length} voci · ${v6Pts(total)} punti totali inseriti in raccolta.`:"Nessuna voce inserita."} Potrai sempre riaprirla dalla pagina Premi.</p>`;
+}
+const _v5sheetHTML=sheetHTML;
+sheetHTML=function(){if(SHEET&&SHEET.type==="wish")return v6WishSheetHTML();return _v5sheetHTML()};
+function v6AddWish(cat){
+  ensureV6();const c=cat==="casa"?"casa":"pers",tEl=$("wi-"+c+"-t"),cEl=$("wi-"+c+"-c");
+  const title=String(tEl&&tEl.value||"").trim(),raw=String(cEl&&cEl.value||"").trim().replace(",",".");
+  if(!title){toast("Scrivi cosa serve o cosa vorresti.");return}
+  const cost=parseFloat(raw);if(!raw||!isFinite(cost)||cost<=0||cost>100000){toast("Scrivi una stima di costo valida, es. 79.");return}
+  const mk=v6MonthKey(),m=v6EnsureMonth(mk);
+  if(m.items.filter(x=>x.cat===c).length>=3){toast("Hai già 3 voci in questa categoria: tieni il meglio.");return}
+  if(m.items.some(x=>v5Norm(x.title)===v5Norm(title))){toast("Questa voce è già nei bisogni del mese.");return}
+  const id="w"+uid4(),points=v6Price(cost),b=v6Band(cost);
+  const item={id:id,cat:c,title:title,cost:cost,points:points,status:"proposto",at:new Date().toISOString()};
+  m.items.push(item);if(!m.at)m.at=item.at;
+  S.rewards=S.rewards||[];S.rewards.unshift({id:"rw"+id,t:title,k:"p",v:points,cost:cost,cat:c,month:mk,wid:id,done:false,n:0});
+  if(cEl)cEl.value="";if(tEl)tEl.value="";
+  save();render();if(SHEET&&SHEET.type==="wish"&&$("sheetInner"))$("sheetInner").innerHTML=sheetHTML();toast("Bro: «"+title+"» → "+v6Pts(points)+" punti ("+b.label+"). Aggiunto ai premi."+(b.id==="grande"?" Meglio spezzarlo in tappe.":""));
+}
+function v6RemoveWish(id){
+  ensureV6();const mk=v6MonthKey(),m=v6EnsureMonth(mk),it=m.items.find(x=>String(x.id)===String(id));if(!it)return;
+  if(it.status==="riscattato"){toast("Premio già riscattato: resta nello storico.");return}
+  m.items=m.items.filter(x=>String(x.id)!==String(id));S.rewards=(S.rewards||[]).filter(r=>!(String(r.wid)===String(id)&&!r.done));
+  save();render();if(SHEET&&SHEET.type==="wish"&&$("sheetInner"))$("sheetInner").innerHTML=sheetHTML();toast("Voce tolta dai bisogni e dai premi.");
+}
+function v6WishDone(){
+  ensureV6();const mk=v6MonthKey(),m=v6EnsureMonth(mk),n=m.items.length;
+  m.done=true;m.closedAt=new Date().toISOString();save();closeSheet();render();
+  toast(n?`Bisogni del mese chiusi: ${n} ${n===1?"premio inserito":"premi inseriti"} nella raccolta.`:"Bisogni del mese chiusi: nessun premio aggiunto questo mese.");
+}
+function v6Claim(r){
+  ensureV6();if(!r||r.done)return;const cost=+r.v||0,avail=v6Available();
+  if(avail<cost){toast("Mancano "+v6Pts(cost-avail)+" punti premio. Continua così.");return}
+  S.spent=(S.spent||0)+cost;r.done=true;r.claimedAt=new Date().toISOString();
+  if(r.wid){Object.keys(S.wishes||{}).forEach(mk=>{(S.wishes[mk].items||[]).forEach(w=>{if(String(w.id)===String(r.wid))w.status="riscattato"})})}
+  save();render();toast("Premio riscattato: -"+v6Pts(cost)+" punti. Il livello non scende. Goditelo, bro.");
+}
+function v6WishHomeHTML(){
+  ensureV6();const mk=v6MonthKey(),m=v6Month(mk);if(m.done)return "";
+  const items=v6WishItems(mk),total=items.reduce((n,w)=>n+(+w.points||0),0);
+  return `<section class="card wishcard"><div class="head"><div><h2>Bro ti chiede…</h2></div><span class="v4badge">Bisogni del mese</span></div><p class="sub" style="margin:7px 0 6px">${esc(v6MonthLabel(mk))}: cosa servirebbe davvero a casa? E cosa vorresti per te? Dimmi una stima del costo: Bro la valuta e la trasforma in un premio a punti.</p>${items.length?`<p class="noteok">${items.length} ${items.length===1?"voce già valutata":"voci già valutate"} · ${v6Pts(total)} punti in raccolta.</p>`:""}<div class="macrofoot"><span class="sub">20 punti per ogni € stimato</span><button class="btn" data-act="wishopen">${items.length?"Aggiungi o rivedi":"Rispondi a Bro"}</button></div></section>`;
+}
+const _v5viewHome=viewHome;
+viewHome=function(st){let h=_v5viewHome(st);return h.replace('<section class="card focuscard"',v6WishHomeHTML()+'<section class="card focuscard"')};
+viewRewards=function(st){
+  ensureV6();const avail=v6Available(),tot=st.xp,spent=S.spent||0,mk=v6MonthKey(),items=v6WishItems(mk),m=v6Month(mk);
+  const opts=`<optgroup label="Livello">`+[2,3,4,5,6,7,8,9,10].map(n=>`<option value="lv:${n}">Livello ${n}</option>`).join("")+`</optgroup><optgroup label="Badge">`+BADGES.map(b=>`<option value="b:${b[0]}">${b[2]}</option>`).join("")+`</optgroup>`;
+  let h=`<section class="card pointscard"><div class="head"><div><h2>Punti premio</h2></div><span class="v4badge">spendibili</span></div><div class="stats3" style="margin-top:12px"><div><b>${v6Pts(avail)}</b><small>disponibili</small></div><div><b>${v6Pts(tot)}</b><small>XP totali</small></div><div><b>${v6Pts(spent)}</b><small>già spesi</small></div></div><div class="bar" style="margin-top:12px"><i style="width:${tot>0?Math.min(100,Math.round(100*avail/tot)):0}%"></i></div><p class="sub" style="margin:9px 0 10px">1 € stimato = 20 punti premio. Riscattare scala solo il saldo disponibile: gli XP totali e il livello restano intatti.</p><button class="btn wbtn" data-act="wishopen">${m.done?"Riapri i bisogni del mese":"Bisogni del mese: rispondi a Bro"}</button>${items.length?`<p class="noteok">${esc(v6MonthLabel(mk))}: ${items.length} ${items.length===1?"voce":"voci"} · ${v6Pts(items.reduce((n,w)=>n+(+w.points||0),0))} punti${m.done?" · chiuso":" · in corso"}.</p>`:'<p class="noteok">Nessun bisogno inserito questo mese: Bro può chiedertelo in qualsiasi momento.</p>'}</section>`;
+  h+=`<details class="v6manual"><summary>Aggiungi un premio manuale (livello o badge)</summary><div class="radd"><input type="text" id="nr" placeholder="Il premio che ti meriti…" maxlength="80"><select id="nrc" aria-label="Si sblocca con">${opts}</select><button class="btn" data-act="addrew">Aggiungi</button></div></details>`;
+  if(!S.rewards.length)return h+`<div class="empty">Zero premi, che tristezza. Apri i Bisogni del mese e dimmi cosa ti servirebbe.</div>`;
+  h+=S.rewards.map(r=>{
+    if(r.k==="p"){
+      const cost=+r.v||0,ok=!r.done&&avail>=cost,b=v6Band(+r.cost||0);
+      return `<div class="card rw ${r.done||ok?"":"lock"}"><div><strong>${esc(r.t)}</strong><small>${r.done?"Riscattato ✓ · -"+v6Pts(cost)+" punti":ok?"Sbloccato: costa "+v6Pts(cost)+" punti":"Costa "+v6Pts(cost)+" punti · mancano "+v6Pts(cost-avail)}<br><span class="v6meta">${v6CatLabel(r.cat)} · ${r.cost!=null?v6Eur(+r.cost)+" stimati":""} · ${b.label}${r.month?" · "+esc(v6MonthLabel(r.month)):""}</span></small></div><div>${ok?`<button class="btn" data-act="claimp" data-r="${esc(r.id)}">Riscatta</button>`:""}<button class="x" data-act="delrew" data-r="${esc(r.id)}" aria-label="Elimina premio">×</button></div></div>`;
+    }
+    const u=unl(r,st);return `<div class="card rw ${u||r.done?"":"lock"}"><div><strong>${esc(r.t)}</strong><small>${r.done?"Riscattato ✓":u?"Sbloccato, vai a prendertelo":"Bloccato: serve "+cond(r)}</small></div><div>${u&&!r.done?`<button class="btn" data-act="claim" data-r="${esc(r.id)}">Riscatta</button>`:""}<button class="x" data-act="delrew" data-r="${esc(r.id)}" aria-label="Elimina premio">×</button></div></div>`;
+  }).join("");
+  return h;
+};
+const _v5cleanImported=cleanImported;
+cleanImported=function(raw){
+  const x=_v5cleanImported(raw);if(!x)return x;
+  x.spent=Number.isFinite(+x.spent)&&+x.spent>=0?+x.spent:0;
+  x.wishes=x.wishes&&typeof x.wishes==="object"&&!Array.isArray(x.wishes)?x.wishes:{};
+  x.schemaVersion=Math.max(6,+x.schemaVersion||0);return x;
+};
+const V6_CAP=new Set(["wishopen","wishadd","wishdel","wishdone","claimp"]);
+function v6Act(act,t){
+  ensureV6();
+  if(act==="wishopen"){closeMenu&&closeMenu();openSheet("wish",null);return}
+  if(act==="wishadd"){v6AddWish(t.dataset.cat);return}
+  if(act==="wishdel"){v6RemoveWish(t.dataset.id);return}
+  if(act==="wishdone"){v6WishDone();return}
+  if(act==="claimp"){const r=S.rewards.find(x=>String(x.id)===String(t.dataset.r));v6Claim(r);return}
+}
+document.addEventListener("click",function(e){
+  const t=e.target&&e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
+  const act=t.dataset.act;if(!V6_CAP.has(act))return;
+  if(e.preventDefault)e.preventDefault();if(e.stopPropagation)e.stopPropagation();v6Act(act,t);
+},true);
+function bootV6(){ensureV6();render();}
+bootV6();
 
 </script>
 </body>
