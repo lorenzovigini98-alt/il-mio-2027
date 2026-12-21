@@ -278,6 +278,33 @@ main{padding-bottom:150px!important}
 .swipehint{font-size:11px;color:var(--mute);text-align:center;margin:-4px 0 10px}
 
 </style>
+<style>
+/* ---- v5: trend, linguaggio naturale, decisioni, accessibilità ---- */
+.trendcard{border-color:color-mix(in srgb,var(--a) 30%,var(--bd));background:radial-gradient(110% 110% at 100% 0%,color-mix(in srgb,var(--c) 14%,var(--surf)),transparent 70%),var(--surf)}
+.v5trendline{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.v5trendline span{font-size:12px;color:var(--mute);border:1px solid var(--bd);border-radius:99px;padding:5px 9px;background:var(--surf)}
+.v5trendline b{color:var(--ink);font-weight:700}
+.v5stamp{font-size:10px;color:var(--mute);margin:8px 0 0;text-align:right;opacity:.85}
+.v5nlcard{border-color:color-mix(in srgb,var(--a) 45%,var(--bd));background:linear-gradient(135deg,color-mix(in srgb,var(--a) 10%,var(--surf)),var(--surf))}
+.v5chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.v5chip{font:inherit;font-size:11px;font-weight:700;color:var(--ink);background:var(--acc2);border:1px solid var(--bd);border-radius:99px;padding:7px 10px;cursor:pointer}
+.v5chip:active{transform:scale(.97)}
+.v5dec .decrow{display:flex;flex-direction:column;gap:8px;padding:11px 0;border-top:1px solid var(--bd)}
+.v5dec .decrow:first-of-type{border-top:0}
+.v5dec .decrow b{font-size:14px;display:block}
+.v5dec .decrow small{font-size:11px;color:var(--mute)}
+.decbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.v5decbtn{font:inherit;font-size:11px;font-weight:700;min-height:38px;padding:7px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--surf);color:var(--ink);cursor:pointer}
+.v5decbtn.on{background:var(--a);border-color:var(--a);color:#0A1224}
+.v5warn{font-size:13px;line-height:1.4;margin:8px 0;padding:10px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--a) 50%,var(--bd));background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--ink)}
+.v5bkbox{margin-top:6px;border-top:1px solid var(--bd);padding-top:4px}
+.v5bkbox .sec2{margin-top:10px}
+.v5brow span:first-child{font-size:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (max-width:360px){.decbtns{grid-template-columns:1fr}.v5trendline{flex-direction:column;align-items:flex-start}}
+
+</style>
 </head>
 <body>
 <button id="burger" class="burger" aria-label="Profilo e impostazioni" aria-expanded="false" aria-controls="drawer" title="Profilo e impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1124,6 +1151,343 @@ function bootV4(){
   render();
 }
 bootV4();
+
+</script>
+<script>
+/* ===== v5 core: backup locale, trend peso, home adattiva, linguaggio naturale, rito operativo ===== */
+function ensureV5(){
+  ensureV4();
+  if(!S.decisions||typeof S.decisions!=="object"||Array.isArray(S.decisions))S.decisions={};
+  S.schemaVersion=Math.max(5,+S.schemaVersion||0);
+}
+function v5Clone(o){return JSON.parse(JSON.stringify(o))}
+const V5_BACKUP_KEY="ilmio2027:backups";
+function v5Backups(){try{const a=JSON.parse(localStorage.getItem(V5_BACKUP_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function v5StoreBackups(a){try{localStorage.setItem(V5_BACKUP_KEY,JSON.stringify(a.slice(0,5)))}catch(e){}}
+function v5Snapshot(force){
+  ensureV5();
+  const a=v5Backups(),today=dkey();
+  if(!force&&a[0]&&a[0].day===today)return false;
+  const data=JSON.stringify(S);
+  if(a[0]&&a[0].data===data)return false;
+  a.unshift({at:new Date().toISOString(),day:today,size:data.length,data:data});
+  v5StoreBackups(a);return true;
+}
+function v5Restore(i){
+  const a=v5Backups(),it=a[+i];if(!it)return false;
+  const x=cleanImported(JSON.parse(it.data));if(!x)return false;
+  v5Snapshot(true);S=x;ensureV5();save();if(typeof closeMenu==="function")closeMenu();render();toast("Copia interna ripristinata: "+it.day);return true;
+}
+function v5Export(){
+  ensureV5();v5Snapshot(true);
+  const b=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="il-mio-2027-backup-v5-"+dkey()+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Backup completo scaricato");
+}
+const _v4DrawerHTML=drawerHTML;
+drawerHTML=function(){
+  ensureV5();let h=_v4DrawerHTML();
+  h=h.replace('data-act="mexport"','data-act="bkexport"').replace('<span>Scarica un backup</span><span class="rv">.json</span>','<span>Scarica backup completo</span><span class="rv">v5 .json</span>');
+  const bs=v5Backups();
+  const rows=bs.length?bs.map((b,i)=>`<button class="row-btn v5brow" data-act="bkrestore" data-i="${i}"><span>Copia ${esc(b.day)} · ${new Date(b.at).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}</span><span class="rv">${Math.max(1,Math.round(b.size/1024))} KB · ripristina</span></button>`).join(""):'<p class="sub" style="margin:6px 2px 0">Nessuna copia interna: la prima viene creata automaticamente.</p>';
+  h=h.replace('<button class="row-btn" data-act="mreset" id="reset">',`<div class="v5bkbox"><p class="sec2">Copie interne automatiche</p>${rows}<button class="row-btn" data-act="bksnap"><span>Crea copia interna adesso</span><span class="rv">senza uscire</span></button></div><button class="row-btn" data-act="mreset" id="reset">`);
+  return h.replace("versione web 4.","versione web 5.").replace("I dati restano su questo dispositivo.","I dati restano su questo dispositivo, con copie interne e backup esportabile.");
+};
+
+/* ---------- Trend reale del peso ---------- */
+function v5WeightSeries(){
+  return wKeys().filter(k=>S.weight.log[k]!=null&&isFinite(+S.weight.log[k])).map(k=>({k:k,v:+S.weight.log[k]}));
+}
+function v5Mean(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:null}
+function wAdherence(n){
+  let hits=0;const d=new Date();
+  for(let i=0;i<n;i++){const k=dkey(d);if(S.weight.log&&S.weight.log[k]!=null)hits++;d.setDate(d.getDate()-1)}
+  return{hits:hits,n:n,pct:n?Math.round(100*hits/n):0};
+}
+function wTrend(days){
+  const all=v5WeightSeries();if(all.length<3)return null;
+  const end=new Date(all[all.length-1].k+"T12:00:00");
+  const pts=all.filter(p=>Math.round((end-new Date(p.k+"T12:00:00"))/864e5)<=days-1);
+  if(pts.length<3)return null;
+  const start=new Date(pts[0].k+"T12:00:00"),span=Math.round((end-start)/864e5);
+  if(span<6)return null;
+  const xs=pts.map(p=>Math.round((new Date(p.k+"T12:00:00")-start)/864e5)),ys=pts.map(p=>p.v);
+  const mx=v5Mean(xs),my=v5Mean(ys);let num=0,den=0;
+  pts.forEach((p,i)=>{num+=(xs[i]-mx)*(ys[i]-my);den+=(xs[i]-mx)*(xs[i]-mx)});
+  const slope=den?num/den:0,fitLast=my+slope*(span-mx),ma7=v5Mean(pts.slice(-7).map(p=>p.v));
+  return{slope:slope,perWeek:slope*7,ma7:ma7,fitLast:fitLast,n:pts.length,spanDays:span,last:pts[pts.length-1].v,lastKey:pts[pts.length-1].k};
+}
+function wTrendInfo(){
+  const t=S.weight.target,s=wStart(),tr=wTrend(28),a7=wAdherence(7),a28=wAdherence(28);
+  if(t==null||s==null||!tr)return{trend:tr,status:"nd",pace:"trend in raccolta",adherence7:a7,adherence28:a28};
+  const dir=t<=s?-1:1,todayK=dkey(),ref=new Date(todayK+"T12:00:00"),byK=S.weight.by||"2027-12-31",byD=new Date(byK+"T12:00:00");
+  const daysLeft=Math.max(1,Math.round((byD-ref)/864e5)),remaining=t-tr.fitLast,reqWeek=remaining/daysLeft*7;
+  const prog=tr.perWeek*dir,req=reqWeek*dir;
+  let status=Math.abs(remaining)<0.2?"raggiunto":prog<=0.01?"fermo":prog>=req*0.9?"rotta":prog>=req*0.5?"lento":"indietro";
+  if(status==="rotta"&&tr.n<4)status="avvio";
+  let etaDays=null,forecast=null;
+  if(prog>0.01&&Math.abs(remaining)>=0.2){etaDays=Math.max(1,Math.round(Math.abs(remaining)/prog*7));const fd=new Date(ref.getTime()+etaDays*864e5);forecast=dkey(fd)}
+  const pace=({raggiunto:"obiettivo raggiunto",rotta:"in rotta",avvio:"in avvio",lento:"ritmo lento",indietro:"da recuperare",fermo:"trend fermo"})[status]||"trend in raccolta";
+  let dynamicNext=null;
+  if(Math.abs(remaining)>=0.2&&prog>0.01){dynamicNext=tr.fitLast+tr.perWeek*dir;if((dir<0&&dynamicNext<t)||(dir>0&&dynamicNext>t))dynamicNext=t}
+  return{trend:tr,ma7:tr.ma7,slopeWeek:prog,status:status,pace:pace,requiredWeek:req,forecast:forecast,etaDays:etaDays,daysLeft:daysLeft,dynamicNext:dynamicNext,adherence7:a7,adherence28:a28,remaining:remaining};
+}
+function v5TrendHTML(){
+  const c=wcur(),t=S.weight.target;if(c==null||t==null)return "";
+  const z=wTrendInfo(),tr=z.trend;
+  if(!tr)return `<section class="card trendcard"><div class="head"><div><h2>Trend reale</h2></div><span class="cnt">dati in raccolta</span></div><p class="sub" style="margin:8px 0 0">Servono almeno 3 pesate distribuite su 7 giorni. Registra con calma: il trend pesa più della singola pesata.</p></section>`;
+  const sign=tr.perWeek>0?"+":"",dyn=z.dynamicNext!=null?fkg(z.dynamicNext)+" kg":"—";
+  let msg="";
+  if(z.status==="raggiunto")msg="Traguardo raggiunto: ora si mantiene, senza inseguire il numero.";
+  else if(z.forecast)msg=`A questo ritmo arrivi il <b>${z.forecast.slice(8)}/${z.forecast.slice(5,7)}/${z.forecast.slice(0,4)}</b>${z.etaDays>z.daysLeft?`, ${z.etaDays-z.daysLeft} giorni dopo la data fissata`:z.etaDays<z.daysLeft?`, ${z.daysLeft-z.etaDays} giorni prima della data fissata`:", esattamente in linea"}.`;
+  else msg="Il trend è piatto o va nella direzione opposta: pesa con più regolarità e riparti dai fissi.";
+  return `<section class="card trendcard"><div class="head"><div><h2>Trend reale</h2></div><span class="v4badge">${esc(z.pace)}</span></div><div class="stats3" style="margin-top:12px"><div><b>${fkg(z.ma7)} kg</b><small>media 7 giorni</small></div><div><b>${sign}${fkg(tr.perWeek)} kg</b><small>ritmo a settimana</small></div><div><b>${z.adherence7.hits}/${z.adherence7.n}</b><small>pesate ultimi 7 gg</small></div></div><p class="sub" style="margin:10px 0 0">${msg}</p><div class="v5trendline"><span>Tappa suggerita tra 7 giorni <b>${dyn}</b></span><span>Ritmo necessario <b>${z.requiredWeek!=null?(z.requiredWeek>0?"+":"")+fkg(z.requiredWeek)+" kg/sett":""}</b></span></div><p class="sub" style="margin:8px 0 0">Il trend usa una regressione sulle ultime 4 settimane: una pesata fuori linea non cambia il giudizio.</p></section>`;
+}
+const _v4viewPeso=viewPeso;
+viewPeso=function(){let h=_v4viewPeso();return h.replace("</section>","</section>"+v5TrendHTML())};
+function macroFisicoHTML(){
+  const c=wcur(),t=S.weight.target,s=wStart(),p=wPct(),z=wTrendInfo(),k=dkey(),L=S.log[k]||{},dn=S.daily.filter(x=>L[x.id]).length,n=S.daily.length;
+  const wTxt=c!=null?fkg(c)+" kg":"—",tTxt=t!=null?fkg(t)+" kg":"da impostare";
+  return `<section class="card macro"><div class="head"><div><h2>Macro obiettivo · Fisico 2027</h2></div><span class="cnt">${p}%</span></div><p class="sub" style="margin:6px 0 4px">Il percorso dell’anno è il <b>peso</b>. Fissi quotidiani, allenamenti e obiettivi sportivi sono micro obiettivi dentro questo macro: qui contano insieme.</p><div class="stats3" style="margin-top:12px"><div><b>${wTxt}</b><small>peso oggi</small></div><div><b>${tTxt}</b><small>traguardo 2027</small></div><div><b>${p}%</b><small>del percorso</small></div></div><div class="bar" style="margin-top:12px"><i style="width:${p}%"></i></div><div class="macrofoot"><span class="sub">Oggi fissi <b>${dn}/${n}</b> · serie tollerante <b>${softStreak()} gg</b> · trend <b>${esc(z.pace)}</b></span><button class="btn" data-tab="peso">Apri il percorso</button></div></section>`;
+}
+function softStreak(){
+  let d=new Date(),run=0,recent=[];const today=dkey();
+  for(let i=0;i<370;i++){
+    const k=dkey(d);
+    if(i===0&&k===today){const L=S.log[k]||{};if(!Object.keys(L).some(x=>x!=="_all"&&L[x])&&!L._all){d.setDate(d.getDate()-1);continue}}
+    const L=S.log[k]||{},any=Object.keys(L).some(x=>x!=="_all"&&L[x])||!!L._all;
+    if(any){run++;recent.push(1)}else{recent.push(0);if(recent.slice(-7).filter(x=>!x).length>1)break;run++}
+    d.setDate(d.getDate()-1);
+  }
+  return run;
+}
+
+/* ---------- Home adattiva ---------- */
+const _v4todayItems=todayItems;
+todayItems=function(){
+  const now=new Date(),nowM=now.getHours()*60+now.getMinutes();
+  return _v4todayItems().map(x=>{
+    const m=(x.kind==="event"||x.kind==="rec")?x.ord-(x.kind==="event"?100:200):null;
+    return Object.assign({},x,{m:m});
+  });
+};
+function v5MinLabel(m){const h=Math.floor(m/60),mi=m%60;return String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")}
+function v5Reason(x,now){
+  const short=x.kind==="event"||x.kind==="rec";
+  if(short&&x.m!=null){
+    if(x.done)return x.sub;
+    if(x.m<now)return (x.kind==="event"?"Impegno":"Ricorrente")+" · in ritardo";
+    if(x.m-now<=240)return (x.kind==="event"?"Impegno":"Ricorrente")+" · tra "+Math.max(1,Math.round(x.m-now))+" min ("+v5MinLabel(x.m)+")";
+    return (x.kind==="event"?"Impegno":"Ricorrente")+" · alle "+v5MinLabel(x.m);
+  }
+  return x.sub;
+}
+function v5Score(x,now){
+  if(x.done)return-100;
+  if(x.kind==="event"||x.kind==="rec"){
+    if(x.m==null)return 520;
+    if(x.m<now)return 1200+(now-x.m)/5;
+    if(x.m-now<=240)return 1000-(x.m-now)/10;
+    return 500-x.m/1000;
+  }
+  if(x.kind==="daily")return 320+(x.t.includes("corsa")||x.t.includes("allen")?20:0);
+  if(x.kind==="skin")return 380;
+  return 300;
+}
+function todayFocusHTML(){
+  const all=todayItems(),todo=all.filter(x=>!x.done),done=all.filter(x=>x.done),nowD=new Date(),now=nowD.getHours()*60+nowD.getMinutes();
+  const ranked=todo.map(x=>Object.assign({},x,{score:v5Score(x,now),why:v5Reason(x,now)})).sort((a,b)=>b.score-a.score||a.ord-b.ord);
+  const shown=[...ranked,...done].slice(0,3),dn=done.length,n=all.length,p=n?Math.round(100*dn/n):0;
+  if(!n)return '<section class="card focuscard"><div class="head"><div><h2>Oggi</h2></div></div><p class="sub" style="margin:8px 0 0">Niente in lista. Aggiungi un impegno o un fisso con il +.</p></section>';
+  let hint="Le 3 cose che contano adesso.";
+  const nextShort=ranked.find(x=>(x.kind==="event"||x.kind==="rec")&&x.m!=null&&x.m>=now&&x.m-now<=240);
+  const late=ranked.find(x=>(x.kind==="event"||x.kind==="rec")&&x.m!=null&&x.m<now);
+  if(!ranked.length)hint="Giornata chiusa: goditela.";
+  else if(late)hint="C’è un impegno in ritardo: prima quello, poi il resto.";
+  else if(nextShort)hint="Prossimo impegno alle "+v5MinLabel(nextShort.m)+": parti da lì.";
+  else if(nowD.getDay()===0&&nowD.getHours()>=18)hint="Domenica sera: chiudi i fissi e poi il rito.";
+  else if(now<11*60)hint="Mattina: prima gli impegni in scadenza, poi i fissi.";
+  else if(now>=20*60)hint="Sera: chiudi gli ultimi fissi senza strafare.";
+  const rows=shown.map(x=>{
+    let attrs="";if(x.kind==="daily")attrs=`data-d="${x.id}"`;else if(x.kind==="event")attrs=`data-e="${x.id}"`;else if(x.kind==="rec")attrs=`data-r="${x.id}" data-k="${x.day}"`;
+    const why=x.done?x.sub:(x.why||x.sub);
+    return `<label class="st ${x.done?"d":""}"><input type="checkbox" data-act="${x.act}" ${attrs} ${x.done?"checked":""}><span>${esc(x.t)}<small class="wk">${esc(why)}</small></span></label>`;
+  }).join("");
+  return `<section class="card focuscard"><div class="head"><div><h2>Oggi</h2></div><span class="cnt">${dn}/${n} fatti · ${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div><p class="focusmeta">${esc(hint)}</p>${rows}${todo.length>3?`<p class="noteok">Ancora ${todo.length-3} cose da fare: le trovi tutte qui sotto.</p>`:""}<p class="v5stamp">Ordine aggiornato alle ${String(nowD.getHours()).padStart(2,"0")}:${String(nowD.getMinutes()).padStart(2,"0")} · prima scadenze e impegni vicini</p></section>`;
+}
+
+/* ---------- Quick add in linguaggio naturale (regole, nessun servizio esterno) ---------- */
+function v5Norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+const V5_WD={lunedi:1,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6,domenica:0};
+function v5ShiftDate(n,ref){const d=new Date((ref||new Date()).getTime());d.setDate(d.getDate()+n);return dkey(d)}
+function v5NextWeekday(target,ref){
+  const d=new Date(ref.getTime());d.setDate(d.getDate()+((target-d.getDay()+7)%7));return dkey(d);
+}
+function parseQuickNatural(input,ref){
+  const raw=String(input||"").trim();if(!raw)return null;
+  const now=ref||new Date(),s=v5Norm(raw);
+  const wm=s.match(/(?:peso|pesata|mi\s+sono\s+pesato(?:\s+oggi)?)\D{0,10}(\d{2,3}(?:[.,]\d{1,2})?)\b/)||s.match(/^(\d{2,3}(?:[.,]\d{1,2})?)\s*kg\b/);
+  if(wm){const v=parseFloat(wm[1].replace(",","."));if(isFinite(v)&&v>=25&&v<=300)return{kind:"weight",value:v,label:"Peso "+fkg(v)+" kg"};
+  }
+  if(/^obiettivo\b/.test(s)){
+    let title=raw.replace(/^\s*obiettivo\s+/i,"").trim();
+    let area=/^(fisico|salute)\b/i.test(title)?"salute":/^(gente|relazioni|amici)\b/i.test(title)?"relazioni":"progetti";
+    title=title.replace(/^(fisico|salute|gente|relazioni|amici|progetti)\s*[:\-]?\s*/i,"").trim();
+    if(title)return{kind:"goal",title:title,area:area,label:"Obiettivo · "+title};
+  }
+  const every=/\bogni\s+(giorno|giorni)\b/.test(s)||/\btutti\s+i\s+giorni\b/.test(s);
+  const recMatch=s.match(/\bogni\s+(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/)||(/\bogni\s+/.test(s)?s.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/g):null);
+  let hour="",hm=null,tm=s.match(/\b(?:alle|ore)\s*(\d{1,2})(?:[:.,](\d{2}))?\b/)||s.match(/\b(\d{1,2})[:.](\d{2})\b/);
+  if(tm){const hh=+tm[1],mm=+tm[2]||0;if(hh>=0&&hh<24&&mm>=0&&mm<60){hour=String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0");hm=hh*60+mm}}
+  let title=raw.replace(/^(ricordami di|ricordami|aggiungi|metti|devo|ho)\s+/i,"")
+    .replace(/\b(?:oggi|domani|dopodomani)\b/gi,"")
+    .replace(/(?:luned[ìi]|marted[ìi]|mercoled[ìi]|gioved[ìi]|venerd[ìi]|sabato|domenica)(?=\s|$|[,.])/gi,"")
+    .replace(/\b(?:tutti\s+i\s+giorni|ogni\s+giorno|ogni\s+giorni|ogni)\b/gi,"")
+    .replace(/\b(?:alle|ore)\s*\d{1,2}(?:[:.,]\d{2})?\b/gi,"")
+    .replace(/\b\d{1,2}[:.]\d{2}\b/g,"")
+    .replace(/\b\d{1,2}[\/\-]\d{1,2}(?:[\/\-]\d{2,4})?\b/g,"")
+    .replace(/\s+/g," ").replace(/^[\s,;:\-–]+|[\s,;:\-–]+$/g,"").replace(/\b(?:il|la|lo|di|per|al|alle)\s*$/i,"").trim();
+  if(every){if(!title)return null;return{kind:"fixed",title:title,label:"Fisso giornaliero · "+title}}
+  if(recMatch){
+    const days=[];const matches=s.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/g)||[];
+    matches.forEach(x=>{const d=V5_WD[x];if(d!=null&&!days.includes(d))days.push(d)});
+    if(days.length&&title)return{kind:"rec",title:title,hour:hour,days:days,label:"Ricorrente · "+title+(hour?" alle "+hour:"")};
+  }
+  let dateK=dkey(now),dateLabel="oggi",gotDate=false;
+  if(/\bdopodomani\b/.test(s)){dateK=v5ShiftDate(2,now);dateLabel="dopodomani";gotDate=true}
+  else if(/\bdomani\b/.test(s)){dateK=v5ShiftDate(1,now);dateLabel="domani";gotDate=true}
+  else if(/\boggi\b/.test(s)){dateK=dkey(now);dateLabel="oggi";gotDate=true}
+  else{
+    const dm=s.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
+    if(dm){let yy=dm[3]?+dm[3]:now.getFullYear();if(yy<100)yy+=2000;const dd=+dm[1],mm=+dm[2];let dt=new Date(yy,mm-1,dd,12);if(dt.getDate()===dd&&dt.getMonth()===mm-1){let kk=dkey(dt);if(!dm[3]&&kk<dkey(now)){dt=new Date(yy+1,mm-1,dd,12);kk=dkey(dt)}dateK=kk;dateLabel=kk.slice(8)+"/"+kk.slice(5,7);gotDate=true}}
+    else{
+      const wd=s.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/);
+      if(wd){const target=V5_WD[wd[1]];dateK=v5NextWeekday(target,now);dateLabel=wd[1];gotDate=true}
+    }
+  }
+  if(!title)return null;
+  return{kind:"event",title:title,date:dateK,hour:hour,m:hm,label:"Impegno · "+title+" · "+(dateLabel==="oggi"?"oggi":dateLabel)+(hour?" alle "+hour:"")};
+}
+const _v4sheetHTML=sheetHTML;
+sheetHTML=function(){
+  let h=_v4sheetHTML();
+  if(SHEET&&SHEET.type==="quick"){
+    const block=`<div class="shcard v5nlcard"><h3>Aggiungi scrivendo</h3><div class="shgrid"><input type="text" id="nlq" class="full" placeholder="Es. domani palestra alle 18" maxlength="120" aria-label="Scrivi in libertà"><button class="btn full" data-act="nladd">Interpreta e aggiungi</button></div><div class="v5chips"><button type="button" class="v5chip" data-act="nlex" data-q="domani palestra alle 18">domani palestra alle 18</button><button type="button" class="v5chip" data-act="nlex" data-q="peso 82,4">peso 82,4</button><button type="button" class="v5chip" data-act="nlex" data-q="ogni giorno 20 squat">ogni giorno 20 squat</button></div><p class="shnote">Regole locali: riconosce oggi, domani, dopodomani, giorni della settimana, date, ore, peso, fissi e obiettivi. Niente cloud.</p></div>`;
+    h=h.replace('<div class="shcard"><h3>Impegno</h3>',block+'<div class="shcard"><h3>Impegno</h3>');
+  }
+  return h;
+};
+function v5NaturalAdd(){
+  const el=$("nlq"),raw=el?String(el.value||"").trim():"",p=parseQuickNatural(raw);
+  if(!p){toast("Non ho capito. Prova: «domani palestra alle 18» oppure «peso 82,4».");return}
+  if(p.kind==="weight"){const k=dkey(),had=S.weight.log[k]!=null;S.weight.log[k]=p.value;if(S.weight.start==null)S.weight.start=p.value;if(!S.weight.from)S.weight.from=k}
+  else if(p.kind==="fixed")S.daily.push({id:uid4(),t:p.title});
+  else if(p.kind==="rec")S.rec.push({id:uid4(),t:p.title,h:p.hour||"",days:p.days,from:dkey()});
+  else if(p.kind==="goal")S.goals.unshift({id:uid4(),area:p.area,title:p.title,steps:[]});
+  else S.events.push({id:uid4(),d:p.date,h:p.hour||"",t:p.title});
+  save();v5Snapshot(true);closeSheet();go(tab);toast(p.label);return p;
+}
+
+/* ---------- Rito operativo: decisioni, carry-over, fermi da 3 settimane ---------- */
+const V5_CHOICES=[["keep","Porta avanti"],["split","Spezza"],["drop","Lascia andare"]];
+function v5ChoiceLabel(c){const x=V5_CHOICES.find(y=>y[0]===c);return x?x[1]:c}
+function v5StalledWeeks(title,wk){
+  let n=1;const key="«"+title+"»";
+  Object.keys(S.reviews||{}).forEach(k=>{if(k>=wk)return;const r=S.reviews[k];if((r.stalled||[]).some(x=>String(x).includes(key))||(r.stalledTitles||[]).includes(title))n++});
+  return n;
+}
+function v5StalledGoals(wk){
+  const w=weekStats(wk);return S.goals.filter(g=>!isDone(g)&&!g.steps.some(s=>s.done&&w.days.includes(s.dt))).map(g=>({id:g.id,title:g.title,area:g.area,weeks:v5StalledWeeks(g.title,wk)}));
+}
+function v5ApplyDecisions(next,dec){
+  const out=next.map(x=>Object.assign({},x));const map=dec||{};
+  Object.keys(map).forEach(gid=>{
+    const g=S.goals.find(x=>String(x.id)===String(gid));if(!g)return;
+    let idx=out.findIndex(x=>x.area===g.area);if(idx<0)return;const a=AREAS.find(x=>x[0]===g.area),nm=a?a[1]:g.area;
+    if(map[gid]==="keep")out[idx]=Object.assign({},out[idx],{t:`${nm} · riprendi «${g.title}» con un passo piccolo e concreto`,carry:true});
+    else if(map[gid]==="split")out[idx]=Object.assign({},out[idx],{t:`${nm} · spezza «${g.title}» in un solo passo da 20 minuti`,carry:true});
+    else if(map[gid]==="drop")out[idx]=Object.assign({},out[idx],{t:`${nm} · lascia andare «${g.title}» e libera spazio per ciò che conta`,carry:true});
+  });
+  return out;
+}
+const _v4buildReview=buildReview;
+buildReview=function(wk){
+  ensureV5();const r=_v4buildReview(wk),stg=v5StalledGoals(wk),dec=S.decisions[wk]||{};
+  r.next=v5ApplyDecisions(r.next,dec);r.stalledGoals=stg;
+  const prev=Object.keys(S.reviews||{}).filter(k=>k<wk).sort().pop();
+  if(prev&&Array.isArray(S.reviews[prev].decisions)){
+    S.reviews[prev].decisions.forEach(d=>{if(d.choice==="keep"&&stg.some(g=>g.title===d.title))r.stalled.unshift(`Avevi deciso di portare avanti «${d.title}»: questa settimana è ancora fermo.`)});
+    r.stalled=r.stalled.slice(0,4);
+  }
+  return r;
+};
+function v5DecisionCard(r,wk){
+  if(!r.stalledGoals||!r.stalledGoals.length)return "";
+  const dec=S.decisions[wk]||{},alerts=r.stalledGoals.filter(g=>g.weeks>=3);
+  return `<section class="card v5dec"><div class="head"><div><h2>Decisioni sui fermi</h2></div><span class="cnt">${r.stalledGoals.length}</span></div><p class="sub" style="margin:6px 0 8px">Un obiettivo fermo non è un fallimento: decidi tu se portarlo avanti, spezzarlo o lasciarlo andare. La scelta entra nelle proposte della prossima settimana.</p>${alerts.map(g=>`<p class="v5warn">«${esc(g.title)}» è fermo da ${g.weeks} settimane. Continuiamo o lo lasciamo andare?</p>`).join("")}${r.stalledGoals.map(g=>`<div class="decrow"><div><b>«${esc(g.title)}»</b><small>${g.weeks===1?"fermo da 1 settimana":"fermo da "+g.weeks+" settimane"}</small></div><div class="decbtns">${V5_CHOICES.map(c=>`<button type="button" class="v5decbtn ${dec[String(g.id)]===c[0]?"on":""}" data-act="decide" data-gid="${g.id}" data-choice="${c[0]}">${c[1]}</button>`).join("")}</div></div>`).join("")}</section>`;
+}
+function v5SavedDecisionsHTML(decisions){
+  if(!decisions||!decisions.length)return "";
+  return `<section class="card"><div class="head"><div><h2>Decisioni prese</h2></div><span class="v4badge">${decisions.length}</span></div>${decisions.map(d=>`<div class="ritrow"><div><b>«${esc(d.title)}»</b><span>${esc(v5ChoiceLabel(d.choice))}</span></div></div>`).join("")}</section>`;
+}
+function v5PrevDecisionsHTML(wk){
+  const prev=Object.keys(S.reviews||{}).filter(k=>k<wk).sort().pop();if(!prev)return "";
+  const ds=S.reviews[prev].decisions||[];if(!ds.length)return "";
+  return `<section class="card"><div class="head"><div><h2>Dalla settimana scorsa</h2></div><span class="cnt">${new Date(prev+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"})}</span></div>${ds.map(d=>`<div class="ritrow"><div><b>«${esc(d.title)}»</b><span>Avevi scelto: ${esc(v5ChoiceLabel(d.choice))}.</span></div></div>`).join("")}<p class="noteok">Le decisioni «porta avanti» e «spezza» sono richiamate nel riepilogo automatico se il fermo continua.</p></section>`;
+}
+viewRito=function(){
+  ensureV5();const wk=weekKey(),saved=S.reviews[wk],r=saved||buildReview(wk),days=weekDays(wk),last=days[6];
+  const range=new Date(days[0]+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" → "+new Date(last+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"});
+  const block=(label,arr)=>`<div class="ritrow"><div><b>${label}</b><span>${arr.map(x=>"• "+esc(x)).join("<br>")}</span></div></div>`;
+  let h=`<section class="card"><div class="head"><div><h2>Settimana ${esc(range)}</h2></div><span class="v4badge">${saved?"Rito salvato ✓":"Anteprima automatica"}</span></div><p class="sub" style="margin:6px 0 4px">Cosa ha funzionato, cosa è rimasto indietro e tre obiettivi concreti per la settimana prossima.</p>${block("Ha funzionato",r.wins)}${block("Indietro",r.stalled)}</section>`;
+  if(saved){
+    h+=v5SavedDecisionsHTML(saved.decisions);
+    h+=`<section class="card"><div class="head"><div><h2>Focus della prossima settimana</h2></div></div>${saved.next.map((x,i)=>`<div class="ritinput"><span>${i+1}</span><div style="flex:1"><span style="color:var(--ink);font-size:14px">${esc(x.t)}</span></div></div>`).join("")}<button class="btn wbtn" data-act="ritoreset">Rivedi il rito</button><p class="noteok">Il focus apparirà in home da lunedì e potrai spuntarlo.</p></section>`;
+  }else{
+    h+=v5DecisionCard(r,wk)+v5PrevDecisionsHTML(wk);
+    h+=`<section class="card"><div class="head"><div><h2>3 obiettivi per la prossima settimana</h2></div></div><p class="sub" style="margin:6px 0 2px">Li ho preparati dai tuoi dati. Puoi cambiarli prima di salvare.</p>${r.next.map((x,i)=>`<div class="ritinput"><span>${i+1}</span><input type="text" id="rv${i}" value="${esc(x.t)}" maxlength="140" aria-label="Obiettivo ${i+1}"></div>`).join("")}<button class="btn wbtn" data-act="ritosave">Salva il rito e prepara il focus</button><p class="noteok">+20 XP quando chiudi il rito. Le decisioni sui fermi vengono salvate con il rito.</p></section>`;
+  }
+  const past=Object.keys(S.reviews).filter(k=>k!==wk).sort().reverse().slice(0,4);
+  if(past.length)h+=`<section class="card"><div class="head"><div><h2>Riti precedenti</h2></div></div>${past.map(k=>`<div class="ritrow"><div><b>${esc(new Date(k+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"}))}</b><span>${esc((S.reviews[k].wins||[])[0]||"Rito salvato")}</span></div></div>`).join("")}</section>`;
+  return h;
+};
+function v5SetDecision(gid,choice){
+  ensureV5();const wk=weekKey();if(!S.decisions[wk])S.decisions[wk]={};
+  if(S.decisions[wk][gid]===choice)delete S.decisions[wk][gid];else S.decisions[wk][gid]=choice;
+  save();render();const g=S.goals.find(x=>String(x.id)===String(gid));
+  if(g&&S.decisions[wk][gid])toast("Decisione salvata: "+v5ChoiceLabel(S.decisions[wk][gid])+" · «"+g.title+"»");
+}
+function v5SaveRito(){
+  const vals=[0,1,2].map(i=>String(($("rv"+i)||{}).value||"").trim());
+  if(vals.some(x=>!x)){toast("Scrivi tutti e tre gli obiettivi, anche brevi.");return}
+  const wk=weekKey(),r=buildReview(wk),next=vals.map((txt,i)=>({area:r.next[i].area,t:txt}));
+  const decMap=S.decisions[wk]||{},decisions=Object.keys(decMap).map(id=>{const g=S.goals.find(x=>String(x.id)===String(id));return{id:id,title:g?g.title:id,choice:decMap[id]}});
+  S.reviews[wk]={at:new Date().toISOString(),dt:dkey(),wins:r.wins,stalled:r.stalled,stalledTitles:(r.stalledGoals||[]).map(g=>g.title),next:next,decisions:decisions};
+  S.focus[nextWeekKey(wk)]=next.map(x=>({id:uid4(),text:x.t,area:x.area,done:false}));
+  save();v5Snapshot(true);go("rito");toast("Rito chiuso. Focus pronto: +20 XP");
+}
+function v5ResetRito(){
+  const wk=weekKey();delete S.reviews[wk];delete S.focus[nextWeekKey(wk)];if(S.decisions)delete S.decisions[wk];save();render();toast("Puoi rifare il rito");
+}
+const V5_CAP=new Set(["bkexport","bkrestore","bksnap","nladd","nlex","decide","ritosave","ritoreset"]);
+function v5Act(act,t){
+  ensureV5();
+  if(act==="bkexport"){v5Export();return}
+  if(act==="bksnap"){toast(v5Snapshot(true)?"Copia interna creata":"Nessuna modifica da copiare");return}
+  if(act==="bkrestore"){v5Restore(t.dataset.i);return}
+  if(act==="nladd"){v5NaturalAdd();return}
+  if(act==="nlex"){const el=$("nlq");if(el){el.value=t.dataset.q||"";el.focus&&el.focus()}return}
+  if(act==="decide"){v5SetDecision(t.dataset.gid,t.dataset.choice);return}
+  if(act==="ritosave"){v5SaveRito();return}
+  if(act==="ritoreset"){v5ResetRito();return}
+}
+document.addEventListener("click",function(e){
+  const t=e.target&&e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
+  const act=t.dataset.act;if(!V5_CAP.has(act))return;
+  if(e.preventDefault)e.preventDefault();if(e.stopPropagation)e.stopPropagation();v5Act(act,t);
+},true);
+function bootV5(){ensureV5();v5Snapshot(false);render();}
+bootV5();
 
 </script>
 </body>
