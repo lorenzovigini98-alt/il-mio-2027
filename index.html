@@ -400,6 +400,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 </style>
 </head>
 <body>
+<div id="v26splash" class="v26splash" role="status" aria-label="Avvio de Il mio 2027">
+ <div class="v26spl-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="v26spl-core">
+  <div class="v26spl-avawrap"><span class="v26spl-ring" aria-hidden="true"></span><span class="v26spl-ring2" aria-hidden="true"></span><div class="v26spl-ava"><img id="v26splimg" src="avatar-icons/web/idle-256.png?v=26" alt=""></div></div>
+  <div class="v26spl-mark"><span>IL MIO</span><strong>2027<em>.</em></strong></div>
+  <div class="v26spl-bar" aria-hidden="true"><i></i></div>
+  <p class="v26spl-tag">si parte da qui.</p>
+ </div>
+</div>
+
 <button id="burger" class="burger" aria-label="Profilo e impostazioni" aria-expanded="false" aria-controls="drawer" title="Profilo e impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="ovl" id="ovl" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Profilo e impostazioni"><div id="dwrap"></div></aside>
@@ -3297,6 +3307,315 @@ if(typeof window!=='undefined')window.__v25={nextMeal:v25NextMeal,nextMealHTML:v
 ensureV25();render();
 })();
 
+</script>
+
+<style id="v26-style">
+/* v26 — Home: pasto con foto */
+.v26mealcard{padding:0!important;overflow:hidden!important;background:linear-gradient(160deg,var(--v17card,#151b35),#0f1430)!important}
+.v26mealhit{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v26homepic{position:relative;width:100%;height:168px;overflow:hidden;background:#11162d}
+.v26homepic img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.015);transition:transform .4s ease}
+.v26mealhit:active .v26homepic img{transform:scale(1.06)}
+.v26homegrad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,40,.04) 20%,rgba(11,17,40,.18) 54%,rgba(11,17,40,.9) 100%)}
+.v26homebadge{position:absolute;left:12px;bottom:11px;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#FFF7EF;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.v26homebody{padding:13px 16px 16px}
+.v26homebody .v25mealrow{margin-top:10px}
+.v26homecta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.09);font-size:12.5px;font-weight:850;color:#FFB199}
+.v26homecta b{font-size:21px;line-height:1;transform:translateY(-1px)}
+/* v26 — piano alimentare: piatto del giorno in evidenza */
+.v26feature{margin:12px 0 4px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,177,153,.3);background:linear-gradient(160deg,#171d3a,#10152f);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.v26fp{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#11162d}
+.v26fp img{display:block;width:100%;height:100%;object-fit:cover}
+.v26fgrad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,40,.12),rgba(11,17,40,.02) 45%,rgba(11,17,40,.68) 100%)}
+.v26fchip{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:999px;background:rgba(11,17,40,.84);border:1px solid rgba(255,224,138,.36);color:#FFE08A;font-size:10.5px;font-weight:850;letter-spacing:.055em;text-transform:uppercase;backdrop-filter:blur(7px)}
+.v26fslot{position:absolute;top:12px;right:12px}
+.v26fb{padding:13px 14px 16px}
+.v26fb small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#FFB199}
+.v26fb h3{margin:5px 0 4px;font-size:20px;line-height:1.15;letter-spacing:-.025em;color:#FFF7EF}
+.v26fb p{margin:0;font-size:13px;line-height:1.45;color:#B9C2E0}
+.v19meal[data-v26-pic]{min-height:66px}
+.v26thumb{width:58px;height:58px;border-radius:15px;overflow:hidden;flex:none;margin-right:2px;border:1px solid rgba(255,255,255,.12);background:#11162d;box-shadow:0 6px 15px rgba(0,0,0,.22)}
+.v26thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.v19meal[data-v26-sel]{background:rgba(255,177,153,.09);border-radius:16px;padding:9px 8px;margin:3px -8px;border-top-color:transparent!important}
+.v19meal[data-v26-sel]+.v19meal{border-top-color:transparent!important}
+/* v26 — Fisico: macrosezione Peso */
+.v26wmacro{padding:0!important;overflow:hidden!important;border-color:rgba(255,177,153,.26)!important}
+.v26wdet{margin:0}
+.v26wdet>summary{list-style:none;display:block;padding:17px 17px 15px;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+.v26wdet>summary::-webkit-details-marker{display:none}
+.v26wtop{display:flex;align-items:center;gap:12px}
+.v26wicon{width:46px;height:46px;border-radius:16px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,#FFB199,#FF6B8A);color:#24152A;box-shadow:0 8px 20px rgba(255,107,138,.24)}
+.v26wicon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.v26wlab{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v26wlab small{font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:#FFB199}
+.v26wlab h2{margin:0;font-size:23px;line-height:1.08;letter-spacing:-.03em;color:#FFF7EF}
+.v26wchev{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);color:#FFB199;font-size:21px;line-height:1;padding-bottom:4px;transition:transform .25s ease}
+.v26wdet[open] .v26wchev{transform:rotate(180deg)}
+.v26wmeta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.085)}
+.v26wmeta>span:first-child{display:flex;flex-direction:column;gap:1px;min-width:0}
+.v26wbig{font-size:26px;line-height:1.05;font-weight:850;letter-spacing:-.045em;color:#FFF7EF}
+.v26wbig small{font-size:13px;font-weight:800;letter-spacing:0;color:#B9C2E0}
+.v26whint{font-size:11.5px;line-height:1.3;color:#8F9BC0}
+.v26wdesc{font-size:11.5px;line-height:1.35;text-align:right;color:#B9C2E0;max-width:48%}
+.v26wbody{padding:0 11px 4px;border-top:1px solid rgba(255,255,255,.085);background:rgba(8,12,30,.24)}
+.v26wbody>.card{margin:0!important;padding:16px 7px!important;background:transparent!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;box-shadow:none!important}
+.v26wbody>.card:first-child{border-top:0!important;padding-top:5px!important}
+/* v26 — animazione di avvio */
+#v26splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,#312052 0%,#151630 43%,#0B1128 82%);color:#FFF7EF;animation:v26SplashOut .72s cubic-bezier(.4,0,.2,1) 1.5s forwards;will-change:opacity,transform}
+#v26splash.out{opacity:0!important;visibility:hidden!important;pointer-events:none;transition:opacity .6s ease,visibility .6s ease}
+.v26spl-orbs{position:absolute;inset:-20%;pointer-events:none;filter:blur(10px);opacity:.8}
+.v26spl-orbs i{position:absolute;border-radius:50%;display:block}
+.v26spl-orbs i:nth-child(1){width:230px;height:230px;left:-55px;top:18%;background:radial-gradient(circle,rgba(255,107,138,.24),transparent 68%);animation:v26SplFloat 5s ease-in-out infinite alternate}
+.v26spl-orbs i:nth-child(2){width:290px;height:290px;right:-95px;bottom:8%;background:radial-gradient(circle,rgba(159,176,255,.2),transparent 68%);animation:v26SplFloat 6s .4s ease-in-out infinite alternate-reverse}
+.v26spl-orbs i:nth-child(3){width:170px;height:170px;left:28%;top:5%;background:radial-gradient(circle,rgba(255,224,138,.11),transparent 68%)}
+.v26spl-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;width:100%;max-width:330px}
+.v26spl-avawrap{position:relative;width:158px;height:158px;display:grid;place-items:center;margin-bottom:22px;animation:v26SplAvaIn .78s cubic-bezier(.18,.9,.28,1.18) both}
+.v26spl-ring{position:absolute;inset:-10px;border-radius:50%;border:1.5px solid transparent;border-top-color:#FFB199;border-right-color:rgba(255,177,153,.28);border-bottom-color:#9FB0FF;animation:v26SplSpin 4.2s linear infinite;filter:drop-shadow(0 0 9px rgba(255,177,153,.35))}
+.v26spl-ring2{position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(255,255,255,.1);animation:v26SplPulse 2.15s ease-in-out infinite}
+.v26spl-ava{width:138px;height:138px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,247,239,.9);background:#1a1738;box-shadow:0 18px 45px rgba(0,0,0,.38),0 0 34px rgba(255,177,153,.22);animation:v26SplGlow 1.8s ease-in-out infinite alternate}
+.v26spl-ava img{display:block;width:100%;height:100%;object-fit:cover}
+.v26spl-mark{display:flex;flex-direction:column;align-items:center;line-height:.9;animation:v26SplWordIn .6s cubic-bezier(.2,.8,.25,1) .25s both}
+.v26spl-mark span{font-size:12.5px;font-weight:850;letter-spacing:.24em;color:#FFB199;margin-bottom:5px}
+.v26spl-mark strong{font-size:57px;font-weight:900;letter-spacing:-.065em;color:#FFF7EF;text-shadow:0 10px 26px rgba(0,0,0,.26)}
+.v26spl-mark strong em{font-style:normal;color:#FFB199;margin-left:2px}
+.v26spl-bar{width:138px;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:22px;animation:v26SplWordIn .55s ease .42s both}
+.v26spl-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#9FB0FF,#FFB199 58%,#FFE08A);animation:v26SplBar 1.28s cubic-bezier(.35,.05,.25,1) .28s both}
+.v26spl-tag{margin:13px 0 0;font-size:13px;font-weight:650;letter-spacing:.015em;color:#B9C2E0;animation:v26SplWordIn .55s ease .55s both}
+@keyframes v26SplashOut{to{opacity:0;visibility:hidden;transform:scale(1.025)}}
+@keyframes v26SplAvaIn{0%{opacity:0;transform:scale(.56) rotate(-10deg)}62%{opacity:1;transform:scale(1.07) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes v26SplWordIn{0%{opacity:0;transform:translateY(15px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes v26SplSpin{to{transform:rotate(360deg)}}
+@keyframes v26SplPulse{0%,100%{transform:scale(.92);opacity:.6}50%{transform:scale(1.08);opacity:.15}}
+@keyframes v26SplGlow{from{box-shadow:0 18px 45px rgba(0,0,0,.38),0 0 22px rgba(255,177,153,.16)}to{box-shadow:0 18px 45px rgba(0,0,0,.38),0 0 42px rgba(255,177,153,.34)}}
+@keyframes v26SplFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(12px,-24px,0)}}
+@keyframes v26SplBar{0%{width:0}62%{width:78%}100%{width:100%}}
+@media (prefers-reduced-motion: reduce){
+  #v26splash{animation:v26SplashOut .32s ease .72s forwards}
+  #v26splash .v26spl-avawrap,#v26splash .v26spl-mark,#v26splash .v26spl-bar,#v26splash .v26spl-bar i,#v26splash .v26spl-tag{animation:none!important;opacity:1!important;transform:none!important}
+  #v26splash .v26spl-bar i{width:100%}
+  #v26splash .v26spl-ring,#v26splash .v26spl-ring2,#v26splash .v26spl-ava,#v26splash .v26spl-orbs i{animation:none!important}
+}
+@media (max-width:390px){.v26homepic{height:154px}.v26spl-mark strong{font-size:52px}}
+</style>
+<script id="v26-meals">
+/* ===== v26: foto dei piatti, preview in Home e apertura del piano alimentare ===== */
+(function(){
+'use strict';
+var V26_START='2027-01-04';
+var V26_MEALS={
+  'Pasta al ragù + Grana':'pasta-ragu',
+  'Pollo ai corn flakes + patate/pane':'pollo-patate',
+  'Pasta al tonno':'pasta-tonno',
+  'Polpette al sugo/forno + Purè':'polpette-pure',
+  'Gnocchi al ragù + Grana':'gnocchi-ragu',
+  'Petto di pollo/tacchino + pane':'pollo-pane',
+  'Pasta al pesto + Grana':'pasta-pesto',
+  'Pollo ai corn flakes + Yogurt':'pollo-yogurt',
+  'Pasta tonno, limone e panna':'pasta-tonno-limone',
+  'Pollo/tacchino + Purè':'pollo-pure',
+  'Carbonara':'carbonara',
+  'Pollo/tacchino (cena leggera)':'pollo-leggero',
+  'Lasagna o Tortellini':'lasagna-tortellini',
+  'Pollo/tacchino + Yogurt':'pollo-yogurt-grigliato'
+};
+var V26={focusDate:null,focusSlot:null};
+function ensureV26(){if(!S.v26){S.v26=1;if(+S.schemaVersion<26)S.schemaVersion=26;try{save()}catch(e){}}}
+function v26Cap(s){s=String(s||'');return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function v26Slug(title){return V26_MEALS[title]||null}
+function v26MealImage(title){var s=v26Slug(title);return s?'cibo/'+s+'.jpg?v=26':''}
+function v26DietDay(k){var d=window.__v19diet;if(!d)return null;if(typeof d.day==='function')return d.day(k);var p=d.plan;return p&&p.week?p.week[new Date(k+'T12:00:00').getDay()]:null}
+function v26MealFor(date,slot){var day=v26DietDay(date);if(!day||!day.meals)return null;for(var i=0;i<day.meals.length;i++)if(day.meals[i].slot===slot)return day.meals[i];return null}
+function v26DateLabel(k){return typeof fmtDay==='function'?cap(fmtDay(k)):new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
+function v26Featured(date,slot){
+  var s=(slot==='Cena'||slot==='Pranzo')?slot:'Pranzo',m=v26MealFor(date,s);
+  if(!m){s='Pranzo';m=v26MealFor(date,s)}
+  return m?{slot:s,title:m.t,detail:m.d,slug:v26Slug(m.t)}:null;
+}
+function v26OpenMeal(date,slot){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date||'')))return false;
+  V26.focusDate=date;V26.focusSlot=(slot==='Cena'||slot==='Pranzo')?slot:null;
+  if(typeof CAL!=='undefined'){CAL.y=+date.slice(0,4);CAL.m=+date.slice(5,7)-1;CAL.sel=date}
+  if(typeof go==='function')go('calendario');else if(typeof render==='function')render();
+  if(typeof setTimeout==='function')setTimeout(function(){
+    try{var el=document.querySelector('[data-v19="diet"]');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+  },150);
+  return true;
+}
+function v26FeatureHTML(date,slot,feat){
+  if(!feat)return '';
+  var img=v26MealImage(feat.title),key=feat.slot.toLowerCase();
+  var h='<div class="v26feature" data-v26="featured" data-dish="'+esc(feat.slug||'')+'">';
+  h+='<div class="v26fp">';
+  if(img)h+='<img src="'+img+'" alt="'+esc(feat.title)+'" decoding="async">';
+  h+='<span class="v26fgrad" aria-hidden="true"></span><span class="v26fchip">Il piatto del giorno</span><span class="v26fslot v25slot v25slot-'+key+'">'+esc(feat.slot)+'</span></div>';
+  h+='<div class="v26fb"><small>In evidenza · '+esc(v26DateLabel(date))+'</small><h3>'+esc(feat.title)+'</h3><p>'+esc(feat.detail)+'</p></div></div>';
+  return h;
+}
+function v26MealRowHTML(m,selected,date){
+  if(!m)return '';
+  var key=String(m.slot||'').toLowerCase(),img=v26MealImage(m.t);
+  var h='<div class="v19meal" data-v26-row="1"'+(img?' data-v26-pic="1"':'')+(selected?' data-v26-sel="1"':'')+'>';
+  h+='<span class="v19slot v19s-'+key+'">'+esc(m.slot)+'</span>';
+  if(img)h+='<div class="v26thumb"><img src="'+img+'" alt="'+esc(m.t)+'" loading="lazy" decoding="async"></div>';
+  h+='<div class="v19mtxt"><b>'+esc(m.t)+'</b><small>'+esc(m.d)+'</small></div></div>';
+  return h;
+}
+function v26DietCardHTML(base){
+  var d=window.__v19diet,orig=base||'';
+  if(!orig){if(typeof v19DietCardHTML==='function')orig=v19DietCardHTML();else if(d&&typeof d.card==='function')orig=d.card();}
+  if(!orig)return '';
+  var td=dkey(),k=(typeof CAL!=='undefined'&&CAL&&CAL.sel)?CAL.sel:td,shown=k>=V26_START?k:V26_START;
+  var day=v26DietDay(shown);if(!day||!day.meals)return orig;
+  var slot=(V26.focusDate===shown&&V26.focusSlot)?V26.focusSlot:'Pranzo';
+  var feat=v26Featured(shown,slot);
+  var hero=v26FeatureHTML(shown,slot,feat);
+  var i=orig.indexOf('<div class="v19tagrow">');
+  if(i>=0&&hero)orig=orig.slice(0,i)+hero+orig.slice(i);
+  var idx=0;
+  orig=orig.replace(/<div class="v19meal">[\s\S]*?<\/div><\/div>/g,function(row){
+    var m=day.meals[idx];idx++;
+    if(!m)return row;
+    return v26MealRowHTML(m,!!(feat&&m.slot===feat.slot),shown);
+  });
+  return orig;
+}
+var _v26Rec=recCard;
+recCard=function(){
+  var old=_v26Rec(),i=old.indexOf('<section class="card v19diet" data-v19="diet">');
+  if(i<0)return old;
+  var j=old.indexOf('</section>',i);if(j<0)return old;j+=10;
+  var orig=old.slice(i,j),neu=v26DietCardHTML(orig);
+  return i===0?neu+old.slice(j):old.slice(0,i)+neu+old.slice(j);
+};
+function v26NextMealHTML(){
+  var v=window.__v25,m=v&&typeof v.nextMeal==='function'?v.nextMeal():null;if(!m)return '';
+  var img=v26MealImage(m.title),key=String(m.slot||'').toLowerCase();
+  var h='<section class="card v25meal v26mealcard" data-v25="nextmeal" data-v26="nextmeal">';
+  h+='<button type="button" class="v26mealhit" data-v26-openmeal data-date="'+esc(m.date)+'" data-slot="'+esc(m.slot)+'" aria-label="Apri il piano alimentare e il piatto del giorno: '+esc(m.title)+'">';
+  h+='<div class="v26homepic">';
+  if(img)h+='<img src="'+img+'" alt="'+esc(m.title)+'" loading="eager" decoding="async">';
+  h+='<span class="v26homegrad" aria-hidden="true"></span><span class="v26homebadge"><span class="v25slot v25slot-'+key+'">'+esc(m.slot)+'</span><span>'+esc(m.when)+'</span></span></div>';
+  h+='<div class="v26homebody"><div class="head"><div><h2>Prossimo pasto</h2></div><span class="cnt">'+esc(m.slot)+' · '+esc(m.when)+'</span></div>';
+  h+='<p class="v25mealday">'+esc(m.dayLabel)+' · '+esc(m.tag)+'</p>';
+  h+='<div class="v25mealrow"><span class="v25slot v25slot-'+key+'">'+esc(m.slot)+'</span><div class="v25mealtxt"><b>'+esc(m.title)+'</b><small>'+esc(m.detail)+'</small></div></div>';
+  if(m.preview)h+='<p class="v25mealhint">Anteprima: il piano alimentare parte <b>lunedì 4 gennaio 2027</b>. Da allora qui vedi sempre il pasto che ti spetta.</p>';
+  else h+='<p class="v25mealhint">Dal piano «Ricomposizione 2027» · '+esc(m.dayLabel==='Oggi'||m.dayLabel==='Domani'?m.dayLabel.toLowerCase():m.dayLabel)+' ti spetta questo.</p>';
+  h+='<span class="v26homecta">Apri il piano e il piatto del giorno <b>›</b></span></div></button></section>';
+  return h;
+}
+var _v26ViewHome=viewHome;
+viewHome=function(st){
+  var h=_v26ViewHome(st),card=v26NextMealHTML();if(!card)return h;
+  var re=/<section class="card v25meal"[\s\S]*?<\/section>/;
+  return re.test(h)?h.replace(re,card):h;
+};
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('[data-v26-openmeal]'):null;if(!t)return;
+  if(e.preventDefault)e.preventDefault();v26OpenMeal(t.getAttribute('data-date'),t.getAttribute('data-slot'));
+});
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('[data-act="cday"],[data-act="cprev"],[data-act="cnext"],[data-tab]'):null;
+  if(t){V26.focusDate=null;V26.focusSlot=null}
+},true);
+window.ensureV26=ensureV26;window.v26MealImage=v26MealImage;
+window.__v26=window.__v26||{};
+Object.assign(window.__v26,{meals:V26_MEALS,slug:v26Slug,image:v26MealImage,dietDay:v26DietDay,featured:v26Featured,dietCard:v26DietCardHTML,nextMealHTML:v26NextMealHTML,openMeal:v26OpenMeal,focus:V26});
+ensureV26();render();
+})();
+</script>
+<script id="v26-fitness">
+/* ===== v26: Fisico — il peso diventa un'unica macrosezione richiudibile ===== */
+(function(){
+'use strict';
+function v26WeightMacroHTML(rest){
+  var c=typeof wcur==='function'?wcur():null,t=S.weight&&S.weight.target,s=typeof wStart==='function'?wStart():null,p=typeof wPct==='function'?wPct():0,n=typeof wKeys==='function'?wKeys().length:Object.keys((S.weight&&S.weight.log)||{}).length;
+  var val=c!=null?fkg(c)+' <small>kg</small>':'—';
+  var desc=c!=null?(t!=null?'Obiettivo '+fkg(t)+' kg · '+p+'% del percorso':'Obiettivo da impostare'):'Nessuna pesata ancora';
+  var hint=c!=null?('Peso attuale'+(n?(' · '+n+(n===1?' pesata':' pesate')):'')):'Pesate, andamento, storico e impostazioni';
+  var h='<section class="card v26wmacro" data-v26="weight"><details class="v26wdet" data-v26="weight-details">';
+  h+='<summary><span class="v26wtop"><span class="v26wicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20h14l1.5-11h-17z"/><path d="M9 9a3 3 0 0 1 6 0"/><path d="M12 13v2"/></svg></span><span class="v26wlab"><small>Macrosezione</small><h2>Peso</h2></span><span class="v26wchev" aria-hidden="true">⌄</span></span>';
+  h+='<span class="v26wmeta"><span><b class="v26wbig">'+val+'</b><small class="v26whint">'+esc(hint)+'</small></span><span class="v26wdesc">'+esc(desc)+'</span></span></summary>';
+  h+='<div class="v26wbody">'+rest+'</div></details></section>';
+  return h;
+}
+var _v26ViewPeso=viewPeso;
+viewPeso=function(){
+  var h=_v26ViewPeso();if(h.indexOf('data-v26="weight"')>=0)return h;
+  var m=h.match(/<section class="card v25fit" data-v25="report">[\s\S]*?<\/section>/);if(!m)return h;
+  var report=m[0],rest=h.replace(report,'');
+  return report+v26WeightMacroHTML(rest);
+};
+window.__v26=window.__v26||{};Object.assign(window.__v26,{weightMacro:v26WeightMacroHTML});
+})();
+</script>
+<script id="v26-launch">
+/* ===== v26: animazione di avvio e icona dinamica dal volto dell'avatar ===== */
+(function(){
+'use strict';
+var V26_ICONS=['idle','step_done','almost_goal','level_up','reward_unlocked','bonus','xp_down','bad_day','rest','workout'];
+var V26={iconState:null,iconInit:false,splashDone:false};
+function v26Cap(s){s=String(s||'');return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function v26NowState(){
+  try{if(typeof v9State==='function'&&typeof stats==='function'){var s=v9State(stats());if(V26_ICONS.indexOf(s)>=0)return s}}catch(e){}
+  return 'idle';
+}
+function v26IconHref(state,size){return 'avatar-icons/web/'+state+'-'+size+'.png?v=26'}
+function v26Manifest(state){
+  try{
+    if(typeof fetch!=='function'||typeof Blob==='undefined'||typeof URL==='undefined'||!URL.createObjectURL)return;
+    var link=document.querySelector('link[rel="manifest"]');if(!link)return;
+    fetch('manifest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){
+      m.icons=[{src:v26IconHref(state,256),sizes:'256x256',type:'image/png',purpose:'any'},{src:v26IconHref(state,512),sizes:'512x512',type:'image/png',purpose:'any'},{src:v26IconHref(state,512),sizes:'512x512',type:'image/png',purpose:'maskable'}];
+      var blob=new Blob([JSON.stringify(m)],{type:'application/manifest+json'}),u=URL.createObjectURL(blob);
+      if(link.dataset&&link.dataset.v26Blob&&URL.revokeObjectURL){try{URL.revokeObjectURL(link.dataset.v26Blob)}catch(e){}}
+      link.href=u;if(link.dataset)link.dataset.v26Blob=u;
+    }).catch(function(){});
+  }catch(e){}
+}
+function v26SetIcon(state){
+  if(V26_ICONS.indexOf(state)<0)state='idle';
+  var links=document.querySelectorAll?document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]'):[];
+  for(var i=0;i<links.length;i++){
+    var l=links[i],rel=l.getAttribute?l.getAttribute('rel'):l.rel;
+    l.href=v26IconHref(state,256);if(l.setAttribute)l.setAttribute('sizes','256x256');
+  }
+  var spl=document.getElementById?document.getElementById('v26splimg'):null;
+  if(spl)spl.src=v26IconHref(state,256);
+  var root=document.documentElement;
+  if(root&&root.setAttribute)root.setAttribute('data-avatar-icon',state);
+  if(!V26.iconInit||V26.iconState!==state){V26.iconInit=true;V26.iconState=state;v26Manifest(state)}
+  return state;
+}
+function v26SplashInit(){
+  var el=document.getElementById?v26SplashEl():null;
+  if(!el)return;
+  var reduce=false;try{reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
+  if(reduce&&el.classList)el.classList.add('v26reduce');
+}
+function v26SplashEl(){return document.getElementById?document.getElementById('v26splash'):null}
+function v26DismissSplash(){
+  var el=v26SplashEl();if(!el){V26.splashDone=true;return}
+  if(el.classList)el.classList.add('out');
+  if(typeof setTimeout==='function')setTimeout(function(){
+    try{if(el.parentNode&&el.parentNode.removeChild)el.parentNode.removeChild(el);else if(el.remove)el.remove();else el.hidden=true}catch(e){}
+    V26.splashDone=true;
+  },650);
+}
+var _v26Render=render;
+render=function(){
+  try{if(window.ensureV26)window.ensureV26()}catch(e){}
+  _v26Render();
+  try{v26SetIcon(v26NowState())}catch(e){}
+};
+v26SplashInit();
+var sp=v26SplashEl();
+if(sp&&typeof setTimeout==='function')setTimeout(v26DismissSplash,1550);
+try{v26SetIcon(v26NowState())}catch(e){}
+window.__v26SplashDone=false;
+window.__v26=window.__v26||{};
+Object.assign(window.__v26,{icons:V26_ICONS,state:v26NowState,setIcon:v26SetIcon,iconHref:v26IconHref,dismissSplash:v26DismissSplash,splash:V26,icon:function(){return V26.iconState||'idle'}});
+render();
+})();
 </script>
 </body>
 </html>
