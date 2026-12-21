@@ -360,7 +360,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .v19rules li b{color:var(--ink);font-weight:700}
 .v19chk{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--v17bd);font-size:12px;font-weight:650;color:var(--a)}
 </style>
-<style id="v20-style">
+<style id="v21-style">
 /* ===== v20: piano fisico nel calendario ===== */
 .v20fit{border-color:color-mix(in srgb,var(--a) 30%,var(--v17bd))!important}
 .v20sess{margin:14px 0 4px}
@@ -373,6 +373,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .v20extxt b{display:block;font-size:14.5px;font-weight:700;line-height:1.3;letter-spacing:-.005em}
 .v20extxt small{display:block;margin-top:3px;color:var(--mute);font-size:12px;line-height:1.4}
 .v20extxt small b{display:inline;font-size:inherit;font-weight:700;color:var(--ink);letter-spacing:0}
+.v21goal{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:11px 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--a) 38%,var(--v17bd));background:color-mix(in srgb,var(--a) 8%,transparent);cursor:pointer}
+.v21goal input[type=checkbox]{-webkit-appearance:none;appearance:none;width:36px;height:36px;margin:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--a) 75%,var(--bd));display:grid;place-items:center;flex:none;cursor:pointer;background:color-mix(in srgb,var(--a) 8%,transparent);transition:transform .15s,background .2s,border-color .2s}
+.v21goal input[type=checkbox]:active{transform:scale(.9)}
+.v21goal input[type=checkbox]:checked{background:var(--a);border-color:var(--a)}
+.v21goal input[type=checkbox]:checked::after{content:"";width:9px;height:17px;border:solid #0B1128;border-width:0 2.4px 2.4px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.v21goaltxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v21goaltxt b{font-size:15px;font-weight:750;line-height:1.2;letter-spacing:-.01em}
+.v21goaltxt small{font-size:12px;color:var(--mute);line-height:1.3}
+.v21goal.d{border-color:color-mix(in srgb,var(--a) 55%,var(--v17bd));background:color-mix(in srgb,var(--a) 15%,transparent)}
+.v21goal.d .v21goaltxt small{color:var(--a);font-weight:650}
+.v21goal.lock{cursor:default;border-style:dashed;background:transparent;opacity:.85}
+.v21row .wk{color:var(--a)}
 </style>
 </head>
 <body>
@@ -2541,8 +2553,8 @@ ensureV19();
 render();
 })();
 </script>
-<script id="v20-fitness">
-/* ===== v20: piano fisico Ricomposizione 2027 nel calendario ===== */
+<script id="v21-fitness">
+/* ===== v21: piano fisico Ricomposizione 2027 nel calendario, allenamenti come micro obiettivi con XP ===== */
 (function(){
 'use strict';
 var V20_START='2027-01-04',V20_END='2027-06-30';
@@ -2625,6 +2637,7 @@ function v20FitnessCardHTML(){
   if(ph)h+='<div class="v19tagrow"><span class="v19tag">'+esc('Fase '+ph.num+' · '+ph.name)+'</span></div>';
   h+='<div class="v20sess"><b>'+esc(day.title)+'</b></div>';
   h+='<div class="v20meta"><span class="v20pill">'+day.dur+' min</span><span class="v20pill">'+v20Steps(day.steps)+' passi</span><span class="v20pill">Solo corpo libero</span></div>';
+  h+=v21FitControlHTML(shown,k,started);
   h+=v20ExHTML(day.ex);
   h+=v20RulesHTML();
   if(ph)h+='<p class="v19chk">Fase '+ph.num+' fino a '+esc(fmtDay(ph.end))+' · zero attrezzi</p>';
@@ -2632,6 +2645,56 @@ function v20FitnessCardHTML(){
   h+='</section>';
   return h;
 }
+/* ---- v21: micro obiettivo giornaliero, spunta e XP ---- */
+var V21_XP=10;
+function v21InPlan(k){return k>=V20_START&&k<=V20_END}
+function v21Workout(k){return V20_PLAN[new Date(k+'T12:00:00').getDay()]}
+function v21Done(k){return !!(S.fitLog&&S.fitLog[k]&&v21InPlan(k))}
+function v21Count(){var n=0;if(S.fitLog)Object.keys(S.fitLog).forEach(function(k){if(S.fitLog[k]&&v21InPlan(k))n++});return n}
+function ensureV21(){
+  var changed=false;
+  if(!S.fitLog||typeof S.fitLog!=='object'||Array.isArray(S.fitLog)){S.fitLog={};changed=true}
+  if(!S.v21){S.v21=1;changed=true}
+  S.schemaVersion=Math.max(21,+S.schemaVersion||0);
+  if(changed){try{save()}catch(e){}}
+}
+function v21FitControlHTML(shown,k,started){
+  if(!started||!v21InPlan(shown))return '';
+  var done=v21Done(shown),td=dkey();
+  if(shown>td)return '<div class="v21goal lock"><span class="v21goaltxt"><b>Micro obiettivo del giorno</b><small>Si spunta dal giorno stesso · +'+V21_XP+' XP</small></span></div>';
+  return '<label class="v21goal'+(done?' d':'')+'"><input type="checkbox" data-act="v21fit" data-k="'+shown+'" '+(done?'checked':'')+'><span class="v21goaltxt"><b>'+(done?'Allenamento fatto':'Segna come fatto')+'</b><small>'+(done?'Micro obiettivo completato · +'+V21_XP+' XP':'Micro obiettivo · +'+V21_XP+' XP')+'</small></span></label>';
+}
+function v21RowHTML(k){
+  if(!v21InPlan(k))return '';
+  var w=v21Workout(k),done=v21Done(k),future=k>dkey();
+  return '<label class="st v21row'+(done?' d':'')+'"><input type="checkbox" data-act="v21fit" data-k="'+k+'" '+(done?'checked':'')+(future?' disabled':'')+'><span>'+esc(w.title)+'<small class="wk">micro obiettivo · +'+V21_XP+' XP</small></span></label>';
+}
+var _v21DayRows=dayRows;dayRows=function(k){var h=_v21DayRows(k);var r=v21RowHTML(k);return r?h+r:h};
+var _v21Today=todayItems;todayItems=function(){
+  var arr=_v21Today(),k=dkey();
+  if(v21InPlan(k)&&!arr.some(function(x){return x.kind==='fit'})){
+    var w=v21Workout(k);
+    arr.push({kind:'fit',act:'v21fit',id:k,day:k,t:w.title,sub:'Allenamento · '+w.dur+' min · +'+V21_XP+' XP',done:v21Done(k),ord:250,m:null});
+  }
+  return arr;
+};
+var _v21Score=v5Score;v5Score=function(x,now){if(x&&x.kind==='fit')return x.done?-100:360;return _v21Score(x,now)};
+var _v21Stats=stats;stats=function(){var st=_v21Stats();st.xp+=v21Count()*V21_XP;st.level=Math.floor(st.xp/100)+1;return st};
+var _v21XpMap=xpMap;xpMap=function(){var m=_v21XpMap();if(S.fitLog)Object.keys(S.fitLog).forEach(function(k){if(S.fitLog[k]&&v21InPlan(k))m[k]=(m[k]||0)+V21_XP});return m};
+var _v21AreaXP=areaXP;areaXP=function(id){var xp=_v21AreaXP(id);if(id==='salute')xp+=v21Count()*V21_XP;return xp};
+var _v21Macro=macroFisicoHTML;macroFisicoHTML=function(){
+  var h=_v21Macro(),k=dkey();
+  if(v21InPlan(k)){
+    var done=v21Done(k);
+    var bit=' · allenamento <b>'+(done?'fatto ✓':'da fare')+'</b>';
+    var i=h.indexOf(' · serie tollerante');
+    if(i>0)h=h.slice(0,i)+bit+h.slice(i);
+  }
+  return h;
+};
+document.addEventListener('click',function(e){var zz=e.target&&e.target.closest?e.target.closest('input[data-act="v21fit"]'):null;if(zz&&!(e.target.closest&&e.target.closest('button'))){window.__v17TapInfo={cb:zz,snap:JSON.stringify(S)}}},true);
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.dataset||t.dataset.act!=='v21fit')return;var k=t.dataset.k||dkey();if(!v21InPlan(k))return;ensureV21();if(t.checked){S.fitLog[k]=true}else delete S.fitLog[k];save();render()});
+var _v21Render=render;render=function(){ensureV21();_v21Render()};
 var _v20RecCard=recCard;
 recCard=function(){
   var h=_v20RecCard(),fit=v20FitnessCardHTML();
@@ -2639,6 +2702,7 @@ recCard=function(){
   var i=h.indexOf(marker);
   return i>=0?h.slice(0,i)+fit+h.slice(i):h+fit;
 };
+ensureV21();
 render();
 })();
 </script>
