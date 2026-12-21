@@ -2817,5 +2817,289 @@ ensureV23();render();
 
 })();
 </script>
+
+<style id="v24-style">
+/* ===== v24: microfono sull'avatar e pannello Parla con Bro ===== */
+.v24mic{position:absolute;right:10px;bottom:10px;z-index:8;pointer-events:auto;display:inline-flex;align-items:center;gap:5px;height:48px;padding:0 12px 0 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--a,#ffb199) 65%,#fff 8%);background:linear-gradient(145deg,#ffb199,#ff845e);color:#241019;font:inherit;font-size:12px;font-weight:900;letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.42),0 0 0 5px color-mix(in srgb,var(--a,#ffb199) 17%,transparent);-webkit-tap-highlight-color:transparent;transition:transform .16s ease,filter .16s ease}
+.v24mic:active{transform:scale(.94);filter:brightness(1.08)}
+.v24mic svg{width:21px;height:21px;flex:none}
+.v24mic:after{content:"";position:absolute;inset:-5px;border-radius:999px;border:1px solid color-mix(in srgb,var(--a,#ffb199) 55%,transparent);animation:v24pulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes v24pulse{0%{transform:scale(.94);opacity:.9}70%{transform:scale(1.18);opacity:0}100%{transform:scale(1.18);opacity:0}}
+.v24ovl{position:fixed;inset:0;z-index:7000;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,5,12,.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:0}
+.v24ovl[hidden]{display:none!important}
+.v24sheet{width:min(100%,520px);max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--surf,#191722);color:var(--ink,#fff7ef);border:1px solid var(--bd,rgba(255,255,255,.12));border-bottom:0;border-radius:26px 26px 0 0;box-shadow:0 -24px 70px rgba(0,0,0,.55);font-family:inherit;animation:v24up .24s ease-out}
+@keyframes v24up{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.v24head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px 12px;border-bottom:1px solid var(--bd,rgba(255,255,255,.1));background:linear-gradient(180deg,color-mix(in srgb,var(--a,#ffb199) 12%,transparent),transparent)}
+.v24who{display:flex;align-items:center;gap:10px;min-width:0}
+.v24who img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center top;background:#2a2433;border:1px solid color-mix(in srgb,var(--a,#ffb199) 50%,transparent)}
+.v24who div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v24who strong{font-size:17px;font-weight:850;letter-spacing:-.02em}
+.v24who small{font-size:11px;color:var(--mute,#b8b1c2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v24close{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--bd,rgba(255,255,255,.13));background:rgba(255,255,255,.05);color:var(--ink,#fff);font-size:24px;line-height:1;cursor:pointer}
+.v24msgs{flex:1;min-height:170px;max-height:48dvh;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:9px;-webkit-overflow-scrolling:touch}
+.v24msg{max-width:88%;display:flex;flex-direction:column;gap:2px}
+.v24msg small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute,#b8b1c2);padding:0 8px}
+.v24msg p{margin:0;padding:10px 13px;border-radius:17px;font-size:14px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}
+.v24msg.bro{align-self:flex-start}.v24msg.bro p{background:rgba(255,255,255,.075);border:1px solid var(--bd,rgba(255,255,255,.1));border-bottom-left-radius:6px}
+.v24msg.user{align-self:flex-end;align-items:flex-end}.v24msg.user p{background:linear-gradient(145deg,#ffb199,#ff845e);color:#241019;font-weight:700;border-bottom-right-radius:6px}
+.v24confirm{align-self:flex-start;display:flex;gap:8px;padding:2px 4px 5px}
+.v24confirm button{font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:9px 14px;cursor:pointer;border:1px solid var(--bd,rgba(255,255,255,.15));-webkit-tap-highlight-color:transparent}
+.v24yes{background:var(--a,#ffb199);color:#241019;border-color:transparent!important}
+.v24no{background:transparent;color:var(--ink,#fff)}
+.v24composer{display:flex;align-items:center;gap:7px;padding:10px 12px 8px;border-top:1px solid var(--bd,rgba(255,255,255,.1));background:color-mix(in srgb,var(--surf,#191722) 92%,#000)}
+.v24composer input{flex:1;min-width:0;height:46px;border-radius:15px;border:1px solid var(--bd,rgba(255,255,255,.16));background:rgba(255,255,255,.055);color:var(--ink,#fff);padding:0 12px;font:inherit;font-size:15px;outline:none}
+.v24composer input:focus{border-color:color-mix(in srgb,var(--a,#ffb199) 65%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--a,#ffb199) 14%,transparent)}
+.v24composer button{font:inherit;font-weight:850;border-radius:14px;height:46px;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0}
+.v24send{background:var(--a,#ffb199);color:#241019;padding:0 13px;font-size:13px}
+.v24recbtn{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.075);color:var(--ink,#fff);border:1px solid var(--bd,rgba(255,255,255,.15))!important;padding:0 10px;font-size:12px}
+.v24recbtn svg{width:18px;height:18px;flex:none}
+.v24recbtn.on{background:#ff5d73;color:#fff;border-color:transparent!important;animation:v24rec 1.05s ease-in-out infinite}
+@keyframes v24rec{50%{box-shadow:0 0 0 7px rgba(255,93,115,.22)}}
+.v24foot{margin:0;padding:0 15px calc(11px + env(safe-area-inset-bottom,0px));font-size:10.5px;line-height:1.35;color:var(--mute,#b8b1c2);background:color-mix(in srgb,var(--surf,#191722) 92%,#000)}
+@media(prefers-reduced-motion:reduce){.v24mic:after,.v24sheet,.v24recbtn.on{animation:none}.v24mic{transition:none}}
+@media(max-width:360px){.v24recbtn span{display:none}.v24send{padding:0 10px}.v24composer{gap:5px;padding-left:9px;padding-right:9px}}
+</style>
+<script id="v24-assistant">
+/* ===== v24: Bro voce — scrivi o dettami obiettivi in calendario o la pesata ===== */
+(function(){
+'use strict';
+var V24={open:false,mounted:false,listening:false,rec:null,heard:'',pending:null,msgs:[],support:null};
+var V24_XP=10,V24_REC_XP=5;
+
+function ensureV24(){
+  if(!S.v24){S.v24=1;if(+S.schemaVersion<24)S.schemaVersion=24;try{save()}catch(e){}}
+}
+function v24Num(v){return Math.round(v*10)/10}
+function v24Fmt(v){return String(v24Num(v)).replace('.',',')}
+function v24Pad(n){return String(n).padStart(2,'0')}
+function v24Iso(d){return d.getFullYear()+'-'+v24Pad(d.getMonth()+1)+'-'+v24Pad(d.getDate())}
+function v24AddDays(k,n){var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return v24Iso(d)}
+function v24Today(){return dkey()}
+function v24Cap(s){s=String(s||'').trim();return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function v24DateLong(k){return v24Cap(new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}
+function v24Norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()}
+function v24RestoreCase(s,orig){var map={};String(orig).split(/\s+/).forEach(function(w){var key=v24Norm(w).replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'');if(key&&!map[key])map[key]=w.replace(/^[^A-Za-z0-9]*|[^A-Za-z0-9]*$/g,'')});return String(s).split(' ').map(function(w,i){var raw=map[v24Norm(w)];if(raw)w=raw;if(i===0)w=w.charAt(0).toUpperCase()+w.slice(1);return w}).join(' ')}
+var V24_DAYS={lunedi:1,martedi:2,mercoledi:3,giovedi:4,venerdi:5,sabato:6,domenica:0};
+var V24_DAYN=['domenica','lunedi','martedi','mercoledi','giovedi','venerdi','sabato'];
+var V24_MONTHS={gennaio:0,febbraio:1,marzo:2,aprile:3,maggio:4,giugno:5,luglio:6,agosto:7,settembre:8,ottobre:9,novembre:10,dicembre:11};
+function v24DaysLabel(days){
+  if(!days||!days.length)return '';
+  if(days.length===7)return 'ogni giorno';
+  var mn=['dom','lun','mar','mer','gio','ven','sab'];
+  return 'ogni '+[1,2,3,4,5,6,0].filter(function(n){return days.indexOf(n)>=0}).map(function(n){return mn[n]}).join(', ');
+}
+function v24ParseWeight(norm){
+  var m=norm.match(/\b(\d{2,3}(?:[.,]\d{1,2})?)\b/);
+  if(!m)return null;
+  var v=parseFloat(m[1].replace(',','.'));
+  if(!isFinite(v))return null;
+  return v24Num(v);
+}
+function v24Parse(raw){
+  var orig=String(raw||'').trim(),norm=v24Norm(orig);
+  if(!norm)return {ok:false,message:'Scrivimi o dettami qualcosa, bro.'};
+  var tk=v24Today();
+  var future=/\b(domani|dopodomani|dopo domani|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(norm);
+  var weightWord=/\b(peso|pesata|pesato|pesarmi|bilancia)\b/.test(norm);
+  var addWord=/\b(aggiungi|aggiungimi|aggiungere|ricordami|ricorda|metti|mettimi|inserisci|segna|segnalo|salva|devo|voglio|obiettivo|obiettivi|to-?do|impegno|cosa da fare)\b/.test(norm);
+  if(/\b(obiettivo|obiettivi|aggiungi|ricordami|metti|inserisci|segna|devo|voglio)\b/.test(norm)&&/\bpeso\b/.test(norm)&&/\b(kg|chili|chilo|perdere|dimagrire|arrivare|target|obiettivo)\b/.test(norm)&&!/\b(mi sono pesato|mi sono pesata|pesata di oggi|registra il peso|segna il peso)\b/.test(norm))weightWord=false;
+  var kgOnly=/\b\d{2,3}(?:[.,]\d{1,2})?\s*(kg|chili|chilo)\b/.test(norm)&&!addWord;
+  if((weightWord||kgOnly)&&/\d/.test(norm)){
+    if(/\b(domani|dopodomani|dopo domani|ieri|prossim[oa])\b/.test(norm))return {ok:false,message:'La pesata la posso salvare solo per oggi: se è di un altro giorno, correggila da Peso › Storico pesate.'};
+    var v=v24ParseWeight(norm);
+    if(v==null||v<25||v>300)return {ok:false,message:'Quel peso non mi torna, bro. Scrivilo in kg, per esempio «peso 82,4» (tra 25 e 300).'};
+    return {ok:true,action:{kind:'weight',value:v,date:tk}};
+  }
+  var recurring=false,days=null;
+  if(/\b(ogni giorno|ogni sera|ogni mattina|tutti i giorni|quotidianamente|ogni settimana)\b/.test(norm)){
+    recurring=true;days=[0,1,2,3,4,5,6];
+  }else if(/\bogni\s+/.test(norm)){
+    var ds=[],mm;for(var dn in V24_DAYS){if(new RegExp('\\b'+dn+'\\b').test(norm)&&ds.indexOf(V24_DAYS[dn])<0)ds.push(V24_DAYS[dn])}
+    if(ds.length){recurring=true;days=[1,2,3,4,5,6,0].filter(function(n){return ds.indexOf(n)>=0})}
+    else if(/\b(settimana|mese|anno|volta)\b/.test(norm))return {ok:false,message:'Per ora capisco «ogni giorno» oppure «ogni lunedì e giovedì». Prova così, bro.'};
+  }
+  var date=tk,dateExplicit=false;
+  if(!recurring){
+    var dd=null,label='';
+    if(/\bdopodomani\b|\bdopo domani\b/.test(norm)){dd=v24AddDays(tk,2);dateExplicit=true;label='dopodomani'}
+    else if(/\bdomani\b/.test(norm)){dd=v24AddDays(tk,1);dateExplicit=true;label='domani'}
+    else if(/\boggi\b|\bstasera\b|\bstamattina\b/.test(norm)){dd=tk;dateExplicit=true;label='oggi'}
+    else{
+      var wm=norm.match(/\b(prossim[oa]\s+)?(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/);
+      if(wm){var target=V24_DAYS[wm[2]],cur=new Date(tk+'T12:00:00').getDay(),delta=(target-cur+7)%7;if(delta===0)delta=7;if(/^questo\s/.test(wm[0]))delta=0;dd=v24AddDays(tk,delta);dateExplicit=true}
+      else{
+        var dm=norm.match(/\b(?:il\s+)?(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/);
+        if(dm){var day=+dm[1],mo=V24_MONTHS[dm[2]],y=new Date(tk+'T12:00:00').getFullYear(),cand=new Date(y,mo,day,12);if(cand.getMonth()!==mo||cand.getDate()!==day)return {ok:false,message:'Quella data non esiste, bro. Controlla il giorno.'};if(v24Iso(cand)<tk)cand=new Date(y+1,mo,day,12);dd=v24Iso(cand);dateExplicit=true}
+        else{
+          var nm=norm.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+          if(nm){var d2=+nm[1],m2=+nm[2],y2=nm[3]?(+nm[3]<100?2000+(+nm[3]):+nm[3]):new Date(tk+'T12:00:00').getFullYear(),c2=new Date(y2,m2-1,d2,12);if(c2.getMonth()!==m2-1||c2.getDate()!==d2)return {ok:false,message:'Quella data non esiste, bro. Controlla il giorno.'};if(!nm[3]&&v24Iso(c2)<tk)c2=new Date(y2+1,m2-1,d2,12);dd=v24Iso(c2);dateExplicit=true}
+        }
+      }
+    }
+    if(dd)date=dd;
+  }
+  var hour=null;
+  if(/\bmezzogiorno\b/.test(norm))hour='12:00';
+  else if(/\bmezzanotte\b/.test(norm))hour='00:00';
+  else{
+    var tm=norm.match(/\b(?:alle|verso le|per le|ore)\s*(\d{1,2})(?:[:.,](\d{2}))?(?:\s*(?:di\s+)?(sera|mattina|pomeriggio|notte))?/);
+    if(tm){var h=+tm[1],mi=tm[2]||'00',part=tm[3];if(part&&h<12&&['sera','pomeriggio','notte'].indexOf(part)>=0)h+=12;if(h>23||+mi>59)return {ok:false,message:'Quell’orario non esiste, bro. Usa per esempio «alle 18:30».'};hour=v24Pad(h)+':'+mi}
+    else{var tm2=norm.match(/\b(\d{1,2}):(\d{2})\b/);if(tm2){if(+tm2[1]>23||+tm2[2]>59)return {ok:false,message:'Quell’orario non esiste, bro. Usa per esempio «alle 18:30».'};hour=v24Pad(+tm2[1])+':'+tm2[2]}}
+  }
+  var question=/\?$/.test(orig)||/^(che|cosa|come|quando|dove|chi|perche|quale|quanto)\b/.test(norm);
+  if(!addWord&&!recurring&&!dateExplicit){return {ok:false,message:'Non ho capito, bro. Prova con: «aggiungi palestra domani alle 18», «leggere 20 minuti ogni giorno» oppure «peso 82,4».'}}
+  if(question&&!addWord)return {ok:false,message:'Le domande le lasciamo a ChatGPT, ahò. Io so aggiungere obiettivi e segnare la pesata: dimmi cosa devo fare.'};
+  if(/^(ehi\s+|ciao\s+|bro[\s,!]+|per favore\s+)*(aggiungi(?:mi)?|aggiungere|ricordami|ricorda(?:mi)?|metti(?:mi)?|inserisci|segna(?:lo)?|salva|devo|voglio|obiettivo|obiettivi|impegno|to-?do)$/.test(norm))return {ok:false,message:'Ok, ma cosa devo aggiungere? Dimmi per esempio «aggiungi palestra domani alle 18».'};
+  var s=norm;
+  s=s.replace(/^(ehi\s+|ciao\s+|bro[\s,!]+|per favore\s+|dai\s+|su\s+)+/,'');
+  s=s.replace(/^((aggiungi(?:mi)?|aggiungere|ricordami|ricorda(?:mi)?|metti(?:mi)?|inserisci|segna(?:lo)?|salva|devo|voglio|obiettivo|obiettivi|impegno|to-?do)\s+)+/,'');
+  s=s.replace(/^(di\s+|che\s+|a\s+)/,'');
+  s=s.replace(/\bin calendario\b/g,' ');
+  s=s.replace(/\bogni (giorno|sera|mattina|settimana)\b/g,' ').replace(/\btutti i giorni\b/g,' ').replace(/\bquotidianamente\b/g,' ');
+  s=s.replace(/\bogni\s+(?:(?:lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)(?:\s*(?:,|e|ed|il)?\s*)?)+/g,' ');
+  s=s.replace(/\b(oggi|domani|dopodomani|dopo domani|stasera|stamattina|prossimo|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/g,' ');
+  s=s.replace(/\b(?:il\s+)?\d{1,2}\s+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/g,' ');
+  s=s.replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g,' ');
+  s=s.replace(/\b(?:alle|verso le|per le|ore)\s*\d{1,2}(?:[:.,]\d{2})?(?:\s*(?:di\s+)?(?:sera|mattina|pomeriggio|notte))?\b/g,' ');
+  s=s.replace(/\b\d{1,2}:\d{2}\b/g,' ').replace(/\b(mezzogiorno|mezzanotte)\b/g,' ');
+  s=s.replace(/\b(sera|mattina|pomeriggio|notte)\b/g,' ');
+  s=s.replace(/^\s*(di|per|da|a|il|la|lo|le|i|gli)\s+/,'');
+  s=s.replace(/\s+(di|per|da|a|il|in|alle|ore)\s*$/,'');
+  s=s.replace(/\s+/g,' ').replace(/^[\s:,\-–—]+|[\s:,\-–—]+$/g,'').trim();
+  if(!s||s.length<2)return {ok:false,message:'Ok, ma cosa devo aggiungere? Dimmi per esempio «aggiungi palestra domani alle 18».'};
+  if(s.length>80)s=s.slice(0,80).trim();
+  var title=v24RestoreCase(s,orig);
+  if(recurring)return {ok:true,action:{kind:'rec',title:title,hour:hour||'',days:days,from:tk}};
+  return {ok:true,action:{kind:'task',title:title,date:date,hour:hour||'',area:v24Area(title)}};
+}
+function v24Area(title){
+  var s=v24Norm(title);
+  if(/\b(palestra|allenamento|allenarmi|corsa|correre|corpo|flessioni|addominali|plank|basket|nuoto|bici|pesi|sport|stretching|passi|camminata|dieta|verdura|proteine|acqua)\b/.test(s))return 'salute';
+  if(/\b(amici|famiglia|mamma|papa|fratello|sorella|ragazza|ragazzo|coppia|uscire|aperitivo|cena con|chiamare|telefonare|compleanno|regalo|invito|networking)\b/.test(s))return 'relazioni';
+  return 'progetti';
+}
+function v24ConfirmText(a){
+  if(!a)return '';
+  if(a.kind==='weight'){
+    var had=S.weight&&S.weight.log&&S.weight.log[a.date]!=null;
+    return 'Peso di oggi: '+v24Fmt(a.value)+' kg. '+(had?'Sostituisco la pesata di oggi?':'Salvo la pesata?')+' Vale +5 XP.';
+  }
+  if(a.kind==='rec')return 'Ricorrente: «'+a.title+'» '+v24DaysLabel(a.days)+(a.hour?' alle '+a.hour:'')+'. La metto in calendario e vale +5 XP a volta. Confermi?';
+  return 'Obiettivo per '+v24DateLong(a.date)+(a.hour?' alle '+a.hour:'')+': «'+a.title+'». Lo metto in calendario e vale +10 XP quando lo spunti. Confermi?';
+}
+function v24Apply(a){
+  ensureV24();
+  if(!a)return {ok:false,message:'Niente da salvare, bro.'};
+  if(a.kind==='weight'){
+    var w=S.weight||(S.weight={log:{},start:null,target:null,by:'2027-12-31',from:null});w.log=w.log||{};
+    var had=w.log[a.date]!=null;w.log[a.date]=a.value;if(w.start==null)w.start=a.value;if(!w.from)w.from=a.date;
+    save();render();
+    return {ok:true,message:had?'Pesata di oggi aggiornata: '+v24Fmt(a.value)+' kg.':'Pesata di '+v24Fmt(a.value)+' kg salvata. +5 XP, bel colpo bro.'};
+  }
+  if(a.kind==='rec'){
+    S.rec.push({id:uid4(),t:a.title,h:a.hour||'',days:a.days,from:a.from||v24Today(),v24:1});
+    save();v5Snapshot(true);render();
+    return {ok:true,message:'Fatto: «'+a.title+'» '+v24DaysLabel(a.days)+(a.hour?' alle '+a.hour:'')+' è tra le ricorrenti. +5 XP a volta.'};
+  }
+  if(a.kind==='task'){
+    S.events.push({id:uid4(),d:a.date,h:a.hour||'',t:a.title,v24:1,area:a.area||v24Area(a.title)});
+    save();v5Snapshot(true);render();
+    return {ok:true,message:'Fatto: «'+a.title+'» è in calendario il '+v24DateLong(a.date).toLowerCase()+(a.hour?' alle '+a.hour:'')+'. Spuntalo e sono +10 XP.'};
+  }
+  return {ok:false,message:'Non so salvare questo, bro.'};
+}
+function v24ChatInit(){if(!V24.msgs.length)V24.msgs.push({who:'bro',text:'Yo, sono Bro. Scrivimi o dettami quello che ti serve: «aggiungi palestra domani alle 18», «leggere 20 minuti ogni giorno», «peso 82,4». Ti mostro come lo salvo e tu confermi.'});}
+function v24Add(who,text,confirm){V24.msgs.push({who:who,text:text,confirm:!!confirm});if(V24.msgs.length>40)V24.msgs.shift()}
+var V24_MIC_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v6a3.5 3.5 0 0 0 3.5 3.5Z" fill="currentColor"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21m-3.5 0h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function v24MicButton(){return '<button type="button" class="v24mic" data-act="v24mic" aria-label="Parla con Bro: detti o scrivi un obiettivo o la pesata" title="Parla con Bro">'+V24_MIC_SVG+'<span class="v24mlab">Bro</span></button>'}
+var _v24Hero=v9HeroHTML;
+v9HeroHTML=function(st){var h=_v24Hero(st),tag='<div class="v9stage v10stage">';return h.indexOf(tag)>=0?h.replace(tag,tag+v24MicButton()):h.replace('</div><h1 class="v9word">',v24MicButton()+'</div><h1 class="v9word">')};
+function v24MsgsHTML(){
+  return V24.msgs.map(function(m){
+    var h='<div class="v24msg '+m.who+'"><small>'+(m.who==='user'?'Tu':'Bro')+'</small><p>'+esc(m.text)+'</p></div>';
+    if(m.confirm&&V24.pending)h+='<div class="v24confirm"><button type="button" class="v24yes" data-act="v24yes">Sì, salva</button><button type="button" class="v24no" data-act="v24no">Annulla</button></div>';
+    return h;
+  }).join('');
+}
+function v24PanelHTML(){
+  return '<div class="v24ovl" id="v24ovl" hidden><section class="v24sheet" role="dialog" aria-modal="true" aria-label="Parla con Bro"><div class="v24head"><div class="v24who"><img src="avatar/idle.webp?v=9" alt="" width="42" height="42"><div><strong>Parla con Bro</strong><small id="v24state">Scrivi o premi il micro</small></div></div><button type="button" class="v24close" data-act="v24close" aria-label="Chiudi">×</button></div><div class="v24msgs" id="v24msgs" aria-live="polite"></div><div class="v24composer"><input type="text" id="v24text" maxlength="220" autocomplete="off" enterkeyhint="send" placeholder="Scrivi qui… es. leggere 20 minuti domani" aria-label="Messaggio per Bro"><button type="button" class="v24send" data-act="v24send">Invia</button><button type="button" class="v24recbtn" id="v24recbtn" data-act="v24listen" aria-label="Detta a Bro">'+V24_MIC_SVG+'<span>Detta</span></button></div><p class="v24foot">Locale e gratuito: resta sul tuo dispositivo. Bro capisce comandi come «aggiungi…», «ricordami di…», «ogni giorno…», «peso 82,4».</p></section></div>';
+}
+function v24EnsureDOM(){
+  if(V24.mounted)return true;
+  if(typeof document==='undefined'||!document.body||typeof document.body.insertAdjacentHTML!=='function')return false;
+  document.body.insertAdjacentHTML('beforeend',v24PanelHTML());V24.mounted=true;return true;
+}
+function v24Paint(){
+  if(!V24.mounted)return;
+  var box=document.getElementById('v24ovl');if(!box)return;box.hidden=!V24.open;
+  if(!V24.open)return;
+  var msgs=document.getElementById('v24msgs');if(msgs){msgs.innerHTML=v24MsgsHTML();try{msgs.scrollTop=msgs.scrollHeight}catch(e){}}
+  var st=document.getElementById('v24state');if(st)st.textContent=V24.listening?'Ti ascolto…':'Scrivi o premi il micro';
+  var rb=document.getElementById('v24recbtn');if(rb){if(V24.listening)rb.classList.add('on');else rb.classList.remove('on')}
+}
+function v24Open(autoListen){
+  v24EnsureDOM();v24ChatInit();V24.open=true;v24Paint();
+  if(typeof setTimeout==='function')setTimeout(function(){if(!V24.listening){var inp=document.getElementById('v24text');if(inp&&inp.focus)try{inp.focus()}catch(e){}}},80);
+  if(autoListen)v24Listen();
+  return V24;
+}
+function v24Close(){if(V24.listening&&V24.rec){try{V24.rec.stop()}catch(e){}}V24.listening=false;V24.open=false;v24Paint()}
+function v24Listen(){
+  v24EnsureDOM();v24ChatInit();V24.open=true;v24Paint();
+  var SR=(typeof window!=='undefined')&&(window.SpeechRecognition||window.webkitSpeechRecognition);
+  if(!SR){V24.support=false;v24Add('bro','Qui il microfono diretto non è disponibile, bro. Scrivi nel campo qui sotto: sul telefono puoi anche usare il microfono della tastiera. Non perdo niente.');v24Paint();var i=document.getElementById('v24text');if(i&&i.focus)try{i.focus()}catch(e){}return false}
+  V24.support=true;
+  try{
+    if(!V24.rec){
+      var r=new SR();r.lang='it-IT';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+      r.onresult=function(ev){var txt='';for(var i=0;i<ev.results.length;i++)txt+=ev.results[i][0].transcript+' ';txt=txt.trim();V24.heard=txt;var inp=document.getElementById('v24text');if(inp)inp.value=txt};
+      r.onerror=function(ev){V24.listening=false;var msg='Non ho sentito bene, bro. Riprova o scrivimi.';if(ev&&ev.error==='not-allowed')msg='Microfono non autorizzato: consentilo nelle impostazioni del browser oppure scrivimi pure.';else if(ev&&ev.error==='no-speech')msg='Non ho sentito niente, bro. Riprova o scrivimi.';else if(ev&&ev.error==='audio-capture')msg='Non trovo il microfono, bro. Scrivi pure qui sotto.';v24Add('bro',msg);v24Paint()};
+      r.onend=function(){V24.listening=false;var heard=V24.heard;V24.heard='';if(heard&&V24.open){v24Submit(heard)}else v24Paint()};
+      V24.rec=r;
+    }
+    V24.heard='';V24.rec.start();V24.listening=true;v24Paint();return true;
+  }catch(err){V24.listening=false;v24Add('bro','Il microfono è già occupato, bro. Riprova tra un secondo o scrivimi.');v24Paint();return false}
+}
+function v24Submit(text){
+  var inp=document.getElementById('v24text'),raw=(text!==undefined?String(text):String((inp&&inp.value)||'')).trim();
+  if(!raw)return null;
+  if(V24.listening&&V24.rec){try{V24.rec.stop()}catch(e){}}
+  v24Add('user',raw);if(inp)inp.value='';
+  var p=v24Parse(raw);
+  if(p.ok){V24.pending=p.action;v24Add('bro',v24ConfirmText(p.action),true)}else{V24.pending=null;v24Add('bro',p.message)}
+  v24Paint();return p;
+}
+function v24Answer(yes){
+  if(!V24.pending)return null;
+  var p=V24.pending;V24.pending=null;
+  if(!yes){v24Add('bro','Ok, lascio stare. Non ho salvato niente, bro.');v24Paint();return {ok:false,cancelled:true}}
+  v24Add('user','Sì, salva');var res=v24Apply(p);v24Add('bro',res.message);v24Paint();return res;
+}
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;var act=t.dataset.act;
+  if(act==='v24mic'){e.preventDefault();v24Open(true);return}
+  if(act==='v24close'){e.preventDefault();v24Close();return}
+  if(act==='v24send'){e.preventDefault();v24Submit();return}
+  if(act==='v24listen'){e.preventDefault();if(V24.listening){if(V24.rec)try{V24.rec.stop()}catch(err){}V24.listening=false;v24Paint()}else v24Listen();return}
+  if(act==='v24yes'){e.preventDefault();v24Answer(true);return}
+  if(act==='v24no'){e.preventDefault();v24Answer(false);return}
+  if(act==='etog'&&t.dataset&&t.dataset.e!=null){var ev=S.events.find(function(x){return String(x.id)===String(t.dataset.e)});if(ev&&ev.v24){if(ev.x)ev.xd=dkey();else delete ev.xd;save();render()}}
+});
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.id==='v24ovl')v24Close()});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='v24text'){e.preventDefault();v24Submit()}else if(e.key==='Escape'&&V24.open)v24Close()});
+var _v24Stats=stats;stats=function(){var st=_v24Stats();var add=v24DoneCount()*V24_XP;if(add){st.xp+=add;st.level=Math.floor(st.xp/100)+1}return st};
+function v24DoneCount(){return (S.events||[]).filter(function(e){return e&&e.v24&&e.x}).length}
+var _v24Xp=xpMap;xpMap=function(){var m=_v24Xp();(S.events||[]).forEach(function(e){if(e&&e.v24&&e.x&&((e.xd||e.d))){var k=e.xd||e.d;m[k]=(m[k]||0)+V24_XP}});return m};
+var _v24Area=areaXP;areaXP=function(id){var xp=_v24Area(id);(S.events||[]).forEach(function(e){if(e&&e.v24&&e.x&&(e.area||v24Area(e.t))===id)xp+=V24_XP});return xp};
+if(typeof weekStats==='function'){
+  var _v24Week=weekStats;weekStats=function(wk){var w=_v24Week(wk),eset=new Set(w.elapsed||[]);(S.events||[]).forEach(function(e){if(e&&e.v24&&e.x&&eset.has(e.xd||e.d)){var ar=e.area||v24Area(e.t);w.areaXp[ar]=(w.areaXp[ar]||0)+V24_XP}});return w};
+}
+var _v24EvRow=evRow;evRow=function(e){var h=_v24EvRow(e);if(e&&e.v24){var old='<span>'+esc(e.t)+'</span>';if(h.indexOf(old)>=0)h=h.replace(old,'<span>'+esc(e.t)+'<small class="wk">obiettivo · +'+V24_XP+' XP</small></span>')}return h};
+var _v24Render=render;render=function(){ensureV24();_v24Render();if(V24.open)v24Paint()};
+if(typeof window!=='undefined')window.__v24={state:V24,parse:v24Parse,apply:v24Apply,confirmText:v24ConfirmText,panelHTML:v24PanelHTML,micButton:v24MicButton,open:v24Open,close:v24Close,listen:v24Listen,submit:v24Submit,answer:v24Answer,paint:v24Paint,msgsHTML:v24MsgsHTML,doneCount:v24DoneCount};
+ensureV24();render();
+})();
+
+</script>
 </body>
 </html>
