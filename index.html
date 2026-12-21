@@ -398,6 +398,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .v23empty{margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--a) 8%,transparent);color:var(--mute);font-size:12.5px;line-height:1.45}
 .v23empty b{color:var(--ink)}
 </style>
+<style id="v27-style">
+/* ===== v27: orario di lavoro ricorrente, alimentatore e allenamenti serali ===== */
+.v27work{padding:9px 10px;margin:2px 0;border-radius:16px;border:1px solid color-mix(in srgb,var(--a,#ffb199) 24%,var(--bd,rgba(255,255,255,.12)));background:color-mix(in srgb,var(--a,#ffb199) 6%,var(--surf,#191722))}
+.v27range{min-width:94px;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.v27wtxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.v27wtxt b{display:block;font-size:14.5px;line-height:1.25;color:var(--ink,#fff7ef);letter-spacing:-.01em}
+.v27wtxt small{display:block;margin:0;font-size:11.5px;line-height:1.3;color:var(--mute,#b8b1c2);font-weight:600}
+.cd u.v27wk{background:#77AEFF}
+.cd.sel u.v27wk{background:#0A1224}
+.v20pill.v27fitwhen{color:#231a05;background:linear-gradient(135deg,#FFE08A,#FFD36E);border-color:transparent;font-weight:850}
+.v27ftime{font-variant-numeric:tabular-nums;white-space:nowrap}
+.v21row .v27ftime{min-width:42px}
+@media(max-width:360px){.v27range{min-width:84px;font-size:10.5px}.v27wtxt b{font-size:13.5px}.v27wtxt small{font-size:10.5px}}
+</style>
 </head>
 <body>
 <div id="v26splash" class="v26splash" role="status" aria-label="Avvio de Il mio 2027">
@@ -656,7 +670,7 @@ function rinnoviHTML(){
 function viewCal(){
   const y=CAL.y,m=CAL.m,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),td=dkey();
   let cells="";for(let i=0;i<off;i++)cells+="<span></span>";
-  for(let d=1;d<=dim;d++){const k=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=S.events.some(e=>e.d===k),all=(S.log[k]||{})._all;cells+=`<button class="cd ${k===td?"today":""} ${k===CAL.sel?"sel":""}" data-act="cday" data-k="${k}"><span>${d}</span><i>${n?"<u></u>":""}${all?'<u class="a"></u>':""}${subOn(k).length?'<u class="r"></u>':""}</i></button>`}
+  for(let d=1;d<=dim;d++){const k=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=S.events.some(e=>e.d===k),all=(S.log[k]||{})._all,wk=typeof window.v27HasWork==="function"&&window.v27HasWork(k);cells+=`<button class="cd ${k===td?"today":""} ${k===CAL.sel?"sel":""}" data-act="cday" data-k="${k}"><span>${d}</span><i>${n?"<u></u>":""}${wk?'<u class="v27wk"></u>':""}${all?'<u class="a"></u>':""}${subOn(k).length?'<u class="r"></u>':""}</i></button>`}
   const L=evOf(CAL.sel),lg=S.log[CAL.sel]||{},dn=S.daily.filter(x=>lg[x.id]).length,sel=new Date(CAL.sel+"T12:00:00"),we=[0,6].includes(sel.getDay());
   return `<div class="calh"><button class="back" data-act="cprev" aria-label="Mese precedente">‹</button><strong>${cap(MESI[m])} ${y}</strong><button class="back" data-act="cnext" aria-label="Mese successivo">›</button></div>
   <div class="cal">${["L","M","M","G","V","S","D"].map(x=>`<span class="wd">${x}</span>`).join("")}${cells}</div>
@@ -700,7 +714,7 @@ function viewXp(st){
 }
 function recOn(r,k){return k>=r.from&&r.days.includes(new Date(k+"T12:00:00").getDay())}
 function recRow(r,k){const dn=(S.recLog[k]||{})[r.id];return `<label class="st ${dn?"d":""}"><input type="checkbox" data-act="rtog" data-r="${r.id}" data-k="${k}" ${dn?"checked":""} ${k>dkey()?"disabled":""}>${r.h?`<small class="tm">${r.h}</small>`:""}<span>${esc(r.t)}<small class="wk">ricorrente, +5 XP</small></span></label>`}
-function dayRows(k){const it=evOf(k).map(e=>({h:e.h||"",x:evRow(e)}));subOn(k).forEach(s=>it.push({h:"00:00",x:`<div class="st"><span>Rinnovo ${esc(s.n)}${s.a!=null?" · "+eur(s.a):""}</span></div>`}));S.rec.filter(r=>recOn(r,k)).forEach(r=>it.push({h:r.h||"",x:recRow(r,k)}));it.sort((a,b)=>(a.h||"99:99")<(b.h||"99:99")?-1:1);return it.map(i=>i.x).join("")}
+function dayRows(k){const it=evOf(k).map(e=>({h:e.h||"",x:evRow(e)}));subOn(k).forEach(s=>it.push({h:"00:00",x:`<div class="st"><span>Rinnovo ${esc(s.n)}${s.a!=null?" · "+eur(s.a):""}</span></div>`}));S.rec.filter(r=>recOn(r,k)).forEach(r=>it.push({h:r.h||"",x:recRow(r,k)}));if(typeof window.v27WorkList==="function")window.v27WorkList(k).forEach(w=>it.push({h:w.h||"",x:window.v27WorkRow(w)}));it.sort((a,b)=>(a.h||"99:99")<(b.h||"99:99")?-1:1);return it.map(i=>i.x).join("")}
 function dayNames(ds){return [1,2,3,4,5,6,0].filter(n=>ds.includes(n)).map(n=>["Dom","Lun","Mar","Mer","Gio","Ven","Sab"][n]).join(" ")}
 function recCard(){
   return `<section class="card"><div class="head"><div><h2>Ricorrenti</h2></div></div>${S.rec.length?S.rec.map(r=>`<div class="st"><span>${esc(r.t)}<small class="wk">${r.h?r.h+", ":""}${dayNames(r.days)}</small></span><button class="x" data-act="rdel" data-r="${r.id}" aria-label="Elimina">×</button></div>`).join(""):`<div class="empty small">Nessuna ricorrenza. Prova con «Palestra» il lun, mer e ven.</div>`}<div class="mini"><input type="text" placeholder="Nuova ricorrente…" maxlength="70" id="nrt"><input type="time" id="nrh" aria-label="Ora"></div><div class="dchips">${[1,2,3,4,5,6,0].map((n,i)=>`<label class="dc"><input type="checkbox" value="${n}"><span>${"LMMGVSD"[i]}</span></label>`).join("")}</div><button class="btn wbtn" data-act="radd">Aggiungi ricorrente, +5 XP a volta</button></section>`;
@@ -2589,7 +2603,7 @@ var V20_RULES=[
   {k:'Settimane 1-4 (4 gen - 31 gen):',v:'impara la tecnica e il controllo; fermati a 2 ripetizioni dal cedimento.'},
   {k:'Settimane 5-12 (1 feb - 28 mar):',v:'aggiungi +1-2 ripetizioni per serie oppure rallenta la fase di discesa a 3 secondi.'},
   {k:'Settimane 13-21 (29 mar - giugno):',v:'inserisci 1-2 secondi di fermo in basso nei piegamenti/pike push-up o aumenta le serie (da 3 a 4).'},
-  {k:'Passi (NEAT):',v:'7.500-9.000 passi al giorno nei giorni d\'ufficio (martedì-venerdì); da maggio 8.500-10.000.'}
+  {k:'Passi (NEAT):',v:'7.500-9.000 passi al giorno nei giorni d\'ufficio; da maggio 8.500-10.000.'}
 ];
 var V20_PLAN={
   1:{type:'SPORT',title:'Basket + Core leggero',dur:95,steps:7500,ex:[
@@ -2657,7 +2671,7 @@ function v20FitnessCardHTML(){
   }
   if(ph)h+='<div class="v19tagrow"><span class="v19tag">'+esc('Fase '+ph.num+' · '+ph.name)+'</span></div>';
   h+='<div class="v20sess"><b>'+esc(day.title)+'</b></div>';
-  h+='<div class="v20meta"><span class="v20pill">'+day.dur+' min</span><span class="v20pill">'+v20Steps(day.steps)+' passi</span><span class="v20pill">Solo corpo libero</span></div>';
+  h+='<div class="v20meta">'+(typeof window.v27FitPill==='function'?'<span class="v20pill v27fitwhen">'+esc(window.v27FitPill(shown))+'</span>':'')+'<span class="v20pill">'+day.dur+' min</span><span class="v20pill">'+v20Steps(day.steps)+' passi</span><span class="v20pill">Solo corpo libero</span></div>';
   h+=v21FitControlHTML(shown,k,started);
   h+=v20ExHTML(day.ex);
   h+=v20RulesHTML();
@@ -2687,15 +2701,15 @@ function v21FitControlHTML(shown,k,started){
 }
 function v21RowHTML(k){
   if(!v21InPlan(k))return '';
-  var w=v21Workout(k),done=v21Done(k),future=k>dkey();
-  return '<label class="st v21row'+(done?' d':'')+'"><input type="checkbox" data-act="v21fit" data-k="'+k+'" '+(done?'checked':'')+(future?' disabled':'')+'><span>'+esc(w.title)+'<small class="wk">micro obiettivo · +'+V21_XP+' XP</small></span></label>';
+  var w=v21Workout(k),done=v21Done(k),future=k>dkey(),tm=typeof window.v27FitTime==='function'?window.v27FitTime(k):'18:00';
+  return '<label class="st v21row'+(done?' d':'')+'"><input type="checkbox" data-act="v21fit" data-k="'+k+'" '+(done?'checked':'')+(future?' disabled':'')+'><small class="tm v27ftime">'+tm+'</small><span>'+esc(w.title)+'<small class="wk">micro obiettivo · +'+V21_XP+' XP</small></span></label>';
 }
 var _v21DayRows=dayRows;dayRows=function(k){var h=_v21DayRows(k);var r=v21RowHTML(k);return r?h+r:h};
 var _v21Today=todayItems;todayItems=function(){
   var arr=_v21Today(),k=dkey();
   if(v21InPlan(k)&&!arr.some(function(x){return x.kind==='fit'})){
     var w=v21Workout(k);
-    arr.push({kind:'fit',act:'v21fit',id:k,day:k,t:w.title,sub:'Allenamento · '+w.dur+' min · +'+V21_XP+' XP',done:v21Done(k),ord:250,m:null});
+    arr.push({kind:'fit',act:'v21fit',id:k,day:k,t:w.title,sub:'Allenamento · '+w.dur+' min · +'+V21_XP+' XP'+(typeof window.v27FitTime==='function'?' · ore '+window.v27FitTime(k):''),done:v21Done(k),ord:250,m:null});
   }
   return arr;
 };
@@ -2796,7 +2810,7 @@ oggiHTML=function(){
   var rows=items.map(function(x){
     if(x.fit){
       var w=v21Workout(tk),done=v21Done(tk);
-      return '<label class="st v21row v23fixrow'+(done?' d':'')+'"><input type="checkbox" data-act="v21fit" data-k="'+tk+'" '+(done?'checked':'')+'><span><b class="v23ft">'+esc(x.t)+'</b><small class="wk">micro obiettivo fisico · '+w.dur+' min · +'+V21_XP+' XP</small></span></label>';
+      return '<label class="st v21row v23fixrow'+(done?' d':'')+'"><input type="checkbox" data-act="v21fit" data-k="'+tk+'" '+(done?'checked':'')+'><span><b class="v23ft">'+esc(x.t)+'</b><small class="wk">micro obiettivo fisico · '+w.dur+' min · +'+V21_XP+' XP'+(typeof window.v27FitTime==='function'?' · alle '+window.v27FitTime(tk):'')+'</small></span></label>';
     }
     return ED&&ED.daily===x.id?'<div class="st">'+edIn(x.t)+'</div>':'<label class="st '+(L[x.id]?'d':'')+'"><input type="checkbox" data-act="dtog" data-d="'+x.id+'" '+(L[x.id]?'checked':'')+'><span>'+esc(x.t)+'</span><button class="x" data-act="dedit" data-d="'+x.id+'" aria-label="Modifica">✎</button><button class="x" data-act="ddel" data-d="'+x.id+'" aria-label="Elimina">×</button></label>';
   }).join('');
@@ -3249,7 +3263,7 @@ function v25ReportHTML(r){
   var h='<section class="card v25fit" data-v25="report"><div class="head"><div><h2>Report allenamenti</h2></div><span class="cnt">'+cnt+'</span></div>';
   h+='<div class="stats3 v25stats"><div><b>'+r.totalDone+'</b><small>allenamenti</small></div><div><b>'+r.minutes+'</b><small>minuti</small></div><div><b>'+(r.adherence==null?'—':r.adherence+'%')+'</b><small>aderenza</small></div></div>';
   h+='<div class="bar"><i style="width:'+pct+'%"></i></div><p class="sub v25reportsub">'+week+'</p>';
-  if(r.todayWork)h+='<div class="v25today'+(r.todayWork.done?' d':'')+'"><span class="v25tdot"></span><div><small>Oggi</small><b>'+esc(r.todayWork.title)+'</b></div><span class="v25tstat">'+(r.todayWork.done?'fatto ✓':'da fare · '+r.todayWork.dur+' min')+'</span></div>';
+  if(r.todayWork)h+='<div class="v25today'+(r.todayWork.done?' d':'')+'"><span class="v25tdot"></span><div><small>Oggi'+(typeof window.v27FitTime==='function'?' · '+esc(window.v27FitTime(r.tk)):'')+'</small><b>'+esc(r.todayWork.title)+'</b></div><span class="v25tstat">'+(r.todayWork.done?'fatto ✓':'da fare · '+r.todayWork.dur+' min')+'</span></div>';
   h+='<div class="v25week" aria-label="Ultimi 7 giorni di allenamento">'+r.strip.map(function(x){return '<div class="v25wd '+x.state+'"><small>'+esc(x.label)+'</small><b>'+x.day+'</b><i></i></div>'}).join('')+'</div>';
   if(r.totalDone){h+='<div class="v25cats"><span>Forza <b>'+r.cats.Forza+'</b></span><span>Corsa <b>'+r.cats.Corsa+'</b></span><span>Basket <b>'+r.cats.Basket+'</b></span><span>Recupero <b>'+r.cats.Recupero+'</b></span></div>';h+='<div class="v25recent">'+r.recent.map(function(x){return '<div class="v25lastrow"><span>'+esc(x.date)+'</span><b>'+esc(x.title)+'</b><small>'+x.dur+' min</small></div>'}).join('')+'</div>'}
   else h+='<p class="noteok v25fitnote">'+(r.tk<V25_FSTART?'Ancora zero allenamenti: il primo è «Basket + Core leggero» lunedì 4 gennaio.':'Nessun allenamento spuntato finora: quando ne completi uno lo trovi qui.')+'</p>';
@@ -3614,6 +3628,78 @@ try{v26SetIcon(v26NowState())}catch(e){}
 window.__v26SplashDone=false;
 window.__v26=window.__v26||{};
 Object.assign(window.__v26,{icons:V26_ICONS,state:v26NowState,setIcon:v26SetIcon,iconHref:v26IconHref,dismissSplash:v26DismissSplash,splash:V26,icon:function(){return V26.iconState||'idle'}});
+render();
+})();
+</script>
+<script id="v27-schedule">
+/* ===== v27: lavoro quotidiano in calendario, sport dalle 17:30, alimentatore alle 18:15 ===== */
+(function(){
+'use strict';
+var V27_WORK_FROM='2026-12-21';
+var V27_WORK=[
+  {id:'v27-softime-am',t:'Lavoro · Softime',h:'08:30',end:'12:30',place:'Piazza Oberdan 4, Trieste',days:[0,1,2,3,4,5,6],from:V27_WORK_FROM},
+  {id:'v27-softime-pm',t:'Lavoro · Softime',h:'13:30',end:'17:30',place:'Piazza Oberdan 4, Trieste',days:[0,1,2,3,4,5,6],from:V27_WORK_FROM}
+];
+var V27_FIT={
+  1:{h:'18:30',label:'18:30 · dopo il lavoro'},
+  2:{h:'18:00',label:'18:00 · dopo il lavoro'},
+  3:{h:'18:00',label:'18:00 · dopo il lavoro'},
+  4:{h:'18:00',label:'18:00 · dopo il lavoro'},
+  5:{h:'18:00',label:'18:00 · dopo il lavoro'},
+  6:{h:'18:00',label:'18:00 · dopo il lavoro'},
+  0:{h:'18:00',label:'18:00 · dopo il lavoro'}
+};
+function v27CloneWork(){return V27_WORK.map(function(b){return {id:b.id,t:b.t,h:b.h,end:b.end,place:b.place,days:b.days.slice(),from:b.from}})}
+function v27Min(h){if(!/^\d{2}:\d{2}$/.test(String(h||'')))return 0;return Number(h.slice(0,2))*60+Number(h.slice(3,5))}
+function v27IsSportTitle(t){return /\b(basket|palestra|allenamento|workout|forza\s+[abc]|corsa|camminata\s+veloce|nuoto|calcetto|sport|flessioni|addominali|stretching|mobilità|recupero\s+attivo)\b/i.test(String(t||''))}
+function v27SportTime(t){return /basket/i.test(String(t||''))?'18:30':'18:00'}
+function ensureV27(){
+  var ch=false;
+  if(!S.v27){S.v27=1;ch=true}
+  if(+S.schemaVersion<27){S.schemaVersion=27;ch=true}
+  if(!Array.isArray(S.work)||!S.v27work||S.work.length!==2){S.work=v27CloneWork();S.v27work=1;ch=true}
+  [S.events||[],S.rec||[]].forEach(function(arr){
+    arr.forEach(function(x){
+      if(!x)return;
+      if(/alimentatore/i.test(String(x.t||''))&&!x.v27alim){x.h='18:15';x.v27alim=1;ch=true}
+      if(v27IsSportTitle(x.t)&&!x.v27sport){
+        var target=v27SportTime(x.t);
+        if(!x.h||v27Min(x.h)<17*60+30)x.h=target;
+        x.v27sport=1;ch=true;
+      }
+    });
+  });
+  if(ch){try{save()}catch(e){}}
+}
+window.v27WorkList=function(k){
+  if(!S.work||!Array.isArray(S.work))return [];
+  var dow=new Date(k+'T12:00:00').getDay();
+  return S.work.filter(function(b){return k>=b.from&&b.days.indexOf(dow)>=0}).sort(function(a,b){return v27Min(a.h)-v27Min(b.h)});
+};
+window.v27HasWork=function(k){return window.v27WorkList(k).length>0};
+window.v27WorkRow=function(w){
+  return '<div class="st v27work" data-v27="work" data-v27-work="'+esc(w.id)+'"><small class="tm v27range">'+esc(w.h)+'–'+esc(w.end)+'</small><span class="v27wtxt"><b>'+esc(w.t)+'</b><small>'+esc(w.place)+'</small></span></div>';
+};
+window.v27FitSlot=function(k){var d=new Date(k+'T12:00:00').getDay();return V27_FIT[d]||V27_FIT[1]};
+window.v27FitTime=function(k){return window.v27FitSlot(k).h};
+window.v27FitPill=function(k){return window.v27FitSlot(k).label};
+var _v27Today=todayItems;
+todayItems=function(){
+  var arr=_v27Today(),k=dkey();
+  if(typeof window.v27FitTime==='function'){
+    arr.forEach(function(x){if(x&&x.kind==='fit'&&typeof x.sub==='string'&&x.sub.indexOf(' · ore ')<0)x.sub=x.sub+' · ore '+window.v27FitTime(k)});
+  }
+  return arr;
+};
+var _v27Render=render;
+render=function(){
+  try{ensureV27()}catch(e){}
+  _v27Render();
+};
+window.ensureV27=ensureV27;
+window.__v27=window.__v27||{};
+Object.assign(window.__v27,{work:V27_WORK,fit:V27_FIT,workList:window.v27WorkList,hasWork:window.v27HasWork,workRow:window.v27WorkRow,fitSlot:window.v27FitSlot,fitTime:window.v27FitTime,fitPill:window.v27FitPill,min:v27Min,isSportTitle:v27IsSportTitle});
+ensureV27();
 render();
 })();
 </script>
