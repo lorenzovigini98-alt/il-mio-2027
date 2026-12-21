@@ -360,7 +360,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .v19rules li b{color:var(--ink);font-weight:700}
 .v19chk{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--v17bd);font-size:12px;font-weight:650;color:var(--a)}
 </style>
-<style id="v22-style">
+<style id="v23-style">
 /* ===== v20: piano fisico nel calendario ===== */
 .v20fit{border-color:color-mix(in srgb,var(--a) 30%,var(--v17bd))!important}
 .v20sess{margin:14px 0 4px}
@@ -386,35 +386,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .v21goal.lock{cursor:default;border-style:dashed;background:transparent;opacity:.85}
 .v21row .wk{color:var(--a)}
 </style>
-<style id="v22-style-extra">
-.v22micro{border-color:color-mix(in srgb,var(--a) 38%,var(--v17bd))!important}
-.v22lead{margin:6px 0 10px;font-size:13px;line-height:1.45;color:var(--mute)}
-.v22lead b{color:var(--ink)}
-.v22sum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 4px;font-size:12px;color:var(--mute)}
-.v22sum b{color:var(--a);font-weight:800}
-.v22next{margin:8px 0 2px;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--a) 8%,transparent);font-size:12.5px;line-height:1.4}
-.v22wk{border-top:1px solid var(--v17bd)}
-.v22wk summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;cursor:pointer;list-style:none}
-.v22wk summary::-webkit-details-marker{display:none}
-.v22wk summary>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
-.v22wk summary b{font-size:14px;font-weight:750;letter-spacing:-.005em}
-.v22wk summary small{font-size:11.5px;color:var(--mute);line-height:1.3}
-.v22wk summary::after{content:"+";font-size:20px;font-weight:500;color:var(--a);margin-left:2px}
-.v22wk[open] summary::after{content:"−"}
-.v22wcnt{font-size:11.5px;font-weight:750;color:var(--a);margin-left:auto;white-space:nowrap}
-.v22wlist{padding:0 0 6px}
-.v22mrow{align-items:flex-start!important;padding:8px 0!important;gap:10px!important}
-.v22mrow .v22mtxt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.v22mrow .v22mtxt b{font-size:13.5px;font-weight:700;line-height:1.3;letter-spacing:-.005em}
-.v22mrow .v22mtxt small.wk{display:block;font-size:11.5px;line-height:1.3;color:var(--a);margin-top:0}
-.v22mrow input[type=checkbox]{width:28px!important;height:28px!important;margin-top:1px!important}
-.v22mrow.v22lock{opacity:.52;cursor:default}
-.v22mrow.v22lock input[type=checkbox]{cursor:default}
-.v22mrow.d .v22mtxt b{text-decoration:line-through;color:var(--mute)}
-.v22mrow.d .v22mtxt small.wk{color:var(--mute)}
-.v22teaser{border-color:color-mix(in srgb,var(--a) 30%,var(--v17bd))!important}
-.v22xpline{margin:8px 0 12px;font-size:12.5px;color:var(--mute)}
-.v22xpline b{color:var(--a);font-weight:800}
+<style id="v23-style-extra">
+.v23fixrow{padding:11px 12px!important;margin:4px 0 8px;border-radius:18px;border:1px solid color-mix(in srgb,var(--a) 38%,var(--v17bd))!important;background:color-mix(in srgb,var(--a) 8%,transparent)!important;gap:12px!important}
+.v23fixrow input[type=checkbox]{width:34px!important;height:34px!important;border-width:2px!important;border-color:color-mix(in srgb,var(--a) 75%,var(--bd))!important}
+.v23fixrow .v23ft{display:block;font-size:15px;font-weight:750;line-height:1.25;letter-spacing:-.01em}
+.v23fixrow span .wk{display:block;margin-top:3px;color:var(--a);font-size:11.5px;font-weight:650;line-height:1.3}
+.v23fixrow.d{background:color-mix(in srgb,var(--a) 15%,transparent)!important}
+.v23fixrow.d span{text-decoration:none!important}
+.v23fixrow.d .v23ft{text-decoration:line-through;color:var(--mute)}
+.v23fixrow.d span .wk{color:var(--mute)}
+.v23empty{margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--a) 8%,transparent);color:var(--mute);font-size:12.5px;line-height:1.45}
+.v23empty b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2583,7 +2565,7 @@ ensureV19();
 render();
 })();
 </script>
-<script id="v22-fitness">
+<script id="v23-fitness">
 /* ===== v21: piano fisico Ricomposizione 2027 nel calendario, allenamenti come micro obiettivi con XP ===== */
 (function(){
 'use strict';
@@ -2723,7 +2705,7 @@ var _v21Macro=macroFisicoHTML;macroFisicoHTML=function(){
   return h;
 };
 document.addEventListener('click',function(e){var zz=e.target&&e.target.closest?e.target.closest('input[data-act="v21fit"]'):null;if(zz&&!(e.target.closest&&e.target.closest('button'))){window.__v17TapInfo={cb:zz,snap:JSON.stringify(S)}}},true);
-document.addEventListener('change',function(e){var t=e.target;if(!t||!t.dataset||t.dataset.act!=='v21fit')return;var k=t.dataset.k||dkey();if(!v21InPlan(k))return;ensureV21();if(t.checked){S.fitLog[k]=true}else delete S.fitLog[k];save();render()});
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.dataset||t.dataset.act!=='v21fit')return;var k=t.dataset.k||dkey();if(!v21InPlan(k))return;ensureV21();if(t.checked){S.fitLog[k]=true}else delete S.fitLog[k];try{v23SyncFitLog(k,!!t.checked)}catch(e){}save();render()});
 var _v21Render=render;render=function(){ensureV21();_v21Render()};
 var _v20RecCard=recCard;
 recCard=function(){
@@ -2732,90 +2714,106 @@ recCard=function(){
   var i=h.indexOf(marker);
   return i>=0?h.slice(0,i)+fit+h.slice(i):h+fit;
 };
+ensureV21();
+render();
 
-/* ===== v22: i workout diventano micro obiettivi veri dentro il macro Fisico ===== */
-var V22_WD=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
-var V22_MN=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-var V22_DAYS=[],V22_WEEKS=[];
-(function(){
-  var cur=null,d=new Date(V20_START+'T12:00:00'),end=new Date(V20_END+'T12:00:00');
-  while(d<=end){
-    var k=dkey(d);
-    V22_DAYS.push(k);
-    if(!cur||cur.days.length===7){cur={num:V22_WEEKS.length+1,days:[]};V22_WEEKS.push(cur)}
-    cur.days.push(k);
-    d.setDate(d.getDate()+1);
-  }
-})();
-var V22_TOTAL=V22_DAYS.length;
-function v22DateLabel(k){var d=new Date(k+'T12:00:00');return V22_WD[d.getDay()]+' '+d.getDate()+' '+V22_MN[d.getMonth()].slice(0,3)}
-function v22Range(a,b){
-  var x=new Date(a+'T12:00:00'),y=new Date(b+'T12:00:00');
-  var ma=V22_MN[x.getMonth()],mb=V22_MN[y.getMonth()];
-  if(x.getMonth()===y.getMonth())return x.getDate()+'–'+y.getDate()+' '+ma;
-  return x.getDate()+' '+ma.slice(0,3)+'–'+y.getDate()+' '+mb.slice(0,3);
+/* ===== v23: i micro obiettivi fisici sono i nuovi fissi giornalieri ===== */
+var V23_OLD={1:'30 flessioni',2:'40 addominali',3:'20 minuti di corsa',4:'Rifai il letto'};
+function v23DailyFor(k){
+  if(k===dkey())return S.daily||[];
+  if(v21InPlan(k)){var w=v21Workout(k);return [{id:'fit:'+k,t:w.title,fit:1,d:k,dur:w.dur}]}
+  return [];
 }
-function v22XpEarned(){return v21Count()*V21_XP}
-function v22MicroRowHTML(k){
-  var w=v21Workout(k),done=v21Done(k),future=k>dkey();
-  var attrs='data-act="v21fit" data-k="'+k+'"'+(done?' checked':'')+(future?' disabled':'');
-  return '<label class="st v21row v22mrow'+(done?' d':'')+(future?' v22lock':'')+'"><input type="checkbox" '+attrs+'><span class="v22mtxt"><b>'+esc(w.title)+'</b><small class="wk">'+esc(v22DateLabel(k))+' · '+w.dur+' min · +'+V21_XP+' XP</small></span></label>';
+function v23Prepare(){
+  var tk=dkey(),arr=(S.daily||[]).filter(function(x){if(!x||x.fit)return false;if(V23_OLD[x.id]&&V23_OLD[x.id]===x.t)return false;return true});
+  var gen=[];
+  if(v21InPlan(tk)){var w=v21Workout(tk);gen.push({id:'fit:'+tk,t:w.title,fit:1,d:tk,dur:w.dur})}
+  var next=gen.concat(arr);
+  if(JSON.stringify(next)!==JSON.stringify(S.daily||[])){S.daily=next;return true}
+  return false;
 }
-function v22WeekHTML(w,openK){
-  var done=0;
-  var rows=w.days.map(function(k){if(v21Done(k))done++;return v22MicroRowHTML(k)}).join('');
-  var k0=w.days[0],ph=v20Phase(k0),isOpen=w.days.indexOf(openK)>=0;
-  return '<details class="v22wk"'+(isOpen?' open':'')+'><summary><span><b>Settimana '+w.num+'</b><small>'+esc(v22Range(w.days[0],w.days[w.days.length-1]))+(ph?' · Fase '+ph.num:'')+'</small></span><span class="v22wcnt">'+done+'/'+w.days.length+'</span></summary><div class="v22wlist">'+rows+'</div></details>';
+function ensureV23(){
+  var ch=false;
+  if(!S.v23){S.v23=1;S.schemaVersion=Math.max(23,+S.schemaVersion||0);ch=true}
+  if(v23Prepare())ch=true;
+  if(ch){try{save()}catch(e){}}
 }
-function v22MicroCardHTML(){
-  var done=v21Count(),total=V22_TOTAL,xp=v22XpEarned(),p=total?Math.round(100*done/total):0,tk=dkey();
-  var openK=tk>=V20_START&&tk<=V20_END?tk:(tk<V20_START?V20_START:V20_END);
-  var h='<section class="card v22micro" id="v22micro" data-v22="micro"><div class="head"><div><h2>Micro obiettivi · Allenamento</h2></div><span class="cnt">'+done+'/'+total+' fatti</span></div>';
-  h+='<p class="v22lead">Un micro obiettivo al giorno dentro il macro Fisico. Ogni allenamento spuntato vale <b>+'+V21_XP+' XP</b>.</p>';
-  h+='<div class="bar"><i style="width:'+p+'%"></i></div>';
-  h+='<div class="v22sum"><span><b>'+xp+' XP</b> guadagnati</span><span><b>'+done+'</b> di '+total+' completati</span></div>';
-  if(tk<V20_START){
-    var fw=v21Workout(V20_START);
-    h+='<p class="v22next">Si parte <b>lunedì 4 gennaio</b> con «'+esc(fw.title)+'». '+V22_TOTAL+' micro obiettivi in tutto, uno al giorno.</p>';
-  }else if(tk<=V20_END){
-    var tw=v21Workout(tk);
-    h+='<p class="v22next">Oggi: <b>'+esc(tw.title)+'</b> · '+(v21Done(tk)?'fatto ✓':'da fare')+' · +'+V21_XP+' XP</p>';
-  }else h+='<p class="v22next">Piano concluso il 30 giugno 2027: restano solo i ricordi e i muscoli.</p>';
-  h+=V22_WEEKS.map(function(w){return v22WeekHTML(w,openK)}).join('');
-  h+='</section>';
-  return h;
+function v23SyncFitLog(k,on){
+  if(!v21InPlan(k))return;
+  var L=S.log[k]||(S.log[k]={}),id='fit:'+k;
+  if(on)L[id]=true;else delete L[id];
+  var sk=(S.skip&&S.skip[k])||{},active=v23DailyFor(k).filter(function(x){return !sk['d:'+x.id]});
+  var all=active.length>0&&active.every(function(x){return x.fit?v21Done(k):!!L[x.id]});
+  if(all)L._all=true;else delete L._all;
+  var real=Object.keys(L).filter(function(x){return x!=='_all'&&x!=='_skipped'});
+  if(!real.length&&!L._all&&!L._skipped)delete S.log[k];else S.log[k]=L;
 }
-function v22PesoTeaserHTML(){
-  var done=v21Count(),total=V22_TOTAL,xp=v22XpEarned(),p=total?Math.round(100*done/total):0;
-  return '<section class="card v22teaser" data-v22="teaser"><div class="head"><div><h2>Micro obiettivi · Allenamento</h2></div><span class="cnt">'+done+'/'+total+' fatti</span></div><p class="sub" style="margin:6px 0 10px">Gli allenamenti del piano sono <b>'+total+' micro obiettivi giornalieri</b> dentro il macro Fisico: ognuno vale <b>+'+V21_XP+' XP</b>.</p><div class="bar"><i style="width:'+p+'%"></i></div><p class="v22xpline"><b>'+xp+' XP</b> guadagnati con gli allenamenti</p><button class="btn wbtn" data-tab="salute">Apri i micro obiettivi</button></section>';
+function v23RawPen(k){
+  var L=S.log[k]||{};
+  return 2+(L._all?10:0);
 }
-var _v22ViewArea=viewArea;
-viewArea=function(){
-  var h=_v22ViewArea();
-  if(tab==='salute'){
-    var st=h.indexOf('<section class="card macro">');
-    if(st>=0){var en=h.indexOf('</section>',st);if(en>=0){en+=10;h=h.slice(0,en)+v22MicroCardHTML()+h.slice(en)}else h=v22MicroCardHTML()+h}
-    else h=v22MicroCardHTML()+h;
-  }
-  return h;
+function v23StatsPenalty(){
+  var p=0;if(S.fitLog)Object.keys(S.fitLog).forEach(function(k){if(S.fitLog[k]&&v21InPlan(k))p+=v23RawPen(k)});
+  return p;
+}
+var _v23Stats=stats;
+stats=function(){var st=_v23Stats();st.xp-=v23StatsPenalty();return st};
+var _v23XpMap=xpMap;
+xpMap=function(){
+  var m=_v23XpMap();
+  if(S.fitLog)Object.keys(S.fitLog).forEach(function(k){if(S.fitLog[k]&&v21InPlan(k))m[k]=(m[k]||0)-v23RawPen(k)});
+  return m;
 };
-var _v22ViewPeso=viewPeso;
-viewPeso=function(){return _v22ViewPeso()+v22PesoTeaserHTML()};
-var _v22Stats=stats;
-stats=function(){var st=_v22Stats();st.steps+=v21Count();return st};
-var _v22AStat=aStat;
-aStat=function(id){var z=_v22AStat(id);if(id==='salute'){z.n+=V22_TOTAL;z.d+=v21Count();z.p=z.n?Math.round(100*z.d/z.n):0}return z};
+var _v23AreaXP=areaXP;
+areaXP=function(id){var xp=_v23AreaXP(id);if(id==='salute')xp-=v23StatsPenalty();return xp};
 if(typeof weekStats==='function'){
-  var _v22WeekStats=weekStats;
+  var _v23WeekStats=weekStats;
   weekStats=function(wk){
-    var w=_v22WeekStats(wk),eset=new Set(w.elapsed||[]),add=0;
-    if(S.fitLog)Object.keys(S.fitLog).forEach(function(k){if(S.fitLog[k]&&v21InPlan(k)&&eset.has(k)){add++;w.areaSteps.salute=(w.areaSteps.salute||0)+1;w.areaXp.salute=(w.areaXp.salute||0)+V21_XP}});
-    w.steps+=add;return w;
+    var w=_v23WeekStats(wk),eset=new Set(w.elapsed||[]),add=0,pen=0;
+    if(S.fitLog)Object.keys(S.fitLog).forEach(function(k){if(S.fitLog[k]&&v21InPlan(k)&&eset.has(k)){add+=V21_XP;pen+=v23RawPen(k)}});
+    w.areaXp.salute=(w.areaXp.salute||0)+add-pen;
+    return w;
   };
 }
-function ensureV22(){if(!S.v22){S.v22=1;S.schemaVersion=Math.max(22,+S.schemaVersion||0);try{save()}catch(e){}}}
-var _v22Render=render;render=function(){ensureV22();_v22Render()};
-ensureV22();render();
+var _v23Score=v5Score;
+v5Score=function(x,now){if(x&&x.kind==='fit')return x.done?-100:400;return _v23Score(x,now)};
+var _v23Today=todayItems;
+todayItems=function(){
+  return _v23Today().filter(function(x){return !(x.kind==='daily'&&String(x.id).indexOf('fit:')===0)});
+};
+oggiHTML=function(){
+  var tk=dkey(),L=S.log[tk]||{},items=v23DailyFor(tk),n=items.length,we=[0,6].includes(new Date().getDay()),wk=S.weekly[weekKey()],sn=streakNow();
+  var dn=items.filter(function(x){return x.fit?v21Done(tk):!!L[x.id]}).length;
+  var rows=items.map(function(x){
+    if(x.fit){
+      var w=v21Workout(tk),done=v21Done(tk);
+      return '<label class="st v21row v23fixrow'+(done?' d':'')+'"><input type="checkbox" data-act="v21fit" data-k="'+tk+'" '+(done?'checked':'')+'><span><b class="v23ft">'+esc(x.t)+'</b><small class="wk">micro obiettivo fisico · '+w.dur+' min · +'+V21_XP+' XP</small></span></label>';
+    }
+    return ED&&ED.daily===x.id?'<div class="st">'+edIn(x.t)+'</div>':'<label class="st '+(L[x.id]?'d':'')+'"><input type="checkbox" data-act="dtog" data-d="'+x.id+'" '+(L[x.id]?'checked':'')+'><span>'+esc(x.t)+'</span><button class="x" data-act="dedit" data-d="'+x.id+'" aria-label="Modifica">✎</button><button class="x" data-act="ddel" data-d="'+x.id+'" aria-label="Elimina">×</button></label>';
+  }).join('');
+  var empty='';
+  if(!n){
+    if(tk<V20_START){var fw=v21Workout(V20_START);empty='<p class="v23empty">I fissi di oggi ora sono i <b>micro obiettivi fisici</b>. Si parte <b>lunedì 4 gennaio</b> con «'+esc(fw.title)+'»: da allora ogni giorno qui trovi il tuo allenamento.</p>';}
+    else if(tk>V20_END)empty='<p class="v23empty">Piano fisico concluso il 30 giugno 2027: nessun micro obiettivo giornaliero da spuntare.</p>';
+    else empty='<p class="v23empty">Nessun micro obiettivo fisico in programma per oggi.</p>';
+  }
+  var skin='<label class="st '+(wk?'d':'')+' '+(we||wk?'':'lock')+'"><input type="checkbox" data-act="wtog" '+(wk?'checked':'')+' '+(we||wk?'':'disabled')+'><span>Routine skin care<small class="wk">'+(we||wk?'weekend':'si sblocca sabato')+'</small></span></label>';
+  return '<section class="card oggi v23fissi" data-v23="fissi"><div class="head"><div><h2>Fissi di oggi</h2></div><span class="cnt">'+(sn>0?'serie '+sn+' gg, ':'')+dn+'/'+n+'</span></div><div class="bar"><i style="width:'+(n?100*dn/n:0)+'%"></i></div>'+rows+empty+'<div class="wkh">Weekly</div>'+skin+'</section>';
+};
+if(typeof viewCal==='function'){
+  var _v23ViewCal=viewCal;
+  viewCal=function(){
+    var h=_v23ViewCal(),td=dkey();
+    if(CAL.sel<=td){
+      var arr=v23DailyFor(CAL.sel),lg=S.log[CAL.sel]||{},dn=arr.filter(function(x){return x.fit?v21Done(CAL.sel):!!lg[x.id]}).length;
+      var txt=arr.length?(dn+'/'+arr.length+' completati'+(lg._all?', giornata perfetta':'')):'nessun micro obiettivo fisico in questo giorno';
+      h=h.replace(/<div class="wkh">Fissi<\/div><p class="sub">[^<]*<\/p>/,'<div class="wkh">Fissi</div><p class="sub">'+txt+'</p>');
+    }
+    return h;
+  };
+}
+var _v23Render=render;render=function(){ensureV23();_v23Render()};
+ensureV23();render();
 
 })();
 </script>
