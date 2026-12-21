@@ -333,6 +333,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .coach #cm{font-size:18px;font-weight:800;line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
 
 </style>
+<style id="v19-style">
+/* ===== v19: piano alimentare nel calendario ===== */
+.v19diet{border-color:color-mix(in srgb,var(--a) 30%,var(--v17bd))!important}
+.v19pre{margin:8px 0 2px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.v19pre b{color:var(--ink)}
+.v19sub{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.v19tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.v19tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);border:1px solid color-mix(in srgb,var(--a) 34%,transparent)}
+.v19tag.v19tagchk{color:#0B1128;background:var(--a);border-color:var(--a)}
+.v19meal{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--v17bd)}
+.v19tagrow+.v19meal{border-top:0}
+.v19slot{flex:none;min-width:60px;text-align:center;padding:4px 8px;border-radius:99px;font-size:10.5px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--v17bd)}
+.v19slot.v19s-extra{color:var(--a);border-color:color-mix(in srgb,var(--a) 40%,transparent);background:color-mix(in srgb,var(--a) 10%,transparent)}
+.v19mtxt{min-width:0;flex:1}
+.v19mtxt b{display:block;font-size:15.5px;font-weight:750;line-height:1.28;letter-spacing:-.01em}
+.v19mtxt small{display:block;margin-top:3px;color:var(--mute);font-size:12.5px;line-height:1.42}
+.v19rules{margin-top:6px;border-top:1px solid var(--v17bd);padding-top:2px}
+.v19rules summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:13px;font-weight:750;color:var(--ink)}
+.v19rules summary::-webkit-details-marker{display:none}
+.v19rules summary::after{content:"+";font-size:20px;font-weight:500;color:var(--a);line-height:1}
+.v19rules[open] summary::after{content:"−"}
+.v19rules ul{margin:0 0 4px;padding:0 0 0 2px;list-style:none}
+.v19rules li{position:relative;padding:4px 0 4px 14px;font-size:12.5px;line-height:1.42;color:var(--mute)}
+.v19rules li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--a)}
+.v19rules li b{color:var(--ink);font-weight:700}
+.v19chk{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--v17bd);font-size:12px;font-weight:650;color:var(--a)}
+</style>
 </head>
 <body>
 <button id="burger" class="burger" aria-label="Profilo e impostazioni" aria-expanded="false" aria-controls="drawer" title="Profilo e impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -2390,6 +2417,114 @@ var _v17BaseRender=render;render=function(){ensureV17();_v17BaseRender();try{v5S
 try{setInterval(function(){if(!document.hidden)v17CheckReminders()},60000)}catch(e){}
 try{window.addEventListener('beforeunload',function(){try{v5Snapshot(false)}catch(e){}})}catch(e){}
 ensureV17();render();
+})();
+</script>
+<script id="v19-diet">
+/* ===== v19: piano alimentare Ricomposizione 2027 nel calendario ===== */
+(function(){
+'use strict';
+var V19_START='2027-01-04';
+var V19_ID=2770000000001;
+var V19_DIET={
+  name:'Ricomposizione 2027',
+  rules:[
+    {k:'Coca-Cola Classica (330 ml)',v:'massimo 2-3 lattine a settimana in totale (lunedì, mercoledì/sabato). Negli altri giorni, se la vuoi, solo Zero/Light.'},
+    {k:'Purè',v:'sostituisce pasta e pane nello stesso pasto: non si somma.'},
+    {k:'Pancake + Nutella',v:'massimo 1 volta a settimana, nel weekend. Nutella pesata: 15-20 g.'},
+    {k:'Anti-doppia bomba',v:'se un pasto è ricco (carbonara, lasagna, pesto), l\'altro della giornata resta asciutto e proteico: pollo/tacchino + yogurt.'}
+  ],
+  week:{
+    1:{tag:'Basket (1h30 sera)',meals:[
+      {slot:'Pranzo',t:'Pasta al ragù + Grana',d:'Pasta 110 g (a secco), ragù magro 120 g, Grana 10 g'},
+      {slot:'Cena',t:'Pollo ai corn flakes + patate/pane',d:'Pollo 200 g impanato con 25-30 g corn flakes (forno/air fryer) + 150 g patate o 60 g pane'},
+      {slot:'Extra',t:'Coca-Cola classica (1/3 settimanali)',d:'1 lattina 330 ml (post-basket o a cena)'}
+    ]},
+    2:{tag:'Ufficio + Forza A',meals:[
+      {slot:'Pranzo',t:'Pasta al tonno',d:'Pasta 100 g (a secco), tonno sgocciolato 80-112 g, olio EVO 10 g'},
+      {slot:'Cena',t:'Polpette al sugo/forno + Purè',d:'3-4 polpette medie (180-200 g) + purè pronto 220-250 g (poco burro)'},
+      {slot:'Extra',t:'Yogurt',d:'1 vasetto (125-170 g, preferibilmente greco/skyr)'}
+    ]},
+    3:{tag:'Ufficio + Corsa facile',meals:[
+      {slot:'Pranzo',t:'Gnocchi al ragù + Grana',d:'Gnocchi 220-250 g, ragù 100 g, Grana 10 g'},
+      {slot:'Cena',t:'Petto di pollo/tacchino + pane',d:'Pollo/tacchino 200 g, olio EVO 10 g, pane 60 g'},
+      {slot:'Extra',t:'Coca-Cola classica (2/3 settimanali) o Zero',d:'1 lattina 330 ml (facoltativa; altrimenti Zero)'}
+    ]},
+    4:{tag:'Ufficio + Forza B',meals:[
+      {slot:'Pranzo',t:'Pasta al pesto + Grana',d:'Pasta 100 g (a secco), pesto 25-30 g (pesato), Grana 10 g'},
+      {slot:'Cena',t:'Pollo ai corn flakes + Yogurt',d:'Pollo 180 g impanato con 25 g corn flakes (forno/air fryer) + 1 vasetto yogurt (125-170 g)'}
+    ]},
+    5:{tag:'Ufficio + Corsa/Camminata',meals:[
+      {slot:'Pranzo',t:'Pasta tonno, limone e panna',d:'Pasta 100 g (a secco), tonno sgocciolato 80 g, panna light/normale 30-40 g'},
+      {slot:'Cena',t:'Pollo/tacchino + Purè',d:'Pollo/tacchino 200 g + purè pronto 200 g'},
+      {slot:'Extra',t:'Yogurt',d:'1 vasetto (125-170 g)'}
+    ]},
+    6:{tag:'Weekend + Forza C',meals:[
+      {slot:'Pranzo',t:'Carbonara',d:'Pasta 100-120 g, 2 uova/tuorli bilanciati, guanciale 40-50 g, Pecorino/Grana 15-20 g'},
+      {slot:'Cena',t:'Pollo/tacchino (cena leggera)',d:'Pollo/tacchino 180-200 g, olio EVO 10 g (senza carboidrati extra pesanti)'},
+      {slot:'Extra',t:'Pancake + Nutella + Coca-Cola (3/3)',d:'2-3 pancake medi + Nutella 15-20 g (pesata) + eventuale 3a lattina Coca-Cola classica della settimana'}
+    ]},
+    0:{tag:'Weekend - Recupero attivo',meals:[
+      {slot:'Pranzo',t:'Lasagna o Tortellini',d:'Lasagna 1 porzione standard (250-300 g) oppure tortellini 100-120 g'},
+      {slot:'Cena',t:'Pollo/tacchino + Yogurt',d:'Pollo/tacchino 150-180 g (o uova se hai già mangiato carne a pranzo) + 1 vasetto yogurt'}
+    ]}
+  }
+};
+function v19Ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var V19_CHECKS=(function(){var a=[],d=new Date('2027-01-18T12:00:00'),end=new Date('2027-12-31T12:00:00');while(d<=end){a.push(v19Ymd(d));d.setDate(d.getDate()+14)}return a})();
+function v19Diff(a,b){return Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5)}
+function v19Day(k){var d=new Date(k+'T12:00:00');return V19_DIET.week[d.getDay()]}
+function v19NextCheck(k){for(var i=0;i<V19_CHECKS.length;i++){if(V19_CHECKS[i]>=k)return V19_CHECKS[i]}return null}
+function ensureV19(){
+  var changed=false;
+  if(!S.diet||typeof S.diet!=='object'||Array.isArray(S.diet)){S.diet={v:1};changed=true}
+  if(!S.diet.v){S.diet.v=1;changed=true}
+  if(!S.diet.seeded){
+    V19_CHECKS.forEach(function(d,i){
+      var id=V19_ID+i;
+      if(!S.events.some(function(e){return String(e.id)===String(id)})){
+        S.events.push({id:id,d:d,h:'',t:'Check-in dieta: peso a digiuno + circonferenza vita'});changed=true;
+      }
+    });
+    S.diet.seeded=1;changed=true;
+  }
+  S.schemaVersion=Math.max(19,+S.schemaVersion||0);
+  if(changed){try{save()}catch(e){}}
+}
+function v19MealsHTML(meals){
+  return meals.map(function(m){
+    var key=String(m.slot||'').toLowerCase();
+    return '<div class="v19meal"><span class="v19slot v19s-'+key+'">'+esc(m.slot)+'</span><div class="v19mtxt"><b>'+esc(m.t)+'</b><small>'+esc(m.d)+'</small></div></div>';
+  }).join('');
+}
+function v19RulesHTML(){
+  return '<details class="v19rules" open><summary>Regole di sempre</summary><ul>'+V19_DIET.rules.map(function(r){return '<li><b>'+esc(r.k)+':</b> '+esc(r.v)+'</li>'}).join('')+'</ul></details>';
+}
+function v19DietCardHTML(){
+  ensureV19();
+  var td=dkey(),k=(typeof CAL!=='undefined'&&CAL&&CAL.sel)?CAL.sel:td;
+  var started=k>=V19_START,shown=started?k:V19_START;
+  var day=v19Day(shown),diff=v19Diff(shown,V19_START),week=Math.floor(diff/7)+1;
+  var h='<section class="card v19diet" data-v19="diet"><div class="head"><div><h2>Piano alimentare</h2></div><span class="cnt">'+(started?'Settimana '+week:'dal 4 gennaio')+'</span></div>';
+  if(!started){
+    var wait=v19Diff(V19_START,td);
+    h+='<p class="v19pre">Il piano parte <b>lunedì 4 gennaio 2027</b>'+(wait>0?' (tra '+wait+(wait===1?' giorno':' giorni')+')':'')+'. Ecco l\'anteprima del primo giorno.</p>';
+  }else{
+    h+='<p class="v19sub">'+esc(cap(fmtDay(shown)))+' · giorno '+(diff+1)+'</p>';
+  }
+  h+='<div class="v19tagrow"><span class="v19tag">'+esc(day.tag)+'</span>'+(V19_CHECKS.indexOf(shown)>=0?'<span class="v19tag v19tagchk">Check-in</span>':'')+'</div>';
+  h+=v19MealsHTML(day.meals);
+  h+=v19RulesHTML();
+  if(V19_CHECKS.indexOf(shown)>=0){h+='<p class="v19chk">Check-in in programma: peso a digiuno e circonferenza vita.</p>'}
+  else{var nk=v19NextCheck(shown);if(nk)h+='<p class="v19chk">Prossimo check-in: '+esc(cap(fmtDay(nk)))+'</p>'}
+  h+='</section>';
+  return h;
+}
+var _v19RecCard=recCard;
+recCard=function(){return v19DietCardHTML()+_v19RecCard()};
+var _v19Render=render;
+render=function(){ensureV19();_v19Render()};
+ensureV19();
+render();
 })();
 </script>
 </body>
