@@ -2237,6 +2237,8 @@ main{padding-bottom:168px!important}
 @media(max-width:360px){.bnav{grid-template-columns:repeat(4,minmax(0,1fr)) 52px!important}.bn-add span{font-size:8px!important}.bn-add svg{width:19px!important;height:19px!important}}
 @media(prefers-reduced-motion:reduce){.v17nowrow input,.bn-add{transition:none}}
 
+.v17home{padding-bottom:92px}
+.st small.wk{margin-left:4px}
 </style>
 <script id="v17-core">
 
@@ -2296,7 +2298,10 @@ viewHome=function(st){
     var before=h.slice(0,mi),rest=h.slice(mi),ai=before.indexOf('<section class="card v17adesso'),ae=ai>=0?before.indexOf('</section>',ai)+10:-1;
     if(ae>0){var head=before.slice(0,ae),tail=before.slice(ae);if(tail.trim()||wish){h=head+'<details class="home-fold v17-tools"><summary>Altri strumenti <span>bisogni, rito, peso, calendario</span></summary><div class="hmbody">'+wish+tail+'</div></details>'+rest;}else h=head+rest;}
   }
-  return h;
+  h=h.replace(/<span>1 cose<\/span>/g,'<span>1 cosa</span>');
+  var tm=h.indexOf('<details class="home-fold v17-tools">'),rm0=h.indexOf('<details class="home-more">');
+  if(tm>0&&rm0>tm){var te=h.indexOf('</details>',tm)+10,tools=h.slice(tm,te);h=h.slice(0,tm)+h.slice(te);var rm=h.indexOf('<details class="home-more">');if(rm>=0){var re=h.indexOf('</details>',rm)+10;h=h.slice(0,re)+tools+h.slice(re);}else h=h+tools;}
+  return '<div class="v17home">'+h+'</div>';
 };
 var _v17recOn=recOn;recOn=function(r,k){if(S.skip&&S.skip[k]&&S.skip[k]['r:'+r.id])return false;return _v17recOn(r,k)};
 var _v17TodayItems=todayItems;todayItems=function(){var arr=_v17TodayItems(),k=dkey(),sk=(S.skip&&S.skip[k])||{};return arr.filter(function(x){if(x.kind==='daily')return !sk['d:'+x.id];if(x.kind==='skin')return !sk.skin;return true})};
@@ -2314,7 +2319,9 @@ function v17Postpone(cb){var act=cb.dataset.act,k=dkey(),snap=JSON.stringify(S),
   else return;
   save();render();v17UndoToast(label+' Annulla entro 5 secondi.',snap);
 }
+document.addEventListener('click',function(e){var zz=e.target&&e.target.closest?e.target.closest('input[data-act]'):null;if(zz&&['dtog','etog','rtog','wtog'].indexOf(zz.dataset.act)>=0&&!(e.target.closest&&e.target.closest('button'))){window.__v17TapInfo={cb:zz,snap:JSON.stringify(S)};}else if(!zz){window.__v17TapInfo=null;}},true);
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;var act=t.dataset.act;
+  if(window.__v17TapInfo){var zi=window.__v17TapInfo;window.__v17TapInfo=null;if(zi.cb===t&&['dtog','etog','rtog','wtog'].indexOf(act)>=0){if(zi.snap!==JSON.stringify(S)){v17UndoToast('Fatto. Puoi annullare per 5 secondi.',zi.snap);return;}}}
   if(act==='v17undo'){e.preventDefault();e.stopPropagation();var snap=window.__v17UndoSnap;if(!snap)return;try{var x=cleanImported(JSON.parse(snap));if(!x)return;S=x;ensureV17();save();render();toast('Azione annullata. Dati ripristinati.')}catch(err){}return;}
   if(act==='v17snooze'){e.preventDefault();e.stopPropagation();var key=t.dataset.key;if(key){S.remSnooze[key]=Date.now()+3600000;save();toast('Promemoria rimandato di 1 ora.')}return;}
   if(act==='v17notif'){e.preventDefault();if(typeof Notification==='undefined'){toast('Questo browser non supporta le notifiche locali');return}if(Notification.permission==='granted'){Notification.requestPermission().then(function(p){toast('Notifiche già attive');if($('dwrap'))$('dwrap').innerHTML=drawerHTML()})}else{Notification.requestPermission().then(function(p){toast(p==='granted'?'Notifiche attive su questo dispositivo':'Permesso non concesso: restano i promemoria dentro l’app');if($('dwrap'))$('dwrap').innerHTML=drawerHTML()})}return;}
@@ -2335,7 +2342,6 @@ try{setInterval(function(){if(!document.hidden)v17CheckReminders()},60000)}catch
 try{window.addEventListener('beforeunload',function(){try{v5Snapshot(false)}catch(e){}})}catch(e){}
 ensureV17();render();
 })();
-
 </script>
 </body>
 </html>
