@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Il mio 2027</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1128">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Il mio 2027">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="claude:search" content="App personale per buoni propositi e obiettivi del 2027 in mini-step. Home a tile grandi in stile bento con anelli di progresso per area, livelli, badge in slang giovanile e premi personali che si sbloccano. Funziona anche da planner con giornata di oggi, impegni ricorrenti che danno XP, pagina punti con andamento e statistiche, anteprima dei prossimi giorni e calendario mensile. Include fissi giornalieri (flessioni, addominali, corsa, letto) con serie di giorni e routine skin care nel weekend. Tema scuro blu notte con vetro leggero, accento corallo rosa e pesca, ispirato alle app Apple.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -191,6 +200,23 @@ body.lock{overflow:hidden}
 .wrow:first-of-type{border-top:0}
 .wrow small{display:block;color:var(--mute);font-size:12px}
 .wrow b{font-size:16px;letter-spacing:-.02em}
+
+/* ---- v3: gestione avanzata, storico peso, promemoria ---- */
+.subrow input{width:62px}
+.subdel{font-size:18px}
+.subadd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.subadd input,.subadd select{width:100%;min-width:0}
+.subadd .btn{grid-column:1/-1;padding:11px 14px}
+.subadd .full{grid-column:1/-1}
+.gdue{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;margin-bottom:2px}
+.gdue label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);font-weight:700}
+.gdue input[type=date]{background:var(--surf);border:1px solid var(--bd);color:var(--ink);border-radius:12px;padding:6px 8px;font:inherit;font-size:13px}
+.whist{display:flex;flex-direction:column;margin-top:6px}
+.wrow2{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--bd)}
+.wrow2:first-child{border-top:0}
+.wrow2 span{flex:1;color:var(--mute);font-size:14px}
+.wrow2 input{width:82px;flex:none;text-align:center}
+.noteok{font-size:12px;color:var(--mute);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -231,6 +257,26 @@ S.subs=S.subs||[{id:"allianz",n:"Allianz Casa",a:null,c:"y",mo:2,d:null,on:1,m:1
 if(S.subsV!==2){S.subs=S.subs.filter(s=>!["iliad-mobile","iliad-fibra","netflix"].includes(s.id));const _a=S.subs.find(s=>s.id==="allianz");if(_a)_a.m=1;S.subsV=2;}
 S.rewards=S.rewards||[];S.seen=S.seen||[];S.goals=S.goals||[];S.profile=S.profile||{name:"Lorenzo"};S.weight=S.weight||{log:{},start:null,target:null,by:"2027-12-31",from:null};S.theme=S.theme||"notte";S.daily=S.daily||defDaily();S.events=S.events||[];S.rec=S.rec||[];S.recLog=S.recLog||{};S.log=S.log||{};S.weekly=S.weekly||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const defSubs=()=>[{id:"allianz",n:"Allianz Casa",a:null,c:"y",mo:2,d:null,on:1,m:1}];
+function cleanImported(raw){
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
+  if(!["goals","daily","events","rec","rewards"].every(k=>Array.isArray(raw[k])))return null;
+  if(!raw.weight||typeof raw.weight!=="object"||Array.isArray(raw.weight))return null;
+  const x=Object.assign({},raw);
+  x.goals=x.goals.filter(g=>g&&typeof g==="object"&&Array.isArray(g.steps));
+  x.seen=Array.isArray(x.seen)?x.seen:[];
+  x.profile=x.profile&&typeof x.profile==="object"&&!Array.isArray(x.profile)?x.profile:{name:"Lorenzo"};
+  x.theme=["grafite","giorno","notte"].includes(x.theme)?x.theme:"notte";
+  x.subs=Array.isArray(x.subs)?x.subs.filter(s=>s&&typeof s==="object"&&typeof s.id==="string"):defSubs();
+  x.subsV=2;
+  x.weight=Object.assign({log:{},start:null,target:null,by:"2027-12-31",from:null},x.weight);
+  x.weight.log=x.weight.log&&typeof x.weight.log==="object"&&!Array.isArray(x.weight.log)?x.weight.log:{};
+  x.recLog=x.recLog&&typeof x.recLog==="object"&&!Array.isArray(x.recLog)?x.recLog:{};
+  x.log=x.log&&typeof x.log==="object"&&!Array.isArray(x.log)?x.log:{};
+  x.weekly=x.weekly&&typeof x.weekly==="object"&&!Array.isArray(x.weekly)?x.weekly:{};
+  x.daily=x.daily.length?x.daily:defDaily();
+  return x;
+}
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isDone=g=>g.steps.length>0&&g.steps.every(s=>s.done);
@@ -278,6 +324,7 @@ function render(){
   const fr=S.rewards.filter(r=>!r.n&&unl(r,st));
   if(fr.length){fr.forEach(r=>r.n=1);save();if(!fresh.length)toast("Premio sbloccato: "+fr[0].t+". Vai a prenderlo!",4200)}
 }
+function dueInfo(g){if(!g.due)return null;const t=new Date();t.setHours(0,0,0,0);const d=new Date(g.due+"T00:00:00");if(isNaN(d.getTime()))return null;const n=Math.round((d-t)/864e5);if(isDone(g))return{txt:"Chiuso",cls:"ok"};if(n<0)return{txt:"Scaduto da "+(-n)+" gg",cls:"off"};if(n===0)return{txt:"Scade oggi",cls:"off"};if(n===1)return{txt:"Scade domani",cls:"ok"};return{txt:"Scade tra "+n+" gg",cls:"ok"}}
 const edIn=v=>`<input type="text" class="ed" value="${esc(v)}" maxlength="80">`;
 function viewArea(){
   const list=S.goals.filter(g=>g.area===tab);
@@ -289,6 +336,7 @@ function viewArea(){
     return `<div class="card ${isDone(g)?"done":""}" data-g="${g.id}">
       <div class="head"><div>${et?edIn(g.title):`<h2>${esc(g.title)}</h2><button class="x" data-act="edit" data-i="-1" aria-label="Modifica obiettivo">✎</button>`}</div><span class="cnt">${isDone(g)?"Fatto":d+"/"+g.steps.length} <button class="x" data-act="delgoal" aria-label="Elimina obiettivo">×</button></span></div>
       <div class="bar"><i style="width:${p}%"></i></div>
+      <div class="gdue"><label>Scadenza <input type="date" data-act="gdue" value="${g.due||""}" aria-label="Scadenza obiettivo"></label>${g.due&&dueInfo(g)?`<span class="chip2 ${dueInfo(g).cls}">${dueInfo(g).txt}</span>`:""}</div>
       ${g.steps.map((s,i)=>ED&&ED.id===g.id&&ED.i===i?`<div class="st">${edIn(s.t)}</div>`:`<label class="st ${s.done?"d":""}"><input type="checkbox" data-act="tog" data-i="${i}" ${s.done?"checked":""}><span>${esc(s.t)}</span><button class="x" data-act="edit" data-i="${i}" aria-label="Modifica passo">✎</button><button class="x" data-act="delstep" data-i="${i}" aria-label="Elimina passo">×</button></label>`).join("")}
       <div class="mini"><input type="text" placeholder="Mini-step da fare…" maxlength="80" data-ns="${g.id}"><button class="btn" data-act="addstep">+</button></div>
     </div>`}).join("");
@@ -384,10 +432,26 @@ function subLeft(s){const n=nextSub(s);if(n==null)return null;const t=new Date()
 function eur(v){return v==null||v===""?"—":"€ "+Number(v).toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function cadenza(s){if(s.c==="m")return s.d?"ogni mese il "+s.d:"ogni mese, giorno da impostare";return "annuale, "+MESI[(s.mo||1)-1]+(s.d?" il "+s.d:", giorno da impostare")}
 function mensile(s){return s.a==null?0:(s.c==="m"?Number(s.a):Number(s.a)/12)}
+
+const icsPad=n=>String(n).padStart(2,"0");
+const icsEsc=t=>String(t).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/;/g,"\\;").replace(/,/g,"\\,");
+function icsDT(d){return d.getFullYear()+icsPad(d.getMonth()+1)+icsPad(d.getDate())+"T090000"}
+function buildICS(){
+  const list=S.subs.filter(s=>s.m&&s.on&&subLeft(s)!=null);
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Il mio 2027//Scadenze//IT","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  list.forEach(s=>{const d=nextSub(s);if(!d)return;L.push("BEGIN:VEVENT","UID:"+s.id+"-scadenza@ilmio2027","DTSTAMP:"+stamp,"DTSTART:"+icsDT(d),"DTEND:"+d.getFullYear()+icsPad(d.getMonth()+1)+icsPad(d.getDate())+"T100000");
+    if(s.c==="y")L.push("RRULE:FREQ=YEARLY");else if(s.d)L.push("RRULE:FREQ=MONTHLY;BYMONTHDAY="+s.d);
+    L.push("SUMMARY:"+icsEsc("Da pagare: "+s.n),"DESCRIPTION:"+icsEsc("Scadenza manuale da Il mio 2027. Importo: "+(s.a!=null?eur(s.a):"da definire")+"."),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc("Tra 3 giorni da pagare: "+s.n),"TRIGGER:-P3D","END:VALARM","END:VEVENT");});
+  L.push("END:VCALENDAR");return L.join("\r\n")+"\r\n";
+}
 function subsHTML(){
-  const rows=S.subs.map(s=>{const l=subLeft(s);return `<div class="subrow"><div class="submain"><b>${esc(s.n)}</b><span class="tn">${cadenza(s)}${l!=null?" · tra "+l+" gg":""}</span></div><input type="text" inputmode="decimal" data-act="subamt" data-s="${s.id}" value="${s.a==null?"":s.a}" placeholder="€" aria-label="Importo ${esc(s.n)}"><input type="text" inputmode="numeric" data-act="subday" data-s="${s.id}" value="${s.d||""}" placeholder="gg" aria-label="Giorno ${esc(s.n)}"><button class="x" data-act="subman" data-s="${s.id}" aria-label="Pagamento mio" style="font-size:18px;opacity:${s.m?1:.35}">${s.m?"€":"○"}</button></div>`}).join("");
+  const rows=S.subs.map(s=>{const l=subLeft(s);return `<div class="subrow"><div class="submain"><b>${esc(s.n)}</b><span class="tn">${cadenza(s)}${l!=null?" · tra "+l+" gg":""}</span></div><input type="text" inputmode="decimal" data-act="subamt" data-s="${s.id}" value="${s.a==null?"":s.a}" placeholder="€" aria-label="Importo ${esc(s.n)}"><input type="text" inputmode="numeric" data-act="subday" data-s="${s.id}" value="${s.d||""}" placeholder="gg" aria-label="Giorno ${esc(s.n)}"><button class="x" data-act="subman" data-s="${s.id}" aria-label="Pagamento mio" style="font-size:18px;opacity:${s.m?1:.35}">${s.m?"€":"○"}</button><button class="x subdel" data-act="delsub" data-s="${s.id}" aria-label="Elimina ${esc(s.n)}">×</button></div>`}).join("");
   const tot=S.subs.reduce((n,s)=>n+mensile(s),0),anyAmt=S.subs.some(s=>s.a!=null);
-  return `<section class="card"><div class="head"><div><h2>Abbonamenti</h2></div><span class="cnt">${anyAmt?eur(tot)+"/mese":"—/mese"}</span></div><p class="sub" style="margin:4px 0 10px">Importi e giorno li compili una volta sola. Tocca € sulle voci che paghi tu: solo quelle ti avvisano 3 giorni prima.</p>${rows}</section>`;
+  const canIcs=S.subs.some(s=>s.m&&s.on&&subLeft(s)!=null);
+  return `<section class="card"><div class="head"><div><h2>Abbonamenti e scadenze</h2></div><span class="cnt">${anyAmt?eur(tot)+"/mese":"—/mese"}</span></div><p class="sub" style="margin:4px 0 10px">Importi e giorno li compili una volta sola. Tocca € sulle voci che paghi tu: solo quelle ti avvisano 3 giorni prima.</p>${rows||'<div class="empty small">Nessuna scadenza manuale.</div>'}
+  <div class="subadd"><input type="text" id="nsn" class="full" maxlength="40" placeholder="Nuova scadenza: nome" aria-label="Nome scadenza"><input type="text" inputmode="decimal" id="nsa" placeholder="Importo €" aria-label="Importo"><select id="nsf" aria-label="Cadenza"><option value="m">Ogni mese</option><option value="y">Ogni anno</option></select><input type="text" inputmode="numeric" id="nsd" placeholder="Giorno 1-31" aria-label="Giorno"><input type="text" inputmode="numeric" id="nsm" placeholder="Mese 1-12 (annuale)" aria-label="Mese se annuale"><button class="btn" data-act="addsub">Aggiungi scadenza manuale</button></div>
+  ${canIcs?'<button class="btn wbtn" data-act="ics">Promemoria in calendario (.ics)</button><p class="noteok">Solo le scadenze manuali, con avviso 3 giorni prima.</p>':""}</section>`;
 }
 function rinnoviHTML(){
   const list=S.subs.filter(s=>s.m).map(s=>({s,l:subLeft(s)})).filter(x=>x.l!=null&&x.l<=3).sort((a,b)=>a.l-b.l);
@@ -432,11 +496,11 @@ function xpMap(){
 function last14(){const m=xpMap(),a=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);a.push({k,d,v:m[k]||0})}return a}
 function spark(){const d=last14(),mx=Math.max(10,...d.map(x=>x.v));return d.map((x,i)=>`<span class="sb${i===13?" t":""}" style="height:${Math.max(4,Math.round(30*x.v/mx))}px" title="${x.v} XP"></span>`).join("")}
 function viewXp(st){
-  const d=last14(),mx=Math.max(10,...d.map(x=>x.v)),tot=d.reduce((n,x)=>n+x.v,0),wk=d.slice(7).reduce((n,x)=>n+x.v,0);
+  const d=last14(),mx=Math.max(10,...d.map(x=>x.v)),tot=d.reduce((n,x)=>n+x.v,0),wk=d.slice(7).reduce((n,x)=>n+x.v,0),prevWk=tot-wk,diff=wk-prevWk;
   const bars=d.map((x,i)=>`<div class="xb"><span class="${i===13?"t":""}" style="height:${Math.max(4,Math.round(110*x.v/mx))}px"></span><small>${["D","L","M","M","G","V","S"][x.d.getDay()]}</small></div>`).join("");
   const dn=Object.keys(S.log).reduce((n,k)=>n+Object.keys(S.log[k]).filter(x=>x!=="_all").length,0),rc=Object.keys(S.recLog).reduce((n,k)=>n+Object.keys(S.recLog[k]).length,0);
-  const stat=[["Mini-step fatti",st.steps],["Obiettivi chiusi",st.goals],["Fissi completati",dn],["Ricorrenti fatte",rc],["Serie record",st.best+" gg"],["Skin care",st.skin],["Pesate",Object.keys(S.weight.log).length]];
-  return `<section class="card"><div class="head"><div><h2>Ultimi 14 giorni</h2></div><span class="cnt">${tot} XP</span></div><div class="xchart">${bars}</div><p class="sub">Ultimi 7 giorni: ${wk} XP. Media: ${Math.round(tot/14)} XP al giorno.</p></section>
+  const stat=[["Mini-step fatti",st.steps],["Obiettivi chiusi",st.goals],["Fissi completati",dn],["Ricorrenti fatte",rc],["Serie attuale",streakNow()+" gg"],["Serie record",st.best+" gg"],["Skin care",st.skin],["Pesate",Object.keys(S.weight.log).length]];
+  return `<section class="card"><div class="head"><div><h2>Ultimi 14 giorni</h2></div><span class="cnt">${tot} XP</span></div><div class="xchart">${bars}</div><p class="sub">Ultimi 7 giorni: <b>${wk} XP</b> (${diff>=0?"+":""}${diff} XP rispetto ai 7 precedenti). Media: ${Math.round(tot/14)} XP al giorno.</p></section>
   <div class="grid mini2">${stat.map(x=>`<div class="card"><div class="big2">${x[1]}</div><div class="tn">${x[0]}</div></div>`).join("")}</div>
   <h3 class="sec">Raccolta punti</h3>${tilesGrid(st)}`;
 }
@@ -475,6 +539,8 @@ function drawerHTML(){
   <div class="seg" role="group" aria-label="Tema"><button class="sg${th==="notte"?" on":""}" data-act="mtheme" data-th="notte">Notte</button><button class="sg${th==="grafite"?" on":""}" data-act="mtheme" data-th="grafite">Grafite</button><button class="sg${th==="giorno"?" on":""}" data-act="mtheme" data-th="giorno">Giorno</button></div>
   <p class="sec2">Dati</p>
   <button class="row-btn" data-act="mexport"><span>Scarica un backup</span><span class="rv">.json</span></button>
+  <button class="row-btn" data-act="mimport"><span>Ripristina un backup</span><span class="rv">.json</span></button>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
   <button class="row-btn" data-act="mreset" id="reset"><span>Resetta tutto</span><span class="rv">azzera i dati</span></button>
   <p class="sub" style="margin:16px 2px 0;font-size:12px">Il mio 2027 · versione web. I dati restano su questo dispositivo.</p>`;
 }
@@ -508,6 +574,10 @@ function pesoHTML(){
    +'<div class="bar" style="margin-top:12px"><i style="width:'+p+'%"></i></div>'
    +'<p class="sub" style="margin:8px 0 0"><span class="chip2 '+(wk&&wk.ok===false?"off":"ok")+'">'+chipTxt+'</span></p></section>';
 }
+function weightHistHTML(k){
+  const rows=k.slice().reverse().map(key=>`<div class="wrow2"><span>${new Date(key+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"})}</span><input type="text" inputmode="decimal" data-act="wedit" data-k="${key}" value="${String(S.weight.log[key]).replace(".",",")}" aria-label="Peso del ${key}"><button class="x" data-act="wdel" data-k="${key}" aria-label="Elimina pesata">×</button></div>`).join("");
+  return `<section class="card"><div class="head"><div><h2>Storico pesate</h2></div><span class="cnt">${k.length} in totale</span></div>${k.length?`<div class="whist">${rows}</div>`:'<div class="empty small">Nessuna pesata registrata.</div>'}<p class="noteok">Tocca un valore per correggerlo, × per eliminarlo.</p></section>`;
+}
 function viewPeso(){
   const c=wcur(),t=S.weight.target,s=wStart(),p=wPct(),wk=wWeek(),mo=wMonth(),k=wKeys();
   const serie=k.slice(-12),vals=serie.map(x=>S.weight.log[x]);
@@ -535,7 +605,7 @@ function viewPeso(){
    +row("Questa settimana",wk)+row("Questo mese",mo)
    +'<p class="sub" style="margin:10px 0 0">Si aggiornano da soli a ogni pesata, calcolati sulla strada che resta fino alla data obiettivo.</p></section>'
    +'<section class="card"><div class="head"><div><h2>Registra una pesata</h2></div></div><div class="mini" style="margin-top:10px"><input type="text" inputmode="decimal" id="wv" placeholder="Es. 82,4" maxlength="6" aria-label="Peso in kg"><button class="btn" data-act="wsave">Salva oggi</button></div><p class="sub" style="margin:8px 0 0">Una al giorno, la mattina appena sveglio. +5 XP a pesata.</p></section>'
-   +'<section class="card"><div class="head"><div><h2>Andamento</h2></div><span class="cnt">ultime '+serie.length+' pesate</span></div>'+bars+'</section>'
+   +'<section class="card"><div class="head"><div><h2>Andamento</h2></div><span class="cnt">ultime '+serie.length+' pesate</span></div>'+bars+'</section>'+weightHistHTML(k)
    +'<section class="card"><div class="head"><div><h2>Impostazioni peso</h2></div></div><div class="mini" style="margin-top:10px"><input type="text" inputmode="decimal" id="ws" placeholder="Partenza" value="'+(s==null?"":fkg(s))+'" aria-label="Peso di partenza"><input type="text" inputmode="decimal" id="wt" placeholder="Obiettivo" value="'+(t==null?"":fkg(t))+'" aria-label="Peso obiettivo"></div><div class="mini"><input type="text" id="wby" value="'+by+'" aria-label="Data obiettivo"><button class="btn" data-act="wcfg">Salva</button></div><p class="sub" style="margin:8px 0 0">Data obiettivo nel formato 2027-12-31.</p></section>';
 }
 document.addEventListener("click",e=>{
@@ -565,8 +635,12 @@ document.addEventListener("click",e=>{
   else if(act==="wcfg"){const gv=x=>parseFloat(String(x).trim().replace(",","."));const st=gv($("ws").value),tg=gv($("wt").value),by=$("wby").value.trim();if(!isFinite(st)||st<25||st>300||!isFinite(tg)||tg<25||tg>300){toast("Controlla i due pesi, es. 84 e 78");return}if(st===tg){toast("Partenza e obiettivo non possono coincidere");return}if(!/^\d{4}-\d{2}-\d{2}$/.test(by)){toast("La data va scritta come 2027-12-31");return}S.weight.start=st;S.weight.target=tg;S.weight.by=by;S.weight.from=S.weight.from||dkey();save();toast("Obiettivo aggiornato");}
   else if(act==="mtheme"){S.theme=t.dataset.th;save();applyTheme();$("dwrap").innerHTML=drawerHTML();return}
   else if(act==="mexport"){const b=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="il-mio-2027-backup-"+dkey()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Backup scaricato");return}
+  else if(act==="mimport"){const f=$("importFile");if(f)f.click();return}
   else if(act==="mreset"){if(!t.dataset.sure){t.dataset.sure="1";t.firstElementChild.textContent="Sicuro? Tocca ancora";return}const pf=S.profile,th=S.theme;S={goals:[],seen:[],rewards:[],daily:defDaily(),events:[],rec:[],recLog:{},log:{},weekly:{},profile:pf,theme:th,subs:[{id:"allianz",n:"Allianz Casa",a:null,c:"y",mo:2,d:null,on:1,m:1}],subsV:2,weight:{log:{},start:null,target:null,by:"2027-12-31",from:null}};save();closeMenu();go("home");return}
-  
+  else if(act==="delsub"){const s=S.subs.find(x=>x.id===t.dataset.s);if(s){if(!t.dataset.sure){t.dataset.sure="1";t.textContent="Sicuro?";t.style.fontSize="11px";return}S.subs=S.subs.filter(x=>x.id!==s.id)}}
+  else if(act==="addsub"){const n=String($("nsn").value||"").trim();if(!n){toast("Scrivi il nome della scadenza");return}const araw=String($("nsa").value||"").trim().replace(",","."),a=araw===""?null:parseFloat(araw);if(araw!==""&&(!isFinite(a)||a<0)){toast("Importo non valido");return}const f=$("nsf").value==="y"?"y":"m",dd=parseInt(String($("nsd").value||"").trim(),10);if(!isFinite(dd)||dd<1||dd>31){toast("Scrivi un giorno da 1 a 31");return}let mo=0;if(f==="y"){mo=parseInt(String($("nsm").value||"").trim(),10);if(!isFinite(mo)||mo<1||mo>12){toast("Per l’annuale scrivi il mese da 1 a 12");return}}S.subs.push({id:"s"+Date.now(),n:n,a:a,c:f,mo:mo,d:dd,on:1,m:1});toast("Scadenza aggiunta")}
+  else if(act==="ics"){const list=S.subs.filter(s=>s.m&&s.on&&subLeft(s)!=null);if(!list.length){toast("Nessuna scadenza manuale da esportare");return}const b=new Blob([buildICS()],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="scadenze-il-mio-2027.ics";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Promemoria calendario scaricato");return}
+  else if(act==="wdel"){const key=t.dataset.k;if(S.weight.log&&Object.prototype.hasOwnProperty.call(S.weight.log,key)){delete S.weight.log[key];save();toast("Pesata eliminata")}render();return}
   else if(!g)return;
   else if(act==="addstep"){const v=card.querySelector("[data-ns]").value.trim();if(!v)return;g.steps.push({t:v,done:false})}
   else if(act==="edit"){e.preventDefault();ED={id:g.id,i:+t.dataset.i};return render()}
@@ -577,7 +651,10 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   const t=e.target,ac=t.dataset.act;
+  if(t.id==="importFile"){const file=t.files&&t.files[0];if(!file)return;t.value="";file.text().then(txt=>{let raw;try{raw=JSON.parse(txt)}catch(err){toast("Questo file non è un backup valido");return}const x=cleanImported(raw);if(!x){toast("Questo file non è un backup di Il mio 2027");return}if(!confirm("Sostituire i dati attuali con il backup "+file.name+"?"))return;S=x;save();applyTheme();closeMenu();go("home");toast("Backup ripristinato. Dati recuperati.");}).catch(()=>toast("Non riesco a leggere il file"));return}
   if(t.id==="pfname"){S.profile=S.profile||{};S.profile.name=t.value.trim()||"Lorenzo";save();$("dwrap").innerHTML=drawerHTML();return}
+    if(ac==="wedit"){const key=t.dataset.k,v=parseFloat(String(t.value).trim().replace(",","."));if(!isFinite(v)||v<25||v>300){toast("Scrivi un peso valido, es. 82,4");render();return}S.weight.log[key]=v;save();render();return}
+  if(ac==="gdue"){const card=t.closest("[data-g]");const gg=card&&S.goals.find(x=>x.id==card.dataset.g);if(gg){gg.due=t.value||null;save();render()}return}
   if(ac==="subamt"){const s=S.subs.find(x=>x.id===t.dataset.s);if(s){const v=parseFloat(String(t.value).trim().replace(",","."));s.a=isFinite(v)&&v>=0?v:null;save();render()}return}
   if(ac==="subday"){const s=S.subs.find(x=>x.id===t.dataset.s);if(s){const d=parseInt(String(t.value).trim(),10);s.d=isFinite(d)&&d>=1&&d<=31?d:null;save();render()}return}
   if(ac==="rtog"){const k=t.dataset.k,L=S.recLog[k]=S.recLog[k]||{};if(t.checked){L[t.dataset.r]=true;toast("Ricorrente fatta. +5 XP")}else delete L[t.dataset.r];if(!Object.keys(L).length)delete S.recLog[k];save();render();return}
@@ -619,6 +696,7 @@ $("ovl").onclick=closeMenu;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 setInterval(()=>{if(!$("cm")||document.hidden||ED)return;nextMsg()},9000);
 applyTheme();render();
+if(typeof navigator!=="undefined"&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 </script>
 </body>
 </html>
