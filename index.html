@@ -2144,5 +2144,14 @@ coachList=function(st,area){
 if(typeof render==="function")render();
 
 </script>
+<script>
+/* ===== v14: cambiare battuta non fa saltare l'avatar ===== */
+(function(){
+  if(typeof clearTimeout==="function" && typeof V11_TALK_TIMER!=="undefined" && V11_TALK_TIMER){clearTimeout(V11_TALK_TIMER);V11_TALK_TIMER=null;}
+  if(typeof document!=="undefined" && document.querySelector){var h=document.querySelector(".v10hero");if(h&&h.classList)h.classList.remove("v11-talk");}
+  v11Talk=function(){};
+  nextMsg=function(){_v11NextMsg();};
+})();
+</script>
 </body>
 </html>
