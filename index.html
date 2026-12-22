@@ -2,13 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Il mio 2027</title>
+<title>Bro</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B1128">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Il mio 2027">
+<meta name="apple-mobile-web-app-title" content="Bro">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -420,13 +420,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 </style>
 </head>
 <body>
-<div id="v26splash" class="v26splash" role="status" aria-label="Avvio de Il mio 2027">
+<div id="v26splash" class="v26splash" role="status" aria-label="Bentornato su Bro">
  <div class="v26spl-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="v26spl-core">
   <div class="v26spl-avawrap"><span class="v26spl-ring" aria-hidden="true"></span><span class="v26spl-ring2" aria-hidden="true"></span><div class="v26spl-ava"><img id="v26splimg" src="avatar-icons/web/idle-256.png?v=26" alt=""></div></div>
-  <div class="v26spl-mark"><span>IL MIO</span><strong>2027<em>.</em></strong></div>
+  <div class="v26spl-mark"><span>BENTORNATO</span><strong>Bro<em>.</em></strong></div>
   <div class="v26spl-bar" aria-hidden="true"><i></i></div>
-  <p class="v26spl-tag">si parte da qui.</p>
+  <p class="v26spl-tag">si riparte da qui, insieme.</p>
  </div>
 </div>
 
@@ -757,7 +757,7 @@ function drawerHTML(){
   <button class="row-btn" data-act="mimport"><span>Ripristina un backup</span><span class="rv">.json</span></button>
   <input type="file" id="importFile" accept="application/json,.json" hidden>
   <button class="row-btn" data-act="mreset" id="reset"><span>Resetta tutto</span><span class="rv">azzera i dati</span></button>
-  <p class="sub" style="margin:16px 2px 0;font-size:12px">Il mio 2027 · versione web. I dati restano su questo dispositivo.</p>`;
+  <p class="sub" style="margin:16px 2px 0;font-size:12px">Bro · versione web. I dati restano su questo dispositivo.</p>`;
 }
 function openMenu(){
   const d=$("drawer");$("dwrap").innerHTML=(window.v30DrawerHTML?window.v30DrawerHTML():drawerHTML());$("ovl").hidden=false;d.classList.add("open");d.setAttribute("aria-hidden","false");$("burger").setAttribute("aria-expanded","true");document.body.classList.add("lock");
@@ -4175,22 +4175,58 @@ var _v29Cal=viewCal;
 viewCal=function(){
   var h=_v29Cal();var p=v29SplitCal(h);V29_PLAN.fit=p.fit||V29_PLAN.fit;V29_PLAN.diet=p.diet||V29_PLAN.diet;
   var ci=p.pre.indexOf('<div class="calh"');var head=ci>=0?p.pre.slice(0,ci):p.pre,cal=ci>=0?p.pre.slice(ci):'';
-  var out=head+p.day+v29MemoHTML()+cal+p.other.join('')+p.rec;
+  var out=head+p.day+cal+v29MemoHTML()+p.other.join('')+p.rec;
   return out;
 };
+function v31StripCard(html){
+  return String(html||'').replace(/^<section[^>]*>/,'').replace(/<\/section>\s*$/,'');
+}
+function v31TrainMacro(report,fit){
+  var rep=v31StripCard(report),plan=v31StripCard(fit);
+  var today=dkey();
+  var count=Object.keys(S.fitLog||{}).filter(function(k){return S.fitLog[k]&&k>='2027-01-04'&&k<='2027-06-30'}).length;
+  var before=today<'2027-01-04';
+  var big=before?'4 gen':count+'/178';
+  var hint=before?'si parte lunedì':'allenamenti fatti';
+  var desc=before?'Report, piano e micro obiettivi':'Tocca per aprire report e piano';
+  var h='<section class="card v26wmacro v31trainmacro" data-v31="train-macro" data-v26="trainmacro"><details class="v26wdet v31traindet"><summary><span class="v26wtop"><span class="v26wicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></span><span class="v26wlab"><small>Macrosezione</small><h2>Allenamenti</h2></span><span class="v26wchev" aria-hidden="true">⌄</span></span><span class="v26wmeta"><span><b class="v26wbig">'+big+'</b><small class="v26whint">'+hint+'</small></span><span class="v26wdesc">'+desc+'</span></span></summary><div class="v26wbody v31trainbody">'+rep+plan+'</div></details></section>';
+  return h;
+}
 var _v29Area=viewArea; /* piani spostati nella tab Fisico (viewPeso) */
 var _v29Peso=viewPeso;
 viewPeso=function(){
-  var h=_v29Peso();v29PlansHTML();var diet=V29_PLAN.diet||'';
+  var h=_v29Peso();v29PlansHTML();var diet=V29_PLAN.diet||'',fit=V29_PLAN.fit||'';
+  var rm=h.match(/<section class="card v25fit" data-v25="report">[\s\S]*?<\/section>/);
+  var report=rm?rm[0]:'';if(rm)h=h.replace(rm[0],'');
+  var macro=v31TrainMacro(report,fit);
+  var i=h.indexOf('<section');h=i>=0?h.slice(0,i)+macro+h.slice(i):h+macro;
   if(diet)h=h+v30DietMacro(diet);
   return h;
 };
 var _v29Xp=viewXp;
+function v31Pts(n){return String(Math.max(0,Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 viewXp=function(st){
-  var h=_v29Xp(st);
-  var rows=(S.daily||[]).map(function(x){return esc(x.t)+' <b>+'+v29Effort(x.t)+' XP</b>'}).join(' · ');
-  var g='<section class="card v29xpg"><div class="head"><div><h2>Come si guadagna adesso</h2></div></div><p class="sub">Ogni obiettivo vale in base a quanto è tosto. Giornata tutta spuntata: <b>+10 XP</b> bonus.</p><p><b>Fissi di oggi:</b> '+(rows||'—')+'</p><p><b>Impegni e cose aggiunte:</b> +5 XP per le cose leggerissime, +8 per quelle normali, +10 per studio e roba mentale, +15 per allenamenti e fatica fisica. Vale anche per i ricorrenti. Mini-step +10, obiettivo chiuso +30, pesata +5.</p></section>';
-  return h+g;
+  var h=_v29Xp(st),m=h.match(/<section class="card">[\s\S]*?<h2>Ultimi 14 giorni<\/h2>[\s\S]*?<\/section>/);
+  var chart=m?m[0]:'';var s=stats(),avail=Math.max(0,s.xp-(S.spent||0)),list=(S.rewards||[]).slice();
+  var isOk=function(r){if(r.done)return false;if(r.k==='p')return avail>=(+r.v||0);return typeof unl==='function'&&unl(r,s)};
+  list.sort(function(a,b){var sa=a.done?2:isOk(a)?0:1,sb=b.done?2:isOk(b)?0:1;if(sa!==sb)return sa-sb;return (a.k==='p'?(+a.v||0):999999)-(b.k==='p'?(+b.v||0):999999)});
+  var nOk=list.filter(isOk).length,nTot=list.length;
+  var saldo='<section class="card v31balance" data-v31="saldo"><div class="head"><div><h2>Saldo punti</h2></div><span class="cnt">livello '+s.level+'</span></div><div class="v31saldo"><b>'+v31Pts(avail)+'</b><span>punti premio disponibili</span></div></section>';
+  var rows=list.map(function(r){
+    var ok=isOk(r),done=!!r.done,cls=done?'done':ok?'ok':'lock';var ic=done?'✓':ok?'🎁':'🔒';var title=esc(r.t),sub='',btn='';
+    if(r.k==='p'){
+      var cost=+r.v||0,miss=Math.max(0,cost-avail);
+      sub=done?'Riscattato ✓ · -'+v31Pts(cost)+' punti':ok?'Riscattabile · costa '+v31Pts(cost)+' punti':'Costa '+v31Pts(cost)+' punti · mancano '+v31Pts(miss)+' punti';
+      if(ok)btn='<button class="btn v31claim" data-act="claimp" data-r="'+esc(r.id)+'">Riscatta</button>';
+    }else{
+      var why=typeof cond==='function'?cond(r):'un traguardo';
+      sub=done?'Riscattato ✓':ok?'Riscattabile ora':'Bloccato · serve '+why;
+      if(ok)btn='<button class="btn v31claim" data-act="claim" data-r="'+esc(r.id)+'">Riscatta</button>';
+    }
+    return '<div class="v31rw '+cls+'" data-v31rw="'+cls+'"><span class="v31rwic" aria-hidden="true">'+ic+'</span><div class="v31rwtxt"><strong>'+title+'</strong><small>'+sub+'</small></div>'+btn+'</div>';
+  }).join('');
+  var premi='<section class="card v31rewards" data-v31="premi"><div class="head"><div><h2>Premi</h2></div><span class="cnt">'+nOk+' riscattabili · '+nTot+' totali</span></div>'+(nTot?'<div class="v31rlist">'+rows+'</div>':'<p class="sub v31empty">Nessun premio in raccolta: aggiungi i bisogni del mese e Bro li trasforma in premi.</p>')+'<button class="row-btn v31manage" data-tab="premi"><span>Gestisci i premi</span><span class="rv">Bisogni del mese ›</span></button></section>';
+  return saldo+premi+chart;
 };
 window.v29={effort:v29Effort,stats:stats,xpMap:xpMap,areaXP:v29AreaXP,ringP:v29RingP,cats:V29_CATS,suggestions:v29Suggestions,summary:v29SummaryHTML,memo:v29MemoHTML,addDays:v29AddDays};
 document.addEventListener('click',function(e){
@@ -4241,11 +4277,67 @@ render();
 .v30memo .v29acts{gap:6px}
 .v30memo .v29acts button{font-size:11.5px;padding:7px 10px}
 </style>
+<style id="v31-style">
+/* v31 — Punti essenziale, macro Allenamenti, menu più arioso */
+.v31balance .head,.v31rewards .head{margin-bottom:4px}
+.v31saldo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
+.v31saldo b{font-size:46px;font-weight:900;letter-spacing:-.055em;line-height:1;color:var(--ink)}
+.v31saldo span{font-size:13px;color:var(--mute);font-weight:650}
+.v31rlist{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.v31rw{display:flex;align-items:center;gap:10px;padding:11px;border-radius:15px;border:1px solid var(--bd);background:var(--surf);min-width:0}
+.v31rw.ok{border-color:color-mix(in srgb,var(--a,#ffb199) 68%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--a,#ffb199) 15%,transparent),rgba(255,255,255,.04));box-shadow:0 8px 22px rgba(255,132,94,.13)}
+.v31rw.lock{opacity:.6;border-style:dashed}
+.v31rw.done{opacity:.74}
+.v31rwic{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:16px;background:color-mix(in srgb,var(--a,#ffb199) 14%,transparent)}
+.v31rw.ok .v31rwic{background:var(--a,#ffb199);color:#241019}
+.v31rwtxt{flex:1;min-width:0}
+.v31rwtxt strong{display:block;font-size:14px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.v31rwtxt small{display:block;margin-top:2px;font-size:11.5px;line-height:1.3;color:var(--mute)}
+.v31rw.ok .v31rwtxt small{color:var(--ink);font-weight:700;opacity:.8}
+.v31claim{flex:none;padding:8px 10px!important;border-radius:12px!important;font-size:12px!important;min-height:36px}
+.v31manage{margin:0!important}
+.v31empty{margin:8px 0 12px}
+.v31trainbody{padding:0 8px 8px!important}
+.v31trainbody>.head{padding:12px 3px 4px}
+.v31trainbody>.head h2{font-size:18px}
+/* Menu hamburger: spaziatura uniforme, niente overflow */
+#drawer{width:min(92vw,366px);padding-left:16px;padding-right:16px;overflow-x:hidden}
+.v30dw{display:flex;flex-direction:column;gap:9px;padding-bottom:4px}
+.v30dw .dtop{margin:0 0 4px;padding:2px 1px 0}
+.v30dw .dtop .dme{flex:1}
+.v30dw .v30det{margin:0;border-radius:16px;background:rgba(255,255,255,.045)}
+.v30dw .v30det>summary{padding:12px 12px;gap:10px;min-height:58px}
+.v30dw .v30ic{width:36px;height:36px;border-radius:12px}
+.v30dw .v30tt{gap:2px}
+.v30dw .v30tt b{line-height:1.15}
+.v30dw .v30tt small{line-height:1.25}
+.v30dw .v30body{padding:0 12px 12px;border-top:1px solid var(--bd,rgba(255,255,255,.08))}
+.v30dw .v30body .sec2{margin:14px 1px 8px}
+.v30dw .v30body .sec2:first-child{margin-top:11px}
+.v30dw .fld{margin:10px 0 0}
+.v30dw .fld span{margin:0 1px 6px;font-size:12px}
+.v30dw .fld input{display:block;width:100%;height:46px;padding:0 13px;border-radius:14px;font-size:15px}
+.v30dw .stats3{gap:6px}
+.v30dw .stats3 div{padding:10px 4px;border-radius:14px}
+.v30dw .stats3 b{font-size:20px}
+.v30dw .stats3 small{display:block;font-size:10px;line-height:1.2}
+.v30dw .v30mini{margin:10px 1px 2px;font-size:11.5px;line-height:1.5}
+.v30dw .seg{gap:6px}
+.v30dw .sg{padding:10px 4px;font-size:12.5px;border-radius:12px;min-width:0}
+.v30dw .row-btn{min-height:46px;padding:11px 12px;margin-bottom:7px;border-radius:13px;font-size:13.5px}
+.v30dw .row-btn .rv{font-size:11.5px;flex:none;max-width:52%;text-align:right}
+.v30dw .row-btn span:first-child{min-width:0;overflow-wrap:anywhere}
+.v30dw .v17rembox{margin-bottom:0}
+.v30dw .v17check,.v30dw .v17remrow{padding-left:1px;padding-right:1px;min-height:42px;font-size:13.5px}
+.v30dw .v17remgrid{margin-bottom:0}
+.v30dw .v30body>.row-btn:last-child{margin-bottom:0}
+.v30dw>p.sub{margin:2px 2px 0!important;line-height:1.45}
+</style>
 <script id="v30-menu">
 /* v30: menu hamburger a gruppi richiudibili */
 (function(){
 'use strict';
-try{if(S.schemaVersion<30){S.schemaVersion=30;save()}}catch(e){}
+try{if(S.schemaVersion<31){S.schemaVersion=31;save()}}catch(e){}
 function escx(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 window.v30DrawerHTML=function(){
   var st=stats(),pr=S.profile||{},nm=pr.name||'Lorenzo',ini=(String(nm).trim().charAt(0)||'L').toUpperCase(),th=S.theme||'notte';
@@ -4273,7 +4365,7 @@ window.v30DrawerHTML=function(){
   h+='<p class="sec2">Copie interne automatiche</p>'+brow+'<button class="row-btn" data-act="bksnap"><span>Crea copia interna adesso</span><span class="rv">senza uscire</span></button>';
   h+='<p class="sec2">Zona delicate</p><button class="row-btn" data-act="mreset" id="reset"><span>Resetta tutto</span><span class="rv">azzera i dati</span></button>';
   h+='</div></details>';
-  h+='<p class="sub" style="margin:10px 2px 0;font-size:11.5px;opacity:.8">Il mio 2027 · versione web. I dati restano su questo dispositivo.</p></div>';
+  h+='<p class="sub" style="margin:10px 2px 0;font-size:11.5px;opacity:.8">Bro · versione web. I dati restano su questo dispositivo.</p></div>';
   return h;
 };
 })();
