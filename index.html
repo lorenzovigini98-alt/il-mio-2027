@@ -1989,7 +1989,7 @@ function v9State(st){
 function v9HeroHTML(st){
   var state=v9State(st),label=V9_LABELS[state]||"avatar";
   var rings=AREAS.map(function(a,i){
-    var r=[54,41,28][i],C=[339,258,176][i],p=aStat(a[0]).p/100;
+    var r=[54,41,28][i],C=[339,258,176][i],p=(typeof v29RingP==='function'?v29RingP(a[0]):aStat(a[0]).p/100);
     return '<circle cx="62" cy="62" r="'+r+'" stroke="var(--acc2)"/><circle class="rg" cx="62" cy="62" r="'+r+'" stroke="'+a[2]+'" stroke-dasharray="'+C+'" style="--C:'+C+';stroke-dashoffset:'+(C*(1-p))+'"/>';
   }).join("");
   var word=HERO[Math.min(st.level-1,9)].slice(0,-1),lvlName=LEVELS[Math.min(st.level-1,9)];
@@ -2090,7 +2090,7 @@ render();
 v9HeroHTML=function(st){
   var state=v9State(st),label=V9_LABELS[state]||"avatar";
   var rings=AREAS.map(function(a,i){
-    var r=[54,41,28][i],C=[339,258,176][i],p=aStat(a[0]).p/100;
+    var r=[54,41,28][i],C=[339,258,176][i],p=(typeof v29RingP==='function'?v29RingP(a[0]):aStat(a[0]).p/100);
     return '<circle cx="62" cy="62" r="'+r+'" stroke="var(--acc2)"/><circle class="rg" cx="62" cy="62" r="'+r+'" stroke="'+a[2]+'" stroke-dasharray="'+C+'" style="--C:'+C+';stroke-dashoffset:'+(C*(1-p))+'"/>';
   }).join("");
   var word=HERO[Math.min(st.level-1,9)].slice(0,-1),lvlName=LEVELS[Math.min(st.level-1,9)];
@@ -4082,7 +4082,20 @@ function xpMap(){
   (S.events||[]).forEach(function(e){if(e&&e.x)add(e.d,v29Effort(e.t))});
   return m;
 }
-globalThis.stats=stats;globalThis.xpMap=xpMap;
+function v29AreaXP(id){
+  var xp=0,ar=function(t){return typeof v24Area==='function'?v24Area(t):'salute'};
+  (S.goals||[]).forEach(function(g){if(g.area===id){xp+=g.steps.filter(function(s){return s.done}).length*10;if(isDone(g))xp+=30}});
+  if(id==='salute'){
+    Object.keys(S.log||{}).forEach(function(k){xp+=v29LogXP(S.log[k]);if(S.log[k]._all)xp+=10});
+    xp+=Object.keys(S.weight&&S.weight.log||{}).length*5;
+    xp+=Object.keys(S.weekly||{}).length*30;
+  }
+  Object.keys(S.recLog||{}).forEach(function(k){Object.keys(S.recLog[k]||{}).forEach(function(rid){var r=(S.rec||[]).filter(function(y){return String(y.id)===String(rid)})[0];if(r&&ar(r.t)===id)xp+=v29Effort(r.t)})});
+  (S.events||[]).forEach(function(e){if(e&&e.x&&ar(e.t)===id)xp+=v29Effort(e.t)});
+  return xp;
+}
+function v29RingP(id){return ((v29AreaXP(id)%100)+100)%100/100}
+globalThis.stats=stats;globalThis.xpMap=xpMap;globalThis.v29AreaXP=v29AreaXP;globalThis.v29RingP=v29RingP;
 function v29Pl(cat){return new Date(cat.days*864e5)}
 function v29LastDone(cat,today){
   var lg=S.v29&&S.v29.log&&S.v29.log[cat.id];var dn=S.v29&&S.v29.done&&S.v29.done[cat.id];
@@ -4175,7 +4188,7 @@ viewXp=function(st){
   var g='<section class="card v29xpg"><div class="head"><div><h2>Come si guadagna adesso</h2></div></div><p class="sub">Ogni obiettivo vale in base a quanto è tosto. Giornata tutta spuntata: <b>+10 XP</b> bonus.</p><p><b>Fissi di oggi:</b> '+(rows||'—')+'</p><p><b>Impegni e cose aggiunte:</b> +5 XP per le cose leggerissime, +8 per quelle normali, +10 per studio e roba mentale, +15 per allenamenti e fatica fisica. Vale anche per i ricorrenti. Mini-step +10, obiettivo chiuso +30, pesata +5.</p></section>';
   return h+g;
 };
-window.v29={effort:v29Effort,stats:stats,xpMap:xpMap,cats:V29_CATS,suggestions:v29Suggestions,summary:v29SummaryHTML,memo:v29MemoHTML,addDays:v29AddDays};
+window.v29={effort:v29Effort,stats:stats,xpMap:xpMap,areaXP:v29AreaXP,ringP:v29RingP,cats:V29_CATS,suggestions:v29Suggestions,summary:v29SummaryHTML,memo:v29MemoHTML,addDays:v29AddDays};
 document.addEventListener('click',function(e){
   var t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;
   var act=t.getAttribute('data-act');
