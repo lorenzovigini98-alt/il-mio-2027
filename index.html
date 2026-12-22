@@ -12,9 +12,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bro">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v35.png?v=35">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64-v35.png?v=35">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v35.png?v=35">
+<link rel="icon" type="image/png" sizes="192x192" href="bro-icon-192-v35.png?v=35">
+<link rel="icon" type="image/png" sizes="512x512" href="bro-icon-512-v35.png?v=35">
 <meta name="claude:search" content="App personale per buoni propositi e obiettivi del 2027 in mini-step. Home a tile grandi in stile bento con anelli di progresso per area, livelli, badge in slang giovanile e premi personali che si sbloccano. Funziona anche da planner con giornata di oggi, impegni ricorrenti che danno XP, pagina punti con andamento e statistiche, anteprima dei prossimi giorni e calendario mensile. Include fissi giornalieri (flessioni, addominali, corsa, letto) con serie di giorni e routine skin care nel weekend. Tema scuro blu notte con vetro leggero, accento corallo rosa e pesca, ispirato alle app Apple.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -914,7 +916,7 @@ $("ovl").onclick=closeMenu;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 setInterval(()=>{if(!$("cm")||document.hidden||ED)return;nextMsg()},9000);
 applyTheme();render();
-if(typeof navigator!=="undefined"&&"serviceWorker" in navigator){var v34Had=!!navigator.serviceWorker.controller,v34Reloading=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(v34Had&&!v34Reloading){v34Reloading=true;location.reload()}});navigator.serviceWorker.register("sw.js?v=34",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}
+if(typeof navigator!=="undefined"&&"serviceWorker" in navigator){var v34Had=!!navigator.serviceWorker.controller,v34Reloading=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(v34Had&&!v34Reloading){v34Reloading=true;location.reload()}});navigator.serviceWorker.register("sw.js?v=35",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}
 </script>
 <script>
 /* ===== v4 core: modello, Oggi, rito, statistiche, PWA ===== */
@@ -2413,7 +2415,7 @@ function v17Slot(){var s=dkey()+' '+v17Pad(new Date().getHours())+':'+v17Pad(new
 function v17RemToast(title,body,key){
   var e=$('toast');if(!e)return;e.innerHTML='<b>'+esc(title)+'</b> · '+esc(body)+' <button class="v17undo" data-act="v17snooze" data-key="'+esc(key||'')+'" type="button">Snooze 1h</button>';e.classList.add('s');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('s')},6200);
 }
-function v17Push(title,body,tag){try{if(typeof Notification!=='undefined'&&Notification.permission==='granted')new Notification(title,{body:body,tag:tag,icon:'icon-192.png'})}catch(e){}}
+function v17Push(title,body,tag){try{if(typeof Notification!=='undefined'&&Notification.permission==='granted')new Notification(title,{body:body,tag:tag,icon:'bro-icon-192-v35.png?v=35'})}catch(e){}}
 function v17CheckReminders(){
   ensureV17();var r=S.reminders,nowD=new Date(),now=nowD.getHours()*60+nowD.getMinutes();if(v17Quiet(r,now))return;
   var nowTs=Date.now();Object.keys(S.remSnooze).forEach(function(k){if(+S.remSnooze[k]<=nowTs)delete S.remSnooze[k]});
@@ -3587,31 +3589,16 @@ function v26NowState(){
   try{if(typeof v9State==='function'&&typeof stats==='function'){var s=v9State(stats());if(V26_ICONS.indexOf(s)>=0)return s}}catch(e){}
   return 'idle';
 }
-function v26IconHref(state,size){return 'avatar-icons/web/'+state+'-'+size+'.png?v=26'}
-function v26Manifest(state){
-  try{
-    if(typeof fetch!=='function'||typeof Blob==='undefined'||typeof URL==='undefined'||!URL.createObjectURL)return;
-    var link=document.querySelector('link[rel="manifest"]');if(!link)return;
-    fetch('manifest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){
-      m.icons=[{src:v26IconHref(state,256),sizes:'256x256',type:'image/png',purpose:'any'},{src:v26IconHref(state,512),sizes:'512x512',type:'image/png',purpose:'any'},{src:v26IconHref(state,512),sizes:'512x512',type:'image/png',purpose:'maskable'}];
-      var blob=new Blob([JSON.stringify(m)],{type:'application/manifest+json'}),u=URL.createObjectURL(blob);
-      if(link.dataset&&link.dataset.v26Blob&&URL.revokeObjectURL){try{URL.revokeObjectURL(link.dataset.v26Blob)}catch(e){}}
-      link.href=u;if(link.dataset)link.dataset.v26Blob=u;
-    }).catch(function(){});
-  }catch(e){}
-}
+function v26AvatarHref(state,size){return 'avatar-icons/web/'+state+'-'+size+'.png?v=26'}
+function v26IconHref(state,size){return size>=512?'bro-icon-512-v35.png?v=35':'bro-icon-192-v35.png?v=35'}
+function v26Manifest(state){return}
 function v26SetIcon(state){
   if(V26_ICONS.indexOf(state)<0)state='idle';
-  var links=document.querySelectorAll?document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]'):[];
-  for(var i=0;i<links.length;i++){
-    var l=links[i],rel=l.getAttribute?l.getAttribute('rel'):l.rel;
-    l.href=v26IconHref(state,256);if(l.setAttribute)l.setAttribute('sizes','256x256');
-  }
   var spl=document.getElementById?document.getElementById('v26splimg'):null;
-  if(spl)spl.src=v26IconHref(state,256);
+  if(spl)spl.src=v26AvatarHref(state,256);
   var root=document.documentElement;
   if(root&&root.setAttribute)root.setAttribute('data-avatar-icon',state);
-  if(!V26.iconInit||V26.iconState!==state){V26.iconInit=true;V26.iconState=state;v26Manifest(state)}
+  V26.iconInit=true;V26.iconState=state;
   return state;
 }
 function v26SplashInit(){
