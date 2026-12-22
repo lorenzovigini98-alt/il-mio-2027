@@ -4370,5 +4370,254 @@ window.v30DrawerHTML=function(){
 };
 })();
 </script>
+<style id="v32-style">
+.v32hero{display:flex;align-items:center;gap:6px;min-height:150px;overflow:hidden;position:relative}
+.v32hero .v32herotxt{flex:1;min-width:0;position:relative;z-index:1}
+.v32hero .head{margin-bottom:2px}
+.v32hero .v31saldo{margin-top:7px;flex-direction:column;align-items:flex-start;gap:2px}
+.v32hero .v31saldo b{font-size:48px}
+.v32pavatar{width:128px;height:128px;flex:none;object-fit:contain;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.28));transform-origin:50% 90%}
+.v32hero.zero .v32pavatar{opacity:.94;filter:saturate(.8) drop-shadow(0 10px 20px rgba(0,0,0,.25))}
+.v32hero.ready .v32pavatar{animation:v32Float 2.8s ease-in-out infinite alternate}
+@keyframes v32Float{from{transform:translateY(2px) scale(1)}to{transform:translateY(-4px) scale(1.02)}}
+@media(prefers-reduced-motion:reduce){.v32hero.ready .v32pavatar{animation:none}}
+.v32rwhead{display:flex;align-items:flex-start;gap:4px;min-width:0}
+.v32rwhead strong{flex:1;min-width:0}
+.v32pencil{flex:none;border:0;background:transparent;color:var(--mute);font-size:15px;line-height:1;width:28px;height:28px;margin:-4px -4px 0 0;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v32pencil:active{color:var(--ink)}
+.v32badgecard{padding:0!important;overflow:hidden}
+.v32badgecard>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v32badgecard>summary::-webkit-details-marker{display:none}
+.v32badgecard .v32badgeico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--a,#ffb199) 16%,transparent);font-size:17px;flex:none}
+.v32badgecard .v32badgetxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v32badgecard .v32badgetxt b{font-size:15px;font-weight:850;line-height:1.15}
+.v32badgecard .v32badgetxt small{font-size:11.5px;color:var(--mute);line-height:1.25}
+.v32badgecard .v32bcnt{font-size:12px;font-weight:800;color:var(--a,#ffb199);flex:none}
+.v32badgecard .v32bchev{font-size:18px;color:var(--mute);transition:transform .18s ease;flex:none}
+.v32badgecard[open] .v32bchev{transform:rotate(180deg)}
+.v32badgebody{padding:0 12px 14px;border-top:1px solid var(--bd,rgba(255,255,255,.08))}
+.v32badgebody .bg{gap:8px;padding-top:12px}
+.v32badgebody .b{padding:13px 7px;border-radius:20px}
+.v32badgebody .stamp{width:48px;height:48px;border-radius:15px;font-size:15px;margin-bottom:7px}
+.v32badgebody .b strong{font-size:12px}
+.v32badgebody .b small{font-size:10px;line-height:1.25}
+.v32manage-list{margin-top:12px}
+@media(max-width:350px){.v32pavatar{width:104px;height:104px}.v32hero .v31saldo b{font-size:40px}}
+</style>
+<script id="v32">
+/* ===== v32: cose che servono, premi editabili, badge estesi, avatar punti ===== */
+(function(){
+'use strict';
+function v32Ensure(){
+  if(typeof ensureV6==='function')ensureV6();
+  if(!S.rewards||!Array.isArray(S.rewards))S.rewards=[];
+  if(!S.v32||typeof S.v32!=='object'||Array.isArray(S.v32))S.v32={};
+  var changed=false;
+  if(!S.v32.mig){
+    Object.keys(S.wishes||{}).forEach(function(mk){var m=S.wishes[mk];var items=m&&Array.isArray(m.items)?m.items:[];items.forEach(function(w){
+      if(!S.rewards.some(function(r){return String(r.wid)===String(w.id)})){
+        S.rewards.push({id:'rw'+w.id,t:w.title,k:'p',v:+w.points||v6Price(+w.cost||0),cost:+w.cost||0,cat:w.cat==='casa'?'casa':'pers',month:mk,wid:w.id,done:w.status==='riscattato',n:0});
+      }
+    })});
+    S.v32.mig=1;changed=true;
+  }
+  if(+S.schemaVersion<32){S.schemaVersion=32;changed=true;}
+  if(changed){try{save()}catch(e){}}
+}
+function v32Uid(){return Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
+function v32DailyCount(){var l=S.log||{};var n=0;Object.keys(l).forEach(function(k){n+=Object.keys(l[k]||{}).filter(function(x){return x!=='_all'}).length});return n}
+function v32RecCount(){var r=S.recLog||{};var n=0;Object.keys(r).forEach(function(k){n+=Object.keys(r[k]||{}).length});return n}
+function v32FitCount(){var f=S.fitLog||{};return Object.keys(f).filter(function(k){return !!f[k]}).length}
+function v32WeighCount(){return Object.keys((S.weight&&S.weight.log)||{}).length}
+function v32RitoCount(){return Object.keys(S.reviews||{}).length}
+function v32AreaDone(a){return (S.goals||[]).some(function(g){return g.area===a&&Array.isArray(g.steps)&&g.steps.length>0&&g.steps.every(function(x){return x.done})})}
+function B(id,stamp,name,req,flavor,pred){return [id,stamp,name,req,flavor,pred]}
+var V32_BADGES=[
+ B('lv2','Lv2','In moto','Arriva al livello 2','Primo livello: bro è ufficialmente in cammino.',function(s){return s.level>=2}),
+ B('lv4','Lv4','Bro in crescita','Arriva al livello 4','Quattro livelli: qui si inizia a fare sul serio.',function(s){return s.level>=4}),
+ B('lv5','Lv5','Metà strada?','Arriva al livello 5','Cinque livelli, mica pizza e fichi.',function(s){return s.level>=5}),
+ B('lv7','Lv7','Sette e passa','Arriva al livello 7','Sette livelli: bro sta salendo di brutto.',function(s){return s.level>=7}),
+ B('lv8','Lv8','Ottimo livello','Arriva al livello 8','Otto livelli: costanza da manuale.',function(s){return s.level>=8}),
+ B('lv9','Lv9','Quasi dieci','Arriva al livello 9','Manca un passo alla doppia cifra.',function(s){return s.level>=9}),
+ B('lv10','Lv10','Dieci tondo','Arriva al livello 10','Dieci livelli: numero tondo, aura infinita.',function(s){return s.level>=10}),
+ B('lv15','Lv15','Quindici carati','Arriva al livello 15','Quindici livelli: mica male per uno che diceva “domani”.',function(s){return s.level>=15}),
+ B('lv20','Lv20','Venti di gloria','Arriva al livello 20','Venti livelli: bro è patrimonio nazionale.',function(s){return s.level>=20}),
+ B('lv25','Lv25','Quarto di secolo','Arriva al livello 25','Venticinque livelli di puro lavoro.',function(s){return s.level>=25}),
+ B('lv30','Lv30','Trentello','Arriva al livello 30','Trenta livelli: roba seria.',function(s){return s.level>=30}),
+ B('lv40','Lv40','Quaranta e non sente','Arriva al livello 40','Quaranta livelli: leggenda in costruzione.',function(s){return s.level>=40}),
+ B('lv50','Lv50','Cinquanta, bro','Arriva al livello 50','Cinquanta livelli: inchino.',function(s){return s.level>=50}),
+ B('xp100','100','Cento in tasca','Accumula 100 XP','Primo centello: si comincia a ragionare.',function(s){return s.xp>=100}),
+ B('xp250','250','Duecentocinquanta','Accumula 250 XP','Duecentocinquanta XP: bro scalda i motori.',function(s){return s.xp>=250}),
+ B('xp500','500','Mezzo migliaio','Accumula 500 XP','Cinquecento XP: metà strada verso il primo migliaio.',function(s){return s.xp>=500}),
+ B('xp1000','1K','Mille!','Accumula 1.000 XP','Mille XP: bro è ufficialmente una macchina.',function(s){return s.xp>=1000}),
+ B('xp2500','2.5K','Duemilacinquecento','Accumula 2.500 XP','Duemilacinquecento XP: roba da maratona.',function(s){return s.xp>=2500}),
+ B('xp5000','5K','Cinquemila','Accumula 5.000 XP','Cinquemila XP: livello leggenda.',function(s){return s.xp>=5000}),
+ B('xp10000','10K','Diecimila','Accumula 10.000 XP','Diecimila XP: sceneggiatura finita, finale leggendario.',function(s){return s.xp>=10000}),
+ B('str7','7gg','Nun se molla','7 giorni di serie consecutiva','Sette giorni di fila: nun se molla, bro.',function(s){return s.best>=7}),
+ B('str14','14gg','Catena di ferro','14 giorni di serie consecutiva','Due settimane di fila: catena di ferro.',function(s){return s.best>=14}),
+ B('str30','30gg','Mese di fuoco','30 giorni di serie consecutiva','Un mese intero senza mollare: fuoco.',function(s){return s.best>=30}),
+ B('str60','60gg','Stoico','60 giorni di serie consecutiva','Sessanta giorni: roba da stoici.',function(s){return s.best>=60}),
+ B('str100','100gg','Cento di fila','100 giorni di serie consecutiva','Cento giorni: non esiste più la scusa.',function(s){return s.best>=100}),
+ B('daily10','10','Routine avviata','Completa 10 fissi','Dieci fissi fatti: l’abitudine parte.',function(s){return v32DailyCount()>=10}),
+ B('daily50','50','Cinquanta fissi','Completa 50 fissi','Cinquanta fissi: ormai è routine.',function(s){return v32DailyCount()>=50}),
+ B('daily100','100','Routine da campione','Completa 100 fissi','Cento fissi: campione di costanza.',function(s){return v32DailyCount()>=100}),
+ B('daily250','250','Immortale','Completa 250 fissi','Duecentocinquanta fissi: immortale.',function(s){return v32DailyCount()>=250}),
+ B('rec1','1','Agenda viva','Spunta 1 ricorrente','Prima ricorrente fatta: agenda viva.',function(s){return v32RecCount()>=1}),
+ B('rec10','10','Puntuale','Spunta 10 ricorrenti','Dieci ricorrenti: non ti sfugge niente.',function(s){return v32RecCount()>=10}),
+ B('rec50','50','Non ti sfugge niente','Spunta 50 ricorrenti','Cinquanta ricorrenti: organizzazione livello pro.',function(s){return v32RecCount()>=50}),
+ B('goal10','10','Collezionista di W','Chiudi 10 obiettivi','Dieci obiettivi chiusi: collezione di W.',function(s){return s.goals>=10}),
+ B('goal25','25','Macchina da obiettivi','Chiudi 25 obiettivi','Venticinque obiettivi: macchina.',function(s){return s.goals>=25}),
+ B('goal50','50','Leggenda','Chiudi 50 obiettivi','Cinquanta obiettivi chiusi: leggenda.',function(s){return s.goals>=50}),
+ B('areaFit','FIT','Fisico in festa','Chiudi un obiettivo di Fisico','Primo obiettivo fisico chiuso: si suda.',function(s){return v32AreaDone('salute')}),
+ B('areaPeople','GENTE','Gente sistemata','Chiudi un obiettivo di Gente & chill','Un obiettivo di gente chiuso: relazioni curate.',function(s){return v32AreaDone('relazioni')}),
+ B('areaProj','PROJ','Progetti chiusi','Chiudi un obiettivo di Progetti miei','Un progetto mio chiuso: roba fatta.',function(s){return v32AreaDone('progetti')}),
+ B('steps100','100','Centinaio di step','Completa 100 mini-step','Cento mini-step: un passo alla volta.',function(s){return s.steps>=100}),
+ B('steps250','250','Oltre la metà','Completa 250 mini-step','Duecentocinquanta step: bro vola.',function(s){return s.steps>=250}),
+ B('steps500','500','Cinquecento','Completa 500 mini-step','Cinquecento step: curva in salita.',function(s){return s.steps>=500}),
+ B('fit1','1','Si comincia','Completa 1 allenamento','Primo allenamento: si comincia.',function(s){return v32FitCount()>=1}),
+ B('fit10','10','In forma','Completa 10 allenamenti','Dieci allenamenti: si sente la differenza.',function(s){return v32FitCount()>=10}),
+ B('fit30','30','Macchina','Completa 30 allenamenti','Trenta allenamenti: corpo da macchina.',function(s){return v32FitCount()>=30}),
+ B('fit60','60','Acciaio','Completa 60 allenamenti','Sessanta allenamenti: acciaio.',function(s){return v32FitCount()>=60}),
+ B('fit100','100','Bestia certificata','Completa 100 allenamenti','Cento allenamenti: bestia certificata.',function(s){return v32FitCount()>=100}),
+ B('weigh1','1','Prima pesata','Registra 1 pesata','Prima pesata: si parte da qui.',function(s){return v32WeighCount()>=1}),
+ B('weigh10','10','Occhio alla bilancia','Registra 10 pesate','Dieci pesate: costanza sotto controllo.',function(s){return v32WeighCount()>=10}),
+ B('weigh30','30','Costante','Registra 30 pesate','Trenta pesate: dati veri, non sensazioni.',function(s){return v32WeighCount()>=30}),
+ B('weigh100','100','Data scientist del peso','Registra 100 pesate','Cento pesate: grafico come uno scienziato.',function(s){return v32WeighCount()>=100}),
+ B('rito1','1','Rito avviato','Fai 1 rito settimanale','Primo rito: ci si guarda indietro.',function(s){return v32RitoCount()>=1}),
+ B('rito5','5','Settimana fatta bene','Fai 5 riti settimanali','Cinque riti: bilancio padrone.',function(s){return v32RitoCount()>=5}),
+ B('rito20','20','Bilancio padrone','Fai 20 riti settimanali','Venti riti: il piano non è più un caso.',function(s){return v32RitoCount()>=20}),
+ B('rito52','52','Un anno di riti','Fai 52 riti settimanali','Cinquantadue riti: un anno intero di consapevolezza.',function(s){return v32RitoCount()>=52}),
+ B('skin5','5','Pelle glow','Fai 5 routine skin care','Cinque skin care: pelle glow.',function(s){return s.skin>=5}),
+ B('skin20','20','Faccia da pubblicità','Fai 20 routine skin care','Venti skin care: faccia da pubblicità.',function(s){return s.skin>=20})
+];
+V32_BADGES.forEach(function(b){if(!BADGES.some(function(x){return x[0]===b[0]}))BADGES.push(b)});
+function v32CanRedeem(r,st,avail){
+  if(!r||r.done)return false;
+  if(r.k==='p')return avail>=(+r.v||0);
+  return typeof unl==='function'&&unl(r,st);
+}
+function v32RewardRowsHTML(st,avail){
+  var list=(S.rewards||[]).slice();
+  list.sort(function(a,b){var sa=a.done?2:v32CanRedeem(a,st,avail)?0:1,sb=b.done?2:v32CanRedeem(b,st,avail)?0:1;if(sa!==sb)return sa-sb;return (a.k==='p'?(+a.v||0):999999)-(b.k==='p'?(+b.v||0):999999)});
+  return list.map(function(r){
+    var ok=v32CanRedeem(r,st,avail),done=!!r.done,cls=done?'done':ok?'ok':'lock';var ic=done?'✓':ok?'🎁':'🔒';var sub='',btn='';
+    if(r.k==='p'){
+      var cost=+r.v||0,miss=Math.max(0,cost-avail);
+      sub=done?'Riscattato ✓ · -'+v6Pts(cost)+' punti':ok?'Sbloccato · costa '+v6Pts(cost)+' punti':'Si sblocca a '+v6Pts(cost)+' punti · mancano '+v6Pts(miss)+' punti';
+      if(ok)btn='<button class="btn v31claim" data-act="claimp" data-r="'+esc(r.id)+'">Riscatta</button>';
+    }else{
+      var why=typeof cond==='function'?cond(r):'un traguardo';
+      sub=done?'Riscattato ✓':ok?'Sbloccato ora':'Bloccato · serve '+why;
+      if(ok)btn='<button class="btn v31claim" data-act="claim" data-r="'+esc(r.id)+'">Riscatta</button>';
+    }
+    return '<div class="v31rw '+cls+'" data-v31rw="'+cls+'"><span class="v31rwic" aria-hidden="true">'+ic+'</span><div class="v31rwtxt"><div class="v32rwhead"><strong>'+esc(r.t)+'</strong><button type="button" class="v32pencil" data-act="v32edit" data-r="'+esc(r.id)+'" aria-label="Modifica '+esc(r.t)+'">✎</button></div><small>'+sub+'</small></div>'+btn+'</div>';
+  }).join('');
+}
+function v32NeedsHomeHTML(st){
+  var list=(S.rewards||[]).filter(function(r){return r.k==='p'&&!r.done});
+  var total=list.reduce(function(n,r){return n+(+r.v||0)},0);
+  return '<section class="card wishcard v32needshome" data-v32="home-needs"><div class="head"><div><h2>Cose che mi servono</h2></div><span class="v4badge">lista aperta</span></div><p class="sub" style="margin:7px 0 6px">Non sono bisogni del mese: sono cose che ti servono davvero, con costi diversi. Arrivi agli XP giusti e le sblocchi.</p>'+(list.length?'<p class="noteok">'+list.length+(list.length===1?' cosa':' cose')+' in lista · '+v6Pts(total)+' punti per sbloccarle tutte.</p>':'')+'<div class="macrofoot"><span class="sub">20 punti per ogni € stimato</span><button class="btn" data-act="wishopen">'+(list.length?'Apri o aggiungi':'Aggiungi cosa ti serve')+'</button></div></section>';
+}
+function v32NeedsSheetHTML(){
+  var list=(S.rewards||[]).filter(function(r){return r.k==='p'&&!r.done});
+  var rows=list.map(function(r){
+    return '<div class="wishrow"><div><b>'+esc(r.t)+'</b><small>'+v6CatLabel(r.cat)+' · '+v6Eur(+r.cost||0)+' stimati → '+v6Pts(+r.v||0)+' punti</small></div><button class="x" data-act="v32needdel" data-r="'+esc(r.id)+'" aria-label="Togli '+esc(r.t)+'">×</button></div>';
+  }).join('');
+  return '<div class="shhead"><h2>Cose che mi servono</h2><button class="x2" data-act="sheetclose" aria-label="Chiudi">×</button></div><p class="sub" style="margin:2px 2px 12px">Una lista unica, senza scadenze mensili. Scrivi cosa ti serve davvero e una stima del costo: Bro lo trasforma in punti e lo sblocchi quando arrivi a quel saldo.</p><div class="shcard wishask"><h3>Aggiungi una cosa che ti serve</h3><div class="shgrid"><input type="text" id="wi-gen-t" class="full" maxlength="80" placeholder="Es. macchina del caffè" aria-label="Cosa ti serve"><input type="text" id="wi-gen-c" inputmode="decimal" maxlength="8" placeholder="Costo stimato € (es. 79)" aria-label="Costo stimato"><select id="wi-gen-cat" aria-label="Categoria"><option value="casa">Casa</option><option value="pers">Personale</option></select><button class="btn" data-act="v32needadd">Aggiungi cosa mi serve</button></div><p class="shnote">20 punti per ogni euro stimato, arrotondati a 50. Nessun limite mensile: la lista resta finché non la modifichi o riscatti.</p>'+(rows||'<p class="shnote">Ancora niente in lista. Aggiungi la prima cosa che ti serve.</p>')+'<p class="shnote">'+(list.length?list.length+' '+(list.length===1?'cosa in lista':'cose in lista')+' · '+v6Pts(list.reduce(function(n,r){return n+(+r.v||0)},0))+' punti totali.':'Lista vuota.')+'</p></div>';
+}
+function v32AddNeed(){
+  v32Ensure();var tEl=$('wi-gen-t'),cEl=$('wi-gen-c'),catEl=$('wi-gen-cat');
+  var title=String(tEl&&tEl.value||'').trim(),raw=String(cEl&&cEl.value||'').trim().replace(',','.'),cat=catEl&&catEl.value==='casa'?'casa':'pers';
+  if(!title){toast('Scrivi cosa ti serve.');return}
+  if((S.rewards||[]).some(function(r){return r.k==='p'&&!r.done&&v5Norm(r.t)===v5Norm(title)})){toast('Questa cosa è già nella lista.');return}
+  var cost=parseFloat(raw);if(!raw||!isFinite(cost)||cost<=0||cost>100000){toast('Scrivi una stima di costo valida, es. 79.');return}
+  var pts=v6Price(cost),b=v6Band(cost);
+  S.rewards.unshift({id:'rw'+v32Uid(),t:title,k:'p',v:pts,cost:cost,cat:cat,done:false,general:true,at:new Date().toISOString(),n:0});
+  if(cEl)cEl.value='';if(tEl)tEl.value='';
+  save();render();if(SHEET&&SHEET.type==='wish'&&$('sheetInner'))$('sheetInner').innerHTML=sheetHTML();
+  toast('Bro: «'+title+'» → '+v6Pts(pts)+' punti ('+b.label+'). Si sblocca quando arrivi lì.');
+}
+function v32RemoveNeed(id){
+  v32Ensure();var r=(S.rewards||[]).filter(function(x){return String(x.id)===String(id)})[0];if(!r)return;
+  if(r.done){toast('Premio già riscattato: resta nello storico.');return}
+  S.rewards=(S.rewards||[]).filter(function(x){return String(x.id)!==String(id)});
+  if(r.wid){Object.keys(S.wishes||{}).forEach(function(mk){if(S.wishes[mk]&&Array.isArray(S.wishes[mk].items))S.wishes[mk].items=S.wishes[mk].items.filter(function(w){return String(w.id)!==String(r.wid)})})}
+  save();render();if(SHEET&&SHEET.type==='wish'&&$('sheetInner'))$('sheetInner').innerHTML=sheetHTML();
+  toast('Tolta dalla lista: '+r.t+'.');
+}
+function v32RewardEditorHTML(){
+  v32Ensure();var r=(S.rewards||[]).filter(function(x){return String(x.id)===String(SHEET&&SHEET.id)})[0];
+  var head='<div class="shhead"><h2>Modifica premio</h2><button class="x2" data-act="sheetclose" aria-label="Chiudi">×</button></div>';
+  if(!r)return head+'<p class="sub">Premio non trovato.</p>';
+  var fields='<div class="shcard"><h3>Nome del premio</h3><div class="shgrid"><input type="text" id="v32rw-t" class="full" maxlength="80" value="'+esc(r.t)+'" aria-label="Nome del premio"></div>';
+  if(r.k==='p'){
+    var costVal=r.cost!=null?+r.cost:((+r.v||0)/20);var cs=String(Math.round(costVal*100)/100).replace('.',',');
+    fields+='<h3 style="margin-top:12px">Costo stimato</h3><div class="shgrid"><input type="text" id="v32rw-cost" class="full" inputmode="decimal" maxlength="10" value="'+esc(cs)+'" aria-label="Costo stimato in euro"><select id="v32rw-cat" aria-label="Categoria"><option value="casa"'+(r.cat==='casa'?' selected':'')+'>Casa</option><option value="pers"'+(r.cat!=='casa'?' selected':'')+'>Personale</option></select></div><p class="shnote">20 punti per ogni euro stimato, arrotondati a 50. Ora vale '+v6Pts(+r.v||0)+' punti.'+(r.done?' Già riscattato: se cambi costo aggiorno anche lo storico.':'')+'</p>';
+  }else{fields+='<p class="shnote">Questo premio è legato a un badge/livello: qui puoi cambiarne il nome.</p>';}
+  fields+='<div class="shgrid" style="margin-top:12px"><button class="btn wbtn full" data-act="v32rwsave" data-r="'+esc(r.id)+'">Salva modifiche</button><button class="btn full" data-act="sheetclose">Annulla</button></div></div>';
+  return head+fields;
+}
+function v32SaveReward(id){
+  v32Ensure();var r=(S.rewards||[]).filter(function(x){return String(x.id)===String(id)})[0];if(!r){closeSheet();return}
+  var tEl=$('v32rw-t'),title=String(tEl&&tEl.value||'').trim();if(!title){toast('Il nome del premio non può essere vuoto.');return}
+  if(r.k==='p'){
+    var cEl=$('v32rw-cost'),raw=String(cEl&&cEl.value||'').trim().replace(',','.'),cost=parseFloat(raw);
+    if(!raw||!isFinite(cost)||cost<=0||cost>100000){toast('Scrivi un costo valido, es. 79.');return}
+    var catEl=$('v32rw-cat'),newPts=v6Price(cost),oldPts=+r.v||0;
+    r.t=title;r.cost=cost;r.v=newPts;r.cat=catEl&&catEl.value==='casa'?'casa':'pers';
+    if(r.done)S.spent=Math.max(0,(+S.spent||0)+(newPts-oldPts));
+    if(r.wid){Object.keys(S.wishes||{}).forEach(function(mk){(S.wishes[mk]&&S.wishes[mk].items||[]).forEach(function(w){if(String(w.id)===String(r.wid)){w.title=title;w.cost=cost;w.points=newPts;w.cat=r.cat}})})}
+  }else r.t=title;
+  r.editedAt=new Date().toISOString();save();closeSheet();render();toast('Premio aggiornato: '+title+'.');
+}
+var _v32ViewHome=viewHome;
+viewHome=function(st){
+  v32Ensure();var h=_v32ViewHome(st),card=v32NeedsHomeHTML(st),re=/<section class="card wishcard">[\s\S]*?<\/section>/;
+  if(re.test(h))return h.replace(re,card);
+  if(h.indexOf('<section class="card focuscard"')>=0)return h.replace('<section class="card focuscard"',card+'<section class="card focuscard"');
+  return h+card;
+};
+var _v32ViewRewards=viewRewards;
+viewRewards=function(st){
+  v32Ensure();var avail=v6Available();
+  var rows=v32RewardRowsHTML(st,avail);
+  return '<section class="card v32manage" data-v32="manage"><div class="head"><div><h2>Cose che mi servono</h2></div><span class="cnt">'+v6Pts(avail)+' punti disponibili</span></div><p class="sub" style="margin:7px 0 10px">Lista unica e generale, senza mesi. Aggiungi ciò che ti serve col suo costo, modifica quello che c’è già: si sblocca quando il saldo arriva al prezzo in punti.</p><button class="btn wbtn" data-act="wishopen">Aggiungi cosa mi serve</button></section>'+(rows?'<div class="v31rlist v32manage-list">'+rows+'</div>':'<div class="empty">Lista vuota. Aggiungi la prima cosa che ti serve.</div>');
+};
+var _v32ViewXp=viewXp;
+viewXp=function(st){
+  v32Ensure();
+  var base=_v32ViewXp(st),m=base.match(/<section class="card">[\s\S]*?<h2>Ultimi 14 giorni<\/h2>[\s\S]*?<\/section>/);
+  var chart=m?m[0]:'',s=stats(),avail=v6Available(),list=(S.rewards||[]).slice();
+  var canRedeem=list.some(function(r){return v32CanRedeem(r,s,avail)});
+  var state=avail<=0?'zero':canRedeem?'ready':'few';
+  var alt=state==='zero'?'Bro con zero punti, dubbioso':state==='ready'?'Bro felice: hai un premio riscattabile':'Bro pensa a come arrivare al prossimo premio';
+  var saldo='<section class="card v31balance v32hero '+state+'" data-v31="saldo" data-v32-avatar="'+state+'"><div class="v32herotxt"><div class="head"><div><h2>Saldo punti</h2></div><span class="cnt">livello '+s.level+'</span></div><div class="v31saldo"><b>'+v6Pts(avail)+'</b><span>punti premio disponibili</span></div></div><img class="v32pavatar" src="avatar/points_'+state+'.webp?v=32" alt="'+alt+'" width="512" height="512"></section>';
+  var nOk=list.filter(function(r){return v32CanRedeem(r,s,avail)}).length,nTot=list.length;
+  var rows=v32RewardRowsHTML(s,avail);
+  var premi='<section class="card v31rewards" data-v31="premi"><div class="head"><div><h2>Premi</h2></div><span class="cnt">'+nOk+' riscattabili · '+nTot+' totali</span></div>'+(nTot?'<div class="v31rlist">'+rows+'</div>':'<p class="sub v31empty">Nessun premio in lista: aggiungi le cose che ti servono e Bro le trasforma in premi.</p>')+'<button class="row-btn v31manage" data-tab="premi"><span>Gestisci le cose che mi servono</span><span class="rv">Apri lista ›</span></button></section>';
+  var s2=stats(),unlocked=BADGES.filter(function(b){return b[5](s2)}).length;
+  var badge='<details class="card v32badgecard" data-v32="badges"><summary><span class="v32badgeico" aria-hidden="true">🏅</span><span class="v32badgetxt"><b>Badge</b><small>'+unlocked+' sbloccati su '+BADGES.length+' · tocca per vederli tutti</small></span><span class="v32bcnt">'+unlocked+'/'+BADGES.length+'</span><span class="v32bchev" aria-hidden="true">⌄</span></summary><div class="v32badgebody">'+viewBadge(s2)+'</div></details>';
+  return saldo+premi+badge+chart;
+};
+var _v32SheetHTML=sheetHTML;
+sheetHTML=function(){
+  if(SHEET&&SHEET.type==='wish')return v32NeedsSheetHTML();
+  if(SHEET&&SHEET.type==='v32rw')return v32RewardEditorHTML();
+  return _v32SheetHTML();
+};
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;
+  var act=t.getAttribute('data-act');if(!act||act.indexOf('v32')!==0)return;
+  if(e.preventDefault)e.preventDefault();if(e.stopPropagation)e.stopPropagation();
+  if(act==='v32edit'){v32Ensure();openSheet('v32rw',t.getAttribute('data-r'));}
+  else if(act==='v32rwsave'){v32SaveReward(t.getAttribute('data-r'));}
+  else if(act==='v32needadd'){v32AddNeed();}
+  else if(act==='v32needdel'){v32RemoveNeed(t.getAttribute('data-r'));}
+},true);
+window.v32={badges:V32_BADGES,ensure:v32Ensure,canRedeem:v32CanRedeem,rows:v32RewardRowsHTML,needsHome:v32NeedsHomeHTML,needsSheet:v32NeedsSheetHTML,editor:v32RewardEditorHTML,addNeed:v32AddNeed,saveReward:v32SaveReward};
+v32Ensure();
+render();
+})();
+</script>
 </body>
 </html>
