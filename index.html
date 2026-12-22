@@ -4371,15 +4371,16 @@ window.v30DrawerHTML=function(){
 })();
 </script>
 <style id="v32-style">
-.v32hero{display:flex;align-items:center;gap:6px;min-height:150px;overflow:hidden;position:relative}
-.v32hero .v32herotxt{flex:1;min-width:0;position:relative;z-index:1}
-.v32hero .head{margin-bottom:2px}
+.v32hero{display:flex;align-items:center;gap:6px;min-height:162px;overflow:hidden;position:relative;padding:18px 30px 0 18px}
+.v32hero:after{content:"";position:absolute;right:36px;bottom:-1px;width:128px;height:16px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 72%);pointer-events:none;z-index:0}
+.v32hero .v32herotxt{flex:1;min-width:0;position:relative;z-index:2;align-self:center;padding-bottom:10px}
+.v32hero .head{margin-bottom:2px;flex-wrap:wrap;row-gap:2px}.v32hero .head .cnt{font-size:12px}
 .v32hero .v31saldo{margin-top:7px;flex-direction:column;align-items:flex-start;gap:2px}
 .v32hero .v31saldo b{font-size:48px}
-.v32pavatar{width:128px;height:128px;flex:none;object-fit:contain;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.28));transform-origin:50% 90%}
-.v32hero.zero .v32pavatar{opacity:.94;filter:saturate(.8) drop-shadow(0 10px 20px rgba(0,0,0,.25))}
-.v32hero.ready .v32pavatar{animation:v32Float 2.8s ease-in-out infinite alternate}
-@keyframes v32Float{from{transform:translateY(2px) scale(1)}to{transform:translateY(-4px) scale(1.02)}}
+.v32pavatar{width:140px;height:140px;flex:none;object-fit:contain;display:block;align-self:flex-end;margin:0 -2px 0 0;position:relative;z-index:1;transform-origin:50% 100%}
+.v32hero.zero .v32pavatar{opacity:.96;filter:saturate(.86)}
+.v32hero.ready .v32pavatar{animation:v33Sway 3.4s ease-in-out infinite alternate}
+@keyframes v33Sway{from{transform:rotate(-.55deg) scaleY(1)}to{transform:rotate(.55deg) scaleY(1.012)}}
 @media(prefers-reduced-motion:reduce){.v32hero.ready .v32pavatar{animation:none}}
 .v32rwhead{display:flex;align-items:flex-start;gap:4px;min-width:0}
 .v32rwhead strong{flex:1;min-width:0}
@@ -4402,7 +4403,7 @@ window.v30DrawerHTML=function(){
 .v32badgebody .b strong{font-size:12px}
 .v32badgebody .b small{font-size:10px;line-height:1.25}
 .v32manage-list{margin-top:12px}
-@media(max-width:350px){.v32pavatar{width:104px;height:104px}.v32hero .v31saldo b{font-size:40px}}
+@media(max-width:350px){.v32hero{padding:16px 30px 0 16px;min-height:148px}.v32pavatar{width:108px;height:108px}.v32hero:after{right:34px;width:100px}.v32hero .v31saldo b{font-size:40px}}
 </style>
 <script id="v32">
 /* ===== v32: cose che servono, premi editabili, badge estesi, avatar punti ===== */
@@ -4421,7 +4422,7 @@ function v32Ensure(){
     })});
     S.v32.mig=1;changed=true;
   }
-  if(+S.schemaVersion<32){S.schemaVersion=32;changed=true;}
+  if(+S.schemaVersion<33){S.schemaVersion=33;changed=true;}
   if(changed){try{save()}catch(e){}}
 }
 function v32Uid(){return Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
@@ -4591,7 +4592,7 @@ viewXp=function(st){
   var canRedeem=list.some(function(r){return v32CanRedeem(r,s,avail)});
   var state=avail<=0?'zero':canRedeem?'ready':'few';
   var alt=state==='zero'?'Bro con zero punti, dubbioso':state==='ready'?'Bro felice: hai un premio riscattabile':'Bro pensa a come arrivare al prossimo premio';
-  var saldo='<section class="card v31balance v32hero '+state+'" data-v31="saldo" data-v32-avatar="'+state+'"><div class="v32herotxt"><div class="head"><div><h2>Saldo punti</h2></div><span class="cnt">livello '+s.level+'</span></div><div class="v31saldo"><b>'+v6Pts(avail)+'</b><span>punti premio disponibili</span></div></div><img class="v32pavatar" src="avatar/points_'+state+'.webp?v=32" alt="'+alt+'" width="512" height="512"></section>';
+  var saldo='<section class="card v31balance v32hero '+state+'" data-v31="saldo" data-v32-avatar="'+state+'"><div class="v32herotxt"><div class="head"><div><h2>Saldo punti</h2></div><span class="cnt">livello '+s.level+'</span></div><div class="v31saldo"><b>'+v6Pts(avail)+'</b><span>punti premio disponibili</span></div></div><img class="v32pavatar" src="avatar/points_'+state+'.webp?v=33" alt="'+alt+'" width="512" height="512"></section>';
   var nOk=list.filter(function(r){return v32CanRedeem(r,s,avail)}).length,nTot=list.length;
   var rows=v32RewardRowsHTML(s,avail);
   var premi='<section class="card v31rewards" data-v31="premi"><div class="head"><div><h2>Premi</h2></div><span class="cnt">'+nOk+' riscattabili · '+nTot+' totali</span></div>'+(nTot?'<div class="v31rlist">'+rows+'</div>':'<p class="sub v31empty">Nessun premio in lista: aggiungi le cose che ti servono e Bro le trasforma in premi.</p>')+'<button class="row-btn v31manage" data-tab="premi"><span>Gestisci le cose che mi servono</span><span class="rv">Apri lista ›</span></button></section>';
