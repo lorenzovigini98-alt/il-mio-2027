@@ -2,6 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Bro</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B1128">
@@ -911,7 +914,7 @@ $("ovl").onclick=closeMenu;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 setInterval(()=>{if(!$("cm")||document.hidden||ED)return;nextMsg()},9000);
 applyTheme();render();
-if(typeof navigator!=="undefined"&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+if(typeof navigator!=="undefined"&&"serviceWorker" in navigator){var v34Had=!!navigator.serviceWorker.controller,v34Reloading=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(v34Had&&!v34Reloading){v34Reloading=true;location.reload()}});navigator.serviceWorker.register("sw.js?v=34",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}
 </script>
 <script>
 /* ===== v4 core: modello, Oggi, rito, statistiche, PWA ===== */
@@ -4422,7 +4425,7 @@ function v32Ensure(){
     })});
     S.v32.mig=1;changed=true;
   }
-  if(+S.schemaVersion<33){S.schemaVersion=33;changed=true;}
+  if(+S.schemaVersion<34){S.schemaVersion=34;changed=true;}
   if(changed){try{save()}catch(e){}}
 }
 function v32Uid(){return Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
@@ -4592,7 +4595,7 @@ viewXp=function(st){
   var canRedeem=list.some(function(r){return v32CanRedeem(r,s,avail)});
   var state=avail<=0?'zero':canRedeem?'ready':'few';
   var alt=state==='zero'?'Bro con zero punti, dubbioso':state==='ready'?'Bro felice: hai un premio riscattabile':'Bro pensa a come arrivare al prossimo premio';
-  var saldo='<section class="card v31balance v32hero '+state+'" data-v31="saldo" data-v32-avatar="'+state+'"><div class="v32herotxt"><div class="head"><div><h2>Saldo punti</h2></div><span class="cnt">livello '+s.level+'</span></div><div class="v31saldo"><b>'+v6Pts(avail)+'</b><span>punti premio disponibili</span></div></div><img class="v32pavatar" src="avatar/points_'+state+'.webp?v=33" alt="'+alt+'" width="512" height="512"></section>';
+  var saldo='<section class="card v31balance v32hero '+state+'" data-v31="saldo" data-v32-avatar="'+state+'"><div class="v32herotxt"><div class="head"><div><h2>Saldo punti</h2></div><span class="cnt">livello '+s.level+'</span></div><div class="v31saldo"><b>'+v6Pts(avail)+'</b><span>punti premio disponibili</span></div></div><img class="v32pavatar" src="avatar/points_'+state+'.webp?v=34" alt="'+alt+'" width="512" height="512"></section>';
   var nOk=list.filter(function(r){return v32CanRedeem(r,s,avail)}).length,nTot=list.length;
   var rows=v32RewardRowsHTML(s,avail);
   var premi='<section class="card v31rewards" data-v31="premi"><div class="head"><div><h2>Premi</h2></div><span class="cnt">'+nOk+' riscattabili · '+nTot+' totali</span></div>'+(nTot?'<div class="v31rlist">'+rows+'</div>':'<p class="sub v31empty">Nessun premio in lista: aggiungi le cose che ti servono e Bro le trasforma in premi.</p>')+'<button class="row-btn v31manage" data-tab="premi"><span>Gestisci le cose che mi servono</span><span class="rv">Apri lista ›</span></button></section>';
