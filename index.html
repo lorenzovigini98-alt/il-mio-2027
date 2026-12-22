@@ -745,13 +745,14 @@ function applyTheme(){document.documentElement.dataset.theme=["grafite","giorno"
 function drawerHTML(){
   const st=stats(),nm=(S.profile&&S.profile.name)||"Lorenzo",ini=(nm.trim().charAt(0)||"L").toUpperCase(),th=S.theme||"notte";
   return `<div class="dtop"><div class="dme"><span class="av2" aria-hidden="true">${esc(ini)}</span><div><strong>${esc(nm)}</strong><small>Livello ${st.level} · ${st.xp} XP</small></div></div><button class="x2" data-act="mclose" aria-label="Chiudi">×</button></div>
-  <p class="sec2">Profilo</p>
+  <p class="sec2">Account</p>
   <label class="fld"><span>Come ti chiami</span><input type="text" id="pfname" maxlength="24" value="${esc(nm)}" placeholder="Il tuo nome" autocomplete="give-name"></label>
   <p class="sub" style="margin:8px 2px 0">Lo uso per il saluto in home e per l’iniziale del profilo.</p>
   <div class="stats3" style="margin-top:14px"><div><b>${st.goals}</b><small>obiettivi chiusi</small></div><div><b>${st.steps}</b><small>mini-step</small></div><div><b>${st.best}</b><small>giorni di serie</small></div></div>
-  <p class="sec2">Aspetto</p>
+  <div class="v29acct" style="margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--bd,rgba(255,255,255,.12));background:rgba(255,255,255,.04)"><p class="sub" style="margin:0 0 4px"><b>Peso attuale:</b> ${typeof wcur==='function'&&wcur()!=null?fkg(wcur())+' kg':'—'}${S.weight&&S.weight.target!=null?' · obiettivo '+fkg(S.weight.target)+' kg':''} · ${Object.keys((S.weight&&S.weight.log)||{}).length} pesate</p><p class="sub" style="margin:0">${S.rec&&S.rec.length?S.rec.length+' impegni ricorrenti':'Nessun impegno ricorrente'} · ${(S.events||[]).length} impegni in calendario</p></div>
+  <p class="sec2">Impostazioni · Aspetto</p>
   <div class="seg" role="group" aria-label="Tema"><button class="sg${th==="notte"?" on":""}" data-act="mtheme" data-th="notte">Notte</button><button class="sg${th==="grafite"?" on":""}" data-act="mtheme" data-th="grafite">Grafite</button><button class="sg${th==="giorno"?" on":""}" data-act="mtheme" data-th="giorno">Giorno</button></div>
-  <p class="sec2">Dati</p>
+  <p class="sec2">Backup e sicurezza</p>
   <button class="row-btn" data-act="mexport"><span>Scarica un backup</span><span class="rv">.json</span></button>
   <button class="row-btn" data-act="mimport"><span>Ripristina un backup</span><span class="rv">.json</span></button>
   <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -3992,6 +3993,204 @@ window.v28DietDay=v28DietDay;window.v28Parse=v28Parse;window.v28Confirm=v28Confi
 window.__v28=window.__v28||{};Object.assign(window.__v28,{parse:v28Parse,confirm:v28Confirm,apply:v28ApplyDiet,dish:v28FindDish,day:v28DietDay,estimate:v28MealEstimate,onReward:v28OnRewardClaimed,budget:V28_BUDGET});
 var _v28Render=render;render=function(){ensureV28();_v28Render()};
 ensureV28();render();
+})();
+</script>
+<style id="v29-style">
+/* v29: calendario riordinato, XP a pesi, memoria e piani in Fisico */
+.v29memo,.v29sum{position:relative}
+.v29memo .v29mh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.v29memo img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center top;background:#2a2433;border:1px solid color-mix(in srgb,var(--a,#ffb199) 55%,transparent)}
+.v29memo strong{display:block;font-size:16px;font-weight:850;letter-spacing:-.01em}
+.v29memo small{font-size:11.5px;color:var(--mute,#b8b1c2)}
+.v29memo p{margin:0 0 10px;font-size:14px;line-height:1.45}
+.v29memo .v29acts{display:flex;flex-wrap:wrap;gap:8px}
+.v29memo button{font:inherit;font-size:12.5px;font-weight:800;border-radius:999px;padding:9px 13px;cursor:pointer;border:1px solid var(--bd,rgba(255,255,255,.15));background:rgba(255,255,255,.06);color:var(--ink,#fff);-webkit-tap-highlight-color:transparent}
+.v29memo button.pri{background:var(--a,#ffb199);color:#241019;border-color:transparent}
+.v29sum h2{margin:0}
+.v29sum .v29date{margin:2px 0 10px;font-size:12px;color:var(--mute,#b8b1c2);text-transform:capitalize}
+.v29sum .v29row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd,rgba(255,255,255,.08));font-size:13.5px}
+.v29sum .v29row:first-of-type{border-top:0}
+.v29sum .v29ic{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--a,#ffb199) 16%,transparent);font-size:15px}
+.v29sum .v29row b{font-weight:800}
+.v29sum .v29row span.txt{flex:1;min-width:0}
+.v29sum .v29row small{display:block;color:var(--mute,#b8b1c2);font-size:11.5px;margin-top:1px}
+.v29sum .v29n{margin-left:auto;font-weight:850;color:var(--a,#ffb199);white-space:nowrap}
+.v29sum .v29more{margin:6px 0 0;font-size:12px;color:var(--mute,#b8b1c2)}
+.v29xpg{font-size:12.5px;line-height:1.5}
+.v29xpg b{color:var(--a,#ffb199)}
+</style>
+
+<script id="v29">
+/* v29: calendario con sintesi e memoria, piani in Fisico, XP pesati per sforzo */
+(function(){
+'use strict';
+var V29_CATS=[
+ {id:'capelli',label:'Taglio capelli',task:'Taglio capelli',re:/taglio|parrucchiere|barbiere|capelli/i,days:32,hour:'18:00'},
+ {id:'dentista',label:'Visita dal dentista',task:'Dentista',re:/dentist|igiene dentale|denti/i,days:180,hour:'09:00'},
+ {id:'medico',label:'Visita medica',task:'Visita medica',re:/visita medica|medico di base|dottor|controllo medico|analisi/i,days:365,hour:'09:00'}
+];
+function ensureV29(){
+  if(!S.v29||typeof S.v29!=='object')S.v29={};
+  if(!S.v29.log||typeof S.v29.log!=='object')S.v29.log={};
+  if(!S.v29.done||typeof S.v29.done!=='object')S.v29.done={};
+  if(!S.v29.imported){
+    var add=[
+      {id:'v29g1',d:'2026-12-30',h:'07:16',t:'Viaggio Trieste Centrale → Bolzano Bozen · RV 3558, arrivo 12:31',x:0,g:'gcal'},
+      {id:'v29g2',d:'2027-01-03',h:'15:22',t:'Viaggio Verona Porta Nuova → Trieste Centrale · RV 3503, arrivo 18:49',x:0,g:'gcal'},
+      {id:'v29g3',d:'2027-06-15',h:'',t:'Buon compleanno!',x:0,g:'gcal'}
+    ];
+    S.events=S.events||[];
+    add.forEach(function(e){ if(!S.events.some(function(x){return String(x.id)===e.id})) S.events.push(e); });
+    S.v29.imported=1;
+  }
+  if(+S.schemaVersion<29)S.schemaVersion=29;
+  save();
+}
+function v29Effort(t){
+  var s=String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(/flessioni|addominali|corro|corsa|allenamento|palestra|workout|basket|forza|squat|piegamenti|panca|trazioni|plank|braccia|dorso|gambe/.test(s))return 15;
+  if(/letto|rifai|skin|doccia|denti|lava|vesti|sveglia|specchio/.test(s))return 5;
+  if(/studi|legg|libro|ripass|lavoro|progetto|inglese|scriv|email|call|riunione/.test(s))return 10;
+  if(/spesa|puliz|lavatrice|piatti|immondizia|cucin|cena|pranzo/.test(s))return 8;
+  return 8;
+}
+function v29LogXP(L,skipFit){
+  var x=0;if(!L)return 0;
+  Object.keys(L).forEach(function(id){if(id==='_all'||id==='_skipped')return;var it=S.daily.filter(function(d){return String(d.id)===String(id)})[0];x+=v29Effort(it?it.t:id||'')});
+  return x;
+}
+function v29RecXP(recLog){var x=0;Object.keys(recLog||{}).forEach(function(k){var ids=Object.keys(recLog[k]||{});ids.forEach(function(id){var r=(S.rec||[]).filter(function(y){return String(y.id)===String(id)})[0];x+=v29Effort(r?r.t:'')})});return x}
+function v29EvXP(){return (S.events||[]).reduce(function(n,e){return n+(e&&e.x?v29Effort(e.t):0)},0)}
+function stats(){
+  var steps=S.goals.reduce(function(n,g){return n+g.steps.filter(function(s){return s.done}).length},0);
+  var dg=S.goals.filter(isDone);
+  var ks=Object.keys(S.log),dn=ks.reduce(function(n,k){return n+Object.keys(S.log[k]).filter(function(x){return x!=='_all'}).length},0),pk=ks.filter(function(k){return S.log[k]._all}).sort(),sk=Object.keys(S.weekly).length;
+  var best=0,run=0,prev=null;pk.forEach(function(k){var d=new Date(k+'T12:00:00');run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;prev=d;best=Math.max(best,run)});
+  var rc=Object.keys(S.recLog).reduce(function(n,k){return n+Object.keys(S.recLog[k]).length},0);
+  var wc=Object.keys(S.weight.log).length;
+  var dly=ks.reduce(function(n,k){return n+v29LogXP(S.log[k])},0);
+  var xp=steps*10+dg.length*30+dly+pk.length*10+sk*30+v29RecXP(S.recLog)+wc*5+v29EvXP();
+  return{steps:steps,best:best,skin:sk,goals:dg.length,areas:new Set(dg.map(function(g){return g.area})).size,xp:xp,level:Math.floor(xp/100)+1};
+}
+function xpMap(){
+  var m={},add=function(k,v){if(k)m[k]=(m[k]||0)+v};
+  Object.keys(S.log).forEach(function(k){add(k,v29LogXP(S.log[k]));if(S.log[k]._all)add(k,10)});
+  Object.keys(S.recLog).forEach(function(k){Object.keys(S.recLog[k]).forEach(function(id){var r=(S.rec||[]).filter(function(y){return String(y.id)===String(id)})[0];add(k,v29Effort(r?r.t:''))})});
+  Object.keys(S.weight.log).forEach(function(k){add(k,5)});
+  Object.values(S.weekly).forEach(function(v){if(typeof v==='string')add(v,30)});
+  S.goals.forEach(function(g){g.steps.forEach(function(s){if(s.done&&s.dt)add(s.dt,10)});if(g.cd&&isDone(g))add(g.cd,30)});
+  (S.events||[]).forEach(function(e){if(e&&e.x)add(e.d,v29Effort(e.t))});
+  return m;
+}
+globalThis.stats=stats;globalThis.xpMap=xpMap;
+function v29Pl(cat){return new Date(cat.days*864e5)}
+function v29LastDone(cat,today){
+  var lg=S.v29&&S.v29.log&&S.v29.log[cat.id];var dn=S.v29&&S.v29.done&&S.v29.done[cat.id];
+  var last=(lg&&lg<=today)?lg:null;if(dn&&dn<=today&&(!last||dn>last))last=dn;
+  (S.events||[]).forEach(function(e){if(e&&e.x&&e.d&&e.d<=today&&cat.re.test(String(e.t||''))&&(!last||e.d>last))last=e.d});
+  return last;
+}
+function v29Days(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
+function v29AddDays(k,n){var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function v29Fmt(k){return new Date(k+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
+function v29Suggestions(today){
+  var due=[],soon=[];
+  V29_CATS.forEach(function(c){var last=v29LastDone(c,today);if(!last)return;var d=v29Days(last,today);if(d>=c.days)due.push({c:c,last:last,d:d,late:d-c.days});else soon.push({c:c,last:last,left:c.days-d})});
+  return {due:due,soon:soon};
+}
+function v29MemoHTML(){
+  var today=dkey(),s=v29Suggestions(today),acts=[],msg='';
+  if(s.due.length){
+    var x=s.due[0],w=x.c;
+    msg='Uè, occhio: l\'ultima volta che hai segnato «'+w.label+'» era il '+v29Fmt(x.last)+', '+x.d+' giorni fa. Di solito ci torni ogni circa '+w.days+' giorni: sono già '+x.late+' giorni di ritardo. Non fare il furbo, te lo metto in calendario?';
+    acts.push('<button type="button" class="pri" data-act="v29memoplan" data-cat="'+w.id+'">Sì, aggiungi «'+w.task+'»</button>');
+    acts.push('<button type="button" data-act="v29memodone" data-cat="'+w.id+'">Fatto oggi ✓</button>');
+  } else if(s.soon.length){
+    s.soon.sort(function(a,b){return a.left-b.left});var y=s.soon[0];
+    msg='Memoria attiva. Ultima volta «'+y.c.label+'» il '+v29Fmt(y.last)+': il prossimo giro consigliato è tra '+y.left+' giorni. Tranquillo che te lo ricordo io.';
+  } else {
+    msg='Yo, sono sempre io. Tengo il conto di quello che fai: quando segni un impegno completato (tipo taglio capelli, dentista, visita) mi ricordo quando è stato e al momento giusto ti chiedo se vuoi rifissare l\'appuntamento. Qui sotto puoi dirmi che cosa hai già fatto.';
+  }
+  var quick=V29_CATS.map(function(c){var last=v29LastDone(c,today);return '<button type="button" data-act="v29memodone" data-cat="'+c.id+'">'+esc(c.label)+(last?' · '+v29Fmt(last):'')+' fatto oggi</button>'}).join('');
+  var recent=(S.events||[]).filter(function(e){return e&&e.x&&e.d}).sort(function(a,b){return a.d<b.d?1:-1}).slice(0,3).map(function(e){return '<button type="button" data-act="v29memodone" data-cat="'+((V29_CATS.filter(function(c){return c.re.test(e.t)})[0]||{}).id||'')+'" style="display:none">x</button>'}).join('');
+  return '<section class="card v29memo" data-v29="memo"><div class="v29mh"><img src="avatar/idle.webp" alt="Avatar di Bro" loading="lazy"><div><strong>Bro · memoria</strong><small>ricorda, osserva, ti ricorda le cose</small></div></div><p>'+esc(msg)+'</p><div class="v29acts">'+(acts.join('')||quick)+'</div>'+(acts.length?'<div class="v29acts" style="margin-top:8px">'+quick+'</div>':'')+'</section>';
+}
+function v29SummaryHTML(k){
+  var today=dkey();k=k||today;
+  var ev=(S.events||[]).filter(function(e){return e.d===k});var lg=S.log[k]||{};
+  var daily=S.daily||[],dn=daily.filter(function(x){return lg[x.id]}).length;
+  var rec=(S.rec||[]).filter(function(r){return typeof recOn==='function'&&recOn(r,k)});
+  var recDone=(S.recLog[k]||{});
+  var evDone=ev.filter(function(e){return e.x}).length;
+  var row=function(ic,t,sub,n){return '<div class="v29row"><span class="v29ic" aria-hidden="true">'+ic+'</span><span class="txt"><b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="v29n">'+n+'</span></div>'};
+  var first=ev.slice(0,3).map(function(e){return (e.h?e.h+' · ':'')+e.t}).join(' · ');
+  var h='<section class="card v29sum" data-v29="summary"><div class="head"><div><h2>La giornata in sintesi</h2></div><span class="cnt">'+cap(fmtDay(k))+'</span></div><p class="v29date">'+ (k===today?'Oggi':'Giorno selezionato') +' · appuntamenti, impegni e obiettivi</p>';
+  h+=row('🗓️','Appuntamenti e impegni',first||'Nessun appuntamento, giornata libera',ev.length?evDone+'/'+ev.length:'0');
+  h+=row('🔁','Impegni ricorrenti',rec.length?rec.map(function(r){return r.t}).join(', '):'Nessuno per oggi',rec.length?rec.filter(function(r){return recDone[r.id]}).length+'/'+rec.length:'0');
+  h+=row('🎯','Obiettivi fissi e allenamenti',daily.length?daily.map(function(x){return x.t}).join(' · '):'Nessun obiettivo fisso',dn+'/'+daily.length);
+  if(rec.length||ev.length)h+='<p class="v29more">Tocca un giorno qui sopra per vedere o modificare gli impegni; le ricorrenti sono in fondo.</p>';
+  return h+'</section>';
+}
+function v29PlansHTML(){
+  var parts=v29SplitCal(_v29Cal());
+  if(parts.fit)V29_PLAN.fit=parts.fit;if(parts.diet)V29_PLAN.diet=parts.diet;
+  return '<h3 class="sec">Piani</h3>'+(V29_PLAN.fit||'')+(V29_PLAN.diet||'');
+}
+function v29SplitCal(h){
+  var i=h.indexOf('<section');var out={pre:i<0?h:h.slice(0,i),diet:'',fit:'',rec:'',day:'',other:[]};
+  if(i<0)return out;
+  h.slice(i).split(/(?=<section)/).forEach(function(s){
+    if(s.indexOf('data-v19="diet"')>=0)out.diet=s;
+    else if(s.indexOf('data-v20="fit"')>=0)out.fit=s;
+    else if(s.indexOf('<h2>Ricorrenti</h2>')>=0)out.rec=s;
+    else if(s.indexOf('Abbonamenti e scadenze')>=0){}
+    else if(s.indexOf('caldaynav')>=0)out.day=s;
+    else out.other.push(s);
+  });
+  return out;
+}
+var V29_PLAN={fit:'',diet:''};
+var _v29Cal=viewCal;
+viewCal=function(){
+  var h=_v29Cal();var p=v29SplitCal(h);V29_PLAN.fit=p.fit||V29_PLAN.fit;V29_PLAN.diet=p.diet||V29_PLAN.diet;
+  var ci=p.pre.indexOf('<div class="calh"');var head=ci>=0?p.pre.slice(0,ci):p.pre,cal=ci>=0?p.pre.slice(ci):'';
+  var out=head+v29MemoHTML()+v29SummaryHTML(CAL.sel)+cal+p.other.join('')+p.day+p.rec;
+  return out;
+};
+var _v29Area=viewArea;
+viewArea=function(){
+  var h=_v29Area();
+  if(tab==='salute'){
+    var plans=v29PlansHTML();
+    var m=h.match(/^<div class="dhead">[\s\S]*?<\/div>/);
+    if(m)return m[0]+plans+h.slice(m[0].length);
+    return plans+h;
+  }
+  return h;
+};
+var _v29Xp=viewXp;
+viewXp=function(st){
+  var h=_v29Xp(st);
+  var rows=(S.daily||[]).map(function(x){return esc(x.t)+' <b>+'+v29Effort(x.t)+' XP</b>'}).join(' · ');
+  var g='<section class="card v29xpg"><div class="head"><div><h2>Come si guadagna adesso</h2></div></div><p class="sub">Ogni obiettivo vale in base a quanto è tosto. Giornata tutta spuntata: <b>+10 XP</b> bonus.</p><p><b>Fissi di oggi:</b> '+(rows||'—')+'</p><p><b>Impegni e cose aggiunte:</b> +5 XP per le cose leggerissime, +8 per quelle normali, +10 per studio e roba mentale, +15 per allenamenti e fatica fisica. Vale anche per i ricorrenti. Mini-step +10, obiettivo chiuso +30, pesata +5.</p></section>';
+  return h+g;
+};
+window.v29={effort:v29Effort,stats:stats,xpMap:xpMap,cats:V29_CATS,suggestions:v29Suggestions,summary:v29SummaryHTML,memo:v29MemoHTML,addDays:v29AddDays};
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;
+  var act=t.getAttribute('data-act');
+  if(act!=='v29memodone'&&act!=='v29memoplan')return;
+  if(e.preventDefault)e.preventDefault();
+  var id=t.getAttribute('data-cat');var c=V29_CATS.filter(function(x){return x.id===id})[0];if(!c)return;
+  var today=dkey();
+  if(act==='v29memodone'){S.v29.log[c.id]=today;save();toast('Memoria aggiornata: '+c.label+' fatto oggi. Te lo ricordo tra '+c.days+' giorni.');render();return;}
+  var last=v29LastDone(c,today)||today;var when=v29AddDays(last,c.days);if(when<=today){var hh=new Date().getHours();when=v29AddDays(today,hh>=17?1:0)}
+  S.events=S.events||[];
+  if(!S.events.some(function(x){return !x.x&&x.d===when&&c.re.test(String(x.t||''))})){S.events.push({id:'v29m'+Date.now(),d:when,h:c.hour,t:c.task,x:0,g:'v29'});}
+  save();toast('Aggiunto in calendario: '+c.task+' il '+v29Fmt(when)+'.');render();
+});
+ensureV29();
+render();
 })();
 </script>
 </body>
