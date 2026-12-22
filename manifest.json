@@ -18,22 +18,22 @@
   ],
   "icons": [
     {
-      "src": "avatar-icons/web/idle-256.png",
-      "sizes": "256x256",
+      "src": "bro-icon-192-v35.png?v=35",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "avatar-icons/web/idle-256.png",
-      "sizes": "256x256",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icon-512.png",
+      "src": "bro-icon-512-v35.png?v=35",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "bro-icon-512-maskable-v35.png?v=35",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
